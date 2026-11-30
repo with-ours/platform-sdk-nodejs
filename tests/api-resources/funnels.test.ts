@@ -157,7 +157,11 @@ describe('resource funnels', () => {
     const response = await client.funnels.results('id', {
       from: '2026-06-01',
       to: '2026-06-30',
+      breakdown: 'breakdown',
+      comparison: 'comparison',
       expectedDefinitionUpdatedAt: '2019-12-27T18:11:19.117Z',
+      includeSamples: true,
+      refresh: true,
     });
   });
 });

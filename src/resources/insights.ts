@@ -74,9 +74,11 @@ export class Insights extends APIResource {
 
   /**
    * Compute a saved Insight using expectedRevision with optional date, smoothing,
-   * cumulative, and comparison overrides. Overrides do not change the saved report.
-   * Requires API-key scope or current OAuth user permission: web-analytics:view,
-   * variables:find-custom
+   * cumulative, comparison, and breakdown overrides. A breakdown splits every metric
+   * into one series per property value (top values plus Other and (not set)); unique
+   * visitor and average series do not add up across segments. Overrides do not
+   * change the saved report. Requires API-key scope or current OAuth user
+   * permission: web-analytics:view, variables:find-custom
    */
   results(
     id: string,
@@ -87,10 +89,10 @@ export class Insights extends APIResource {
   }
 
   /**
-   * Compute an unsaved Insight preview from its metric definition and date range.
-   * JSON-encode input in the query string; maximum 16384 bytes before URL encoding.
-   * Requires API-key scope or current OAuth user permission: web-analytics:view,
-   * variables:find-custom
+   * Compute an unsaved Insight preview from its metric definition and date range,
+   * optionally with a comparison and a breakdown. JSON-encode input in the query
+   * string; maximum 16384 bytes before URL encoding. Requires API-key scope or
+   * current OAuth user permission: web-analytics:view, variables:find-custom
    */
   preview(query: InsightPreviewParams, options?: RequestOptions): APIPromise<InsightPreviewResponse> {
     return this._client.get('/rest/v1/insights/preview', { query, ...options });
@@ -1218,6 +1220,8 @@ export interface InsightDeleteResponse {
 export interface InsightCapabilitiesResponse {
   definitionVersion: 1;
 
+  maxBreakdownSegments: 10;
+
   maxDateRangeDays: 366;
 
   maxEventNamesPerMetric: 10;
@@ -1254,7 +1258,7 @@ export interface InsightCapabilitiesResponse {
 
   supportedVisualizations: Array<'line' | 'column' | 'bar' | 'pie' | 'table' | 'metric'>;
 
-  supportsBreakdowns: false;
+  supportsBreakdowns: true;
 
   supportsComparisons: true;
 
@@ -1309,10 +1313,36 @@ export namespace InsightResultsResponse {
 
     to: string;
 
+    breakdown?: Scope.Breakdown | null;
+
     comparison?: Scope.Comparison | null;
   }
 
   export namespace Scope {
+    export interface Breakdown {
+      atAnchorId: string | null;
+
+      limit: number;
+
+      property: Breakdown.Property;
+
+      stepNumber: number | null;
+
+      truncated: boolean;
+
+      valueCount: number;
+    }
+
+    export namespace Breakdown {
+      export interface Property {
+        property: string;
+
+        type: 'string' | 'number' | 'boolean';
+
+        path?: Array<string>;
+      }
+    }
+
     export interface Comparison {
       from: string;
 
@@ -1338,6 +1368,8 @@ export namespace InsightResultsResponse {
     points: Array<Series.Point>;
 
     rangeValue: number | null;
+
+    segment?: Series.Segment | null;
   }
 
   export namespace Series {
@@ -1359,6 +1391,18 @@ export namespace InsightResultsResponse {
       raw: number | null;
 
       smoothed: number | null;
+    }
+
+    export interface Segment {
+      key: string;
+
+      kind: 'value' | 'other' | 'not_set';
+
+      label: string;
+
+      rank: number;
+
+      value: string | null;
     }
   }
 }
@@ -1405,10 +1449,36 @@ export namespace InsightPreviewResponse {
 
     to: string;
 
+    breakdown?: Scope.Breakdown | null;
+
     comparison?: Scope.Comparison | null;
   }
 
   export namespace Scope {
+    export interface Breakdown {
+      atAnchorId: string | null;
+
+      limit: number;
+
+      property: Breakdown.Property;
+
+      stepNumber: number | null;
+
+      truncated: boolean;
+
+      valueCount: number;
+    }
+
+    export namespace Breakdown {
+      export interface Property {
+        property: string;
+
+        type: 'string' | 'number' | 'boolean';
+
+        path?: Array<string>;
+      }
+    }
+
     export interface Comparison {
       from: string;
 
@@ -1434,6 +1504,8 @@ export namespace InsightPreviewResponse {
     points: Array<Series.Point>;
 
     rangeValue: number | null;
+
+    segment?: Series.Segment | null;
   }
 
   export namespace Series {
@@ -1455,6 +1527,18 @@ export namespace InsightPreviewResponse {
       raw: number | null;
 
       smoothed: number | null;
+    }
+
+    export interface Segment {
+      key: string;
+
+      kind: 'value' | 'other' | 'not_set';
+
+      label: string;
+
+      rank: number;
+
+      value: string | null;
     }
   }
 }
@@ -2018,8 +2102,18 @@ export interface InsightResultsParams {
   expectedRevision: string;
 
   /**
-   * Compare with the previous period, previous year, or a custom starting date.
-   * JSON-encoded in the REST query string; never saved.
+   * Split results by a property. JSON object
+   * {property:{property,path?,type},limit?}. type is string, number or boolean;
+   * limit is 1–10 (default 5). Properties come from GET
+   * /rest/v1/analytics/query-catalog. Example:
+   * {"property":{"property":"event.source_name","type":"string"},"limit":5}
+   */
+  breakdown?: string;
+
+  /**
+   * Compare with another range of the same length. JSON object {kind,from?}: kind is
+   * previous_period, previous_year or custom; custom requires from (YYYY-MM-DD).
+   * Example: {"kind":"previous_period"}
    */
   comparison?: string;
 
@@ -2045,8 +2139,9 @@ export interface InsightResultsParams {
 export interface InsightPreviewParams {
   /**
    * Object with required definition and reportContext, plus optional
-   * smoothingWindow, cumulative, and comparison. Chart view settings belong to saved
-   * reports. JSON-encode input in the REST query string; maximum 16384 bytes.
+   * smoothingWindow, cumulative, comparison, and breakdown. Chart view settings
+   * belong to saved reports. JSON-encode input in the REST query string; maximum
+   * 16384 bytes.
    */
   input: string;
 }

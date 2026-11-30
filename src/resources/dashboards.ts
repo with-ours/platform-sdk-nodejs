@@ -2299,10 +2299,36 @@ export namespace DashboardPreviewResponse {
 
         to: string;
 
+        breakdown?: Scope.Breakdown | null;
+
         comparison?: Scope.Comparison | null;
       }
 
       export namespace Scope {
+        export interface Breakdown {
+          atAnchorId: string | null;
+
+          limit: number;
+
+          property: Breakdown.Property;
+
+          stepNumber: number | null;
+
+          truncated: boolean;
+
+          valueCount: number;
+        }
+
+        export namespace Breakdown {
+          export interface Property {
+            property: string;
+
+            type: 'string' | 'number' | 'boolean';
+
+            path?: Array<string>;
+          }
+        }
+
         export interface Comparison {
           from: string;
 
@@ -2328,6 +2354,8 @@ export namespace DashboardPreviewResponse {
         points: Array<Series.Point>;
 
         rangeValue: number | null;
+
+        segment?: Series.Segment | null;
       }
 
       export namespace Series {
@@ -2349,6 +2377,18 @@ export namespace DashboardPreviewResponse {
           raw: number | null;
 
           smoothed: number | null;
+        }
+
+        export interface Segment {
+          key: string;
+
+          kind: 'value' | 'other' | 'not_set';
+
+          label: string;
+
+          rank: number;
+
+          value: string | null;
         }
       }
     }
@@ -2642,6 +2682,16 @@ export namespace DashboardPreviewResponse {
       totalVisitors: number;
 
       /**
+       * Per-segment results when `breakdown` was requested; null otherwise.
+       */
+      breakdown?: Result.Breakdown | null;
+
+      /**
+       * Results for the compared dates when `comparison` was requested; null otherwise.
+       */
+      comparison?: Result.Comparison | null;
+
+      /**
        * Average time from first step to last step in seconds. Null when no completions.
        */
       overallAvgTimeToConversion?: number | null;
@@ -2709,6 +2759,291 @@ export namespace DashboardPreviewResponse {
          * Average incoming hop time from the previous step to this step, in seconds.
          */
         avgTimeToNextStep?: number | null;
+      }
+
+      /**
+       * Per-segment results when `breakdown` was requested; null otherwise.
+       */
+      export interface Breakdown {
+        scope: Breakdown.Scope;
+
+        /**
+         * Segments in rank order.
+         */
+        segments: Array<Breakdown.Segment>;
+      }
+
+      export namespace Breakdown {
+        export interface Scope {
+          atAnchorId: string | null;
+
+          limit: number;
+
+          property: Scope.Property;
+
+          stepNumber: number | null;
+
+          truncated: boolean;
+
+          /**
+           * Distinct values seen.
+           */
+          valueCount: number;
+        }
+
+        export namespace Scope {
+          export interface Property {
+            property: string;
+
+            type: 'string' | 'number' | 'boolean';
+
+            path?: Array<string>;
+          }
+        }
+
+        export interface Segment {
+          /**
+           * Ratio of last-step to first-step volume in this segment, as a percentage.
+           */
+          overallConversionRate: number;
+
+          segment: Segment.Segment;
+
+          /**
+           * Per-step results for this segment.
+           */
+          steps: Array<Segment.Step>;
+
+          /**
+           * First-step volume in this segment.
+           */
+          totalVisitors: number;
+
+          /**
+           * Average time from first step to last step in seconds. Null when no completions.
+           */
+          overallAvgTimeToConversion?: number | null;
+        }
+
+        export namespace Segment {
+          export interface Segment {
+            /**
+             * Segment key: v:<value>, $other, or $none.
+             */
+            key: string;
+
+            kind: 'value' | 'other' | 'not_set';
+
+            label: string;
+
+            rank: number;
+
+            /**
+             * Null for other and not_set.
+             */
+            value: string | null;
+          }
+
+          export interface Step {
+            conversionCount: number;
+
+            /**
+             * Step ratio as a percentage. Event-counting ratios may exceed 100%.
+             */
+            conversionRate: number;
+
+            /**
+             * Drop-off percentage for participant counting; zero when the previous step volume
+             * is zero. Not a participant loss measure for event counting.
+             */
+            dropOffRate: number;
+
+            dropOffSessionIds: Array<string>;
+
+            dropOffVisitorIds: Array<string>;
+
+            /**
+             * Ratio to first-step volume as a percentage. Event-counting ratios may exceed
+             * 100%.
+             */
+            overallConversionRate: number;
+
+            sessionIds: Array<string>;
+
+            stepNumber: number;
+
+            /**
+             * Step volume using the saved counting method: unique people, sessions, or events.
+             */
+            visitorCount: number;
+
+            visitorIds: Array<string>;
+
+            /**
+             * Average incoming hop time from the previous step to this step, in seconds.
+             */
+            avgTimeToNextStep?: number | null;
+          }
+        }
+      }
+
+      /**
+       * Results for the compared dates when `comparison` was requested; null otherwise.
+       */
+      export interface Comparison {
+        overallConversionRate: number;
+
+        scope: Comparison.Scope;
+
+        /**
+         * Same keys and order as `breakdown.segments`.
+         */
+        segments: Array<Comparison.Segment>;
+
+        /**
+         * Per-step results for the compared dates. Sample ID arrays are empty.
+         */
+        steps: Array<Comparison.Step>;
+
+        totalVisitors: number;
+
+        overallAvgTimeToConversion?: number | null;
+      }
+
+      export namespace Comparison {
+        export interface Scope {
+          from: string;
+
+          kind: 'previous_period' | 'previous_year' | 'custom';
+
+          to: string;
+        }
+
+        export interface Segment {
+          /**
+           * Ratio of last-step to first-step volume in this segment, as a percentage.
+           */
+          overallConversionRate: number;
+
+          segment: Segment.Segment;
+
+          /**
+           * Per-step results for this segment.
+           */
+          steps: Array<Segment.Step>;
+
+          /**
+           * First-step volume in this segment.
+           */
+          totalVisitors: number;
+
+          /**
+           * Average time from first step to last step in seconds. Null when no completions.
+           */
+          overallAvgTimeToConversion?: number | null;
+        }
+
+        export namespace Segment {
+          export interface Segment {
+            /**
+             * Segment key: v:<value>, $other, or $none.
+             */
+            key: string;
+
+            kind: 'value' | 'other' | 'not_set';
+
+            label: string;
+
+            rank: number;
+
+            /**
+             * Null for other and not_set.
+             */
+            value: string | null;
+          }
+
+          export interface Step {
+            conversionCount: number;
+
+            /**
+             * Step ratio as a percentage. Event-counting ratios may exceed 100%.
+             */
+            conversionRate: number;
+
+            /**
+             * Drop-off percentage for participant counting; zero when the previous step volume
+             * is zero. Not a participant loss measure for event counting.
+             */
+            dropOffRate: number;
+
+            dropOffSessionIds: Array<string>;
+
+            dropOffVisitorIds: Array<string>;
+
+            /**
+             * Ratio to first-step volume as a percentage. Event-counting ratios may exceed
+             * 100%.
+             */
+            overallConversionRate: number;
+
+            sessionIds: Array<string>;
+
+            stepNumber: number;
+
+            /**
+             * Step volume using the saved counting method: unique people, sessions, or events.
+             */
+            visitorCount: number;
+
+            visitorIds: Array<string>;
+
+            /**
+             * Average incoming hop time from the previous step to this step, in seconds.
+             */
+            avgTimeToNextStep?: number | null;
+          }
+        }
+
+        export interface Step {
+          conversionCount: number;
+
+          /**
+           * Step ratio as a percentage. Event-counting ratios may exceed 100%.
+           */
+          conversionRate: number;
+
+          /**
+           * Drop-off percentage for participant counting; zero when the previous step volume
+           * is zero. Not a participant loss measure for event counting.
+           */
+          dropOffRate: number;
+
+          dropOffSessionIds: Array<string>;
+
+          dropOffVisitorIds: Array<string>;
+
+          /**
+           * Ratio to first-step volume as a percentage. Event-counting ratios may exceed
+           * 100%.
+           */
+          overallConversionRate: number;
+
+          sessionIds: Array<string>;
+
+          stepNumber: number;
+
+          /**
+           * Step volume using the saved counting method: unique people, sessions, or events.
+           */
+          visitorCount: number;
+
+          visitorIds: Array<string>;
+
+          /**
+           * Average incoming hop time from the previous step to this step, in seconds.
+           */
+          avgTimeToNextStep?: number | null;
+        }
       }
     }
   }
@@ -4005,6 +4340,16 @@ export namespace DashboardPreviewResponse {
         reentry: 'FIRST' | 'BEST';
 
         sourceIds: Array<string>;
+
+        /**
+         * The requested breakdown; null without one.
+         */
+        breakdown?: EffectiveContext.Breakdown | null;
+
+        /**
+         * The compared dates; null without a comparison.
+         */
+        comparison?: EffectiveContext.Comparison | null;
       }
 
       export namespace EffectiveContext {
@@ -4183,11 +4528,50 @@ export namespace DashboardPreviewResponse {
 
           to: string;
         }
+
+        /**
+         * The requested breakdown; null without one.
+         */
+        export interface Breakdown {
+          atAnchorId: string | null;
+
+          limit: number;
+
+          property: Breakdown.Property;
+
+          stepNumber: number | null;
+
+          truncated: boolean;
+
+          /**
+           * Distinct values seen.
+           */
+          valueCount: number;
+        }
+
+        export namespace Breakdown {
+          export interface Property {
+            property: string;
+
+            type: 'string' | 'number' | 'boolean';
+
+            path?: Array<string>;
+          }
+        }
+
+        /**
+         * The compared dates; null without a comparison.
+         */
+        export interface Comparison {
+          from: string;
+
+          kind: 'previous_period' | 'previous_year' | 'custom';
+
+          to: string;
+        }
       }
 
       export interface Execution {
-        cacheHit: boolean;
-
         generatedAt: string;
 
         queryId: string;
@@ -4195,8 +4579,6 @@ export namespace DashboardPreviewResponse {
         sampled: boolean;
 
         warnings: Array<Execution.Warning>;
-
-        cacheAgeMs?: number | null;
       }
 
       export namespace Execution {
@@ -4268,15 +4650,27 @@ export namespace DashboardPreviewResponse {
       }
 
       export interface Series {
+        /**
+         * Period: '' for the selected dates, or the comparison kind (previous_period,
+         * previous_year, custom).
+         */
         id: string;
 
         label: string;
 
         segments: Array<Series.Segment>;
+
+        /**
+         * The compared dates on a comparison series; null on the selected dates.
+         */
+        comparison?: Series.Comparison | null;
       }
 
       export namespace Series {
         export interface Segment {
+          /**
+           * '' for All traffic (always first), otherwise the breakdown segment key.
+           */
           id: string;
 
           columns: Array<Segment.Column>;
@@ -4302,6 +4696,11 @@ export namespace DashboardPreviewResponse {
           totalPathCount: string;
 
           unfocusedEntryCount: string;
+
+          /**
+           * The breakdown segment; null on All traffic.
+           */
+          breakdown?: Segment.Breakdown | null;
 
           observationIncompleteCount?: string | null;
 
@@ -4376,6 +4775,9 @@ export namespace DashboardPreviewResponse {
 
             denominator: string;
 
+            /**
+             * Stable across segments and periods; id is not.
+             */
             key: string;
 
             kind: 'ANCHOR' | 'EVENT' | 'PAGE' | 'TERMINAL' | 'OMITTED_STEPS' | 'OTHER_EVENTS';
@@ -4914,6 +5316,38 @@ export namespace DashboardPreviewResponse {
               }
             }
           }
+
+          /**
+           * The breakdown segment; null on All traffic.
+           */
+          export interface Breakdown {
+            /**
+             * Segment key: v:<value>, $other, or $none.
+             */
+            key: string;
+
+            kind: 'value' | 'other' | 'not_set';
+
+            label: string;
+
+            rank: number;
+
+            /**
+             * Null for other and not_set.
+             */
+            value: string | null;
+          }
+        }
+
+        /**
+         * The compared dates on a comparison series; null on the selected dates.
+         */
+        export interface Comparison {
+          from: string;
+
+          kind: 'previous_period' | 'previous_year' | 'custom';
+
+          to: string;
         }
       }
 
@@ -5286,10 +5720,36 @@ export namespace DashboardResultsResponse {
 
         to: string;
 
+        breakdown?: Scope.Breakdown | null;
+
         comparison?: Scope.Comparison | null;
       }
 
       export namespace Scope {
+        export interface Breakdown {
+          atAnchorId: string | null;
+
+          limit: number;
+
+          property: Breakdown.Property;
+
+          stepNumber: number | null;
+
+          truncated: boolean;
+
+          valueCount: number;
+        }
+
+        export namespace Breakdown {
+          export interface Property {
+            property: string;
+
+            type: 'string' | 'number' | 'boolean';
+
+            path?: Array<string>;
+          }
+        }
+
         export interface Comparison {
           from: string;
 
@@ -5315,6 +5775,8 @@ export namespace DashboardResultsResponse {
         points: Array<Series.Point>;
 
         rangeValue: number | null;
+
+        segment?: Series.Segment | null;
       }
 
       export namespace Series {
@@ -5336,6 +5798,18 @@ export namespace DashboardResultsResponse {
           raw: number | null;
 
           smoothed: number | null;
+        }
+
+        export interface Segment {
+          key: string;
+
+          kind: 'value' | 'other' | 'not_set';
+
+          label: string;
+
+          rank: number;
+
+          value: string | null;
         }
       }
     }
@@ -5629,6 +6103,16 @@ export namespace DashboardResultsResponse {
       totalVisitors: number;
 
       /**
+       * Per-segment results when `breakdown` was requested; null otherwise.
+       */
+      breakdown?: Result.Breakdown | null;
+
+      /**
+       * Results for the compared dates when `comparison` was requested; null otherwise.
+       */
+      comparison?: Result.Comparison | null;
+
+      /**
        * Average time from first step to last step in seconds. Null when no completions.
        */
       overallAvgTimeToConversion?: number | null;
@@ -5696,6 +6180,291 @@ export namespace DashboardResultsResponse {
          * Average incoming hop time from the previous step to this step, in seconds.
          */
         avgTimeToNextStep?: number | null;
+      }
+
+      /**
+       * Per-segment results when `breakdown` was requested; null otherwise.
+       */
+      export interface Breakdown {
+        scope: Breakdown.Scope;
+
+        /**
+         * Segments in rank order.
+         */
+        segments: Array<Breakdown.Segment>;
+      }
+
+      export namespace Breakdown {
+        export interface Scope {
+          atAnchorId: string | null;
+
+          limit: number;
+
+          property: Scope.Property;
+
+          stepNumber: number | null;
+
+          truncated: boolean;
+
+          /**
+           * Distinct values seen.
+           */
+          valueCount: number;
+        }
+
+        export namespace Scope {
+          export interface Property {
+            property: string;
+
+            type: 'string' | 'number' | 'boolean';
+
+            path?: Array<string>;
+          }
+        }
+
+        export interface Segment {
+          /**
+           * Ratio of last-step to first-step volume in this segment, as a percentage.
+           */
+          overallConversionRate: number;
+
+          segment: Segment.Segment;
+
+          /**
+           * Per-step results for this segment.
+           */
+          steps: Array<Segment.Step>;
+
+          /**
+           * First-step volume in this segment.
+           */
+          totalVisitors: number;
+
+          /**
+           * Average time from first step to last step in seconds. Null when no completions.
+           */
+          overallAvgTimeToConversion?: number | null;
+        }
+
+        export namespace Segment {
+          export interface Segment {
+            /**
+             * Segment key: v:<value>, $other, or $none.
+             */
+            key: string;
+
+            kind: 'value' | 'other' | 'not_set';
+
+            label: string;
+
+            rank: number;
+
+            /**
+             * Null for other and not_set.
+             */
+            value: string | null;
+          }
+
+          export interface Step {
+            conversionCount: number;
+
+            /**
+             * Step ratio as a percentage. Event-counting ratios may exceed 100%.
+             */
+            conversionRate: number;
+
+            /**
+             * Drop-off percentage for participant counting; zero when the previous step volume
+             * is zero. Not a participant loss measure for event counting.
+             */
+            dropOffRate: number;
+
+            dropOffSessionIds: Array<string>;
+
+            dropOffVisitorIds: Array<string>;
+
+            /**
+             * Ratio to first-step volume as a percentage. Event-counting ratios may exceed
+             * 100%.
+             */
+            overallConversionRate: number;
+
+            sessionIds: Array<string>;
+
+            stepNumber: number;
+
+            /**
+             * Step volume using the saved counting method: unique people, sessions, or events.
+             */
+            visitorCount: number;
+
+            visitorIds: Array<string>;
+
+            /**
+             * Average incoming hop time from the previous step to this step, in seconds.
+             */
+            avgTimeToNextStep?: number | null;
+          }
+        }
+      }
+
+      /**
+       * Results for the compared dates when `comparison` was requested; null otherwise.
+       */
+      export interface Comparison {
+        overallConversionRate: number;
+
+        scope: Comparison.Scope;
+
+        /**
+         * Same keys and order as `breakdown.segments`.
+         */
+        segments: Array<Comparison.Segment>;
+
+        /**
+         * Per-step results for the compared dates. Sample ID arrays are empty.
+         */
+        steps: Array<Comparison.Step>;
+
+        totalVisitors: number;
+
+        overallAvgTimeToConversion?: number | null;
+      }
+
+      export namespace Comparison {
+        export interface Scope {
+          from: string;
+
+          kind: 'previous_period' | 'previous_year' | 'custom';
+
+          to: string;
+        }
+
+        export interface Segment {
+          /**
+           * Ratio of last-step to first-step volume in this segment, as a percentage.
+           */
+          overallConversionRate: number;
+
+          segment: Segment.Segment;
+
+          /**
+           * Per-step results for this segment.
+           */
+          steps: Array<Segment.Step>;
+
+          /**
+           * First-step volume in this segment.
+           */
+          totalVisitors: number;
+
+          /**
+           * Average time from first step to last step in seconds. Null when no completions.
+           */
+          overallAvgTimeToConversion?: number | null;
+        }
+
+        export namespace Segment {
+          export interface Segment {
+            /**
+             * Segment key: v:<value>, $other, or $none.
+             */
+            key: string;
+
+            kind: 'value' | 'other' | 'not_set';
+
+            label: string;
+
+            rank: number;
+
+            /**
+             * Null for other and not_set.
+             */
+            value: string | null;
+          }
+
+          export interface Step {
+            conversionCount: number;
+
+            /**
+             * Step ratio as a percentage. Event-counting ratios may exceed 100%.
+             */
+            conversionRate: number;
+
+            /**
+             * Drop-off percentage for participant counting; zero when the previous step volume
+             * is zero. Not a participant loss measure for event counting.
+             */
+            dropOffRate: number;
+
+            dropOffSessionIds: Array<string>;
+
+            dropOffVisitorIds: Array<string>;
+
+            /**
+             * Ratio to first-step volume as a percentage. Event-counting ratios may exceed
+             * 100%.
+             */
+            overallConversionRate: number;
+
+            sessionIds: Array<string>;
+
+            stepNumber: number;
+
+            /**
+             * Step volume using the saved counting method: unique people, sessions, or events.
+             */
+            visitorCount: number;
+
+            visitorIds: Array<string>;
+
+            /**
+             * Average incoming hop time from the previous step to this step, in seconds.
+             */
+            avgTimeToNextStep?: number | null;
+          }
+        }
+
+        export interface Step {
+          conversionCount: number;
+
+          /**
+           * Step ratio as a percentage. Event-counting ratios may exceed 100%.
+           */
+          conversionRate: number;
+
+          /**
+           * Drop-off percentage for participant counting; zero when the previous step volume
+           * is zero. Not a participant loss measure for event counting.
+           */
+          dropOffRate: number;
+
+          dropOffSessionIds: Array<string>;
+
+          dropOffVisitorIds: Array<string>;
+
+          /**
+           * Ratio to first-step volume as a percentage. Event-counting ratios may exceed
+           * 100%.
+           */
+          overallConversionRate: number;
+
+          sessionIds: Array<string>;
+
+          stepNumber: number;
+
+          /**
+           * Step volume using the saved counting method: unique people, sessions, or events.
+           */
+          visitorCount: number;
+
+          visitorIds: Array<string>;
+
+          /**
+           * Average incoming hop time from the previous step to this step, in seconds.
+           */
+          avgTimeToNextStep?: number | null;
+        }
       }
     }
   }
@@ -6992,6 +7761,16 @@ export namespace DashboardResultsResponse {
         reentry: 'FIRST' | 'BEST';
 
         sourceIds: Array<string>;
+
+        /**
+         * The requested breakdown; null without one.
+         */
+        breakdown?: EffectiveContext.Breakdown | null;
+
+        /**
+         * The compared dates; null without a comparison.
+         */
+        comparison?: EffectiveContext.Comparison | null;
       }
 
       export namespace EffectiveContext {
@@ -7170,11 +7949,50 @@ export namespace DashboardResultsResponse {
 
           to: string;
         }
+
+        /**
+         * The requested breakdown; null without one.
+         */
+        export interface Breakdown {
+          atAnchorId: string | null;
+
+          limit: number;
+
+          property: Breakdown.Property;
+
+          stepNumber: number | null;
+
+          truncated: boolean;
+
+          /**
+           * Distinct values seen.
+           */
+          valueCount: number;
+        }
+
+        export namespace Breakdown {
+          export interface Property {
+            property: string;
+
+            type: 'string' | 'number' | 'boolean';
+
+            path?: Array<string>;
+          }
+        }
+
+        /**
+         * The compared dates; null without a comparison.
+         */
+        export interface Comparison {
+          from: string;
+
+          kind: 'previous_period' | 'previous_year' | 'custom';
+
+          to: string;
+        }
       }
 
       export interface Execution {
-        cacheHit: boolean;
-
         generatedAt: string;
 
         queryId: string;
@@ -7182,8 +8000,6 @@ export namespace DashboardResultsResponse {
         sampled: boolean;
 
         warnings: Array<Execution.Warning>;
-
-        cacheAgeMs?: number | null;
       }
 
       export namespace Execution {
@@ -7255,15 +8071,27 @@ export namespace DashboardResultsResponse {
       }
 
       export interface Series {
+        /**
+         * Period: '' for the selected dates, or the comparison kind (previous_period,
+         * previous_year, custom).
+         */
         id: string;
 
         label: string;
 
         segments: Array<Series.Segment>;
+
+        /**
+         * The compared dates on a comparison series; null on the selected dates.
+         */
+        comparison?: Series.Comparison | null;
       }
 
       export namespace Series {
         export interface Segment {
+          /**
+           * '' for All traffic (always first), otherwise the breakdown segment key.
+           */
           id: string;
 
           columns: Array<Segment.Column>;
@@ -7289,6 +8117,11 @@ export namespace DashboardResultsResponse {
           totalPathCount: string;
 
           unfocusedEntryCount: string;
+
+          /**
+           * The breakdown segment; null on All traffic.
+           */
+          breakdown?: Segment.Breakdown | null;
 
           observationIncompleteCount?: string | null;
 
@@ -7363,6 +8196,9 @@ export namespace DashboardResultsResponse {
 
             denominator: string;
 
+            /**
+             * Stable across segments and periods; id is not.
+             */
             key: string;
 
             kind: 'ANCHOR' | 'EVENT' | 'PAGE' | 'TERMINAL' | 'OMITTED_STEPS' | 'OTHER_EVENTS';
@@ -7901,6 +8737,38 @@ export namespace DashboardResultsResponse {
               }
             }
           }
+
+          /**
+           * The breakdown segment; null on All traffic.
+           */
+          export interface Breakdown {
+            /**
+             * Segment key: v:<value>, $other, or $none.
+             */
+            key: string;
+
+            kind: 'value' | 'other' | 'not_set';
+
+            label: string;
+
+            rank: number;
+
+            /**
+             * Null for other and not_set.
+             */
+            value: string | null;
+          }
+        }
+
+        /**
+         * The compared dates on a comparison series; null on the selected dates.
+         */
+        export interface Comparison {
+          from: string;
+
+          kind: 'previous_period' | 'previous_year' | 'custom';
+
+          to: string;
         }
       }
 

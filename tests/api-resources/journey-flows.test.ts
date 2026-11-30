@@ -500,8 +500,12 @@ describe('resource journeyFlows', () => {
   test('results: required and optional params', async () => {
     const response = await client.journeyFlows.results('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       expectedRevision: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      breakdown: 'breakdown',
+      comparison: 'comparison',
+      includeSamples: true,
       refresh: true,
       reportContextOverride: 'reportContextOverride',
+      topPathsLimit: 0,
     });
   });
 
@@ -521,8 +525,12 @@ describe('resource journeyFlows', () => {
   test('export: required and optional params', async () => {
     const response = await client.journeyFlows.export('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       expectedRevision: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      breakdown: 'breakdown',
+      comparison: 'comparison',
+      includeSamples: true,
       refresh: true,
       reportContextOverride: 'reportContextOverride',
+      topPathsLimit: 0,
     });
   });
 

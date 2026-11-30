@@ -6,11 +6,13 @@ import { RequestOptions } from '../internal/request-options';
 
 export class ReportBranding extends APIResource {
   /**
-   * Get the organization logo shown on Dashboards and Dashboard PDFs. Returns {
-   * logo: null } when no logo is set. Pass includeDataUrl=false to omit the image
-   * data and read only its format, dimensions, size, and update time. Requires
-   * Analytics Suite access. Requires API-key scope or current OAuth user permission:
-   * web-analytics:view
+   * Get the organization report branding: the logo shown on Dashboards,
+   * presentations, and PDF reports, and the brand color printed on PDF reports.
+   * Returns logo null when no logo is set and brandColor null when PDFs use the
+   * default navy. Pass includeDataUrl=false to omit the image data and read only its
+   * format, dimensions, size, and update time. Change the color with PATCH
+   * /rest/v1/report-branding/colors. Requires API-key scope or current OAuth user
+   * permission: web-analytics:view or organization:manage-report-branding
    */
   retrieve(
     query: ReportBrandingRetrieveParams | null | undefined = {},
@@ -20,12 +22,12 @@ export class ReportBranding extends APIResource {
   }
 
   /**
-   * Replace the organization logo used on Dashboards and Dashboard PDFs. Send
-   * contentType and base64 data for a PNG, JPEG, or WebP image of at most 524288
-   * bytes and 4096 pixels in each dimension. The bytes must match contentType; SVG
-   * is not accepted, so rasterize vector logos first. Requires Analytics Suite
-   * access and organization:manage-report-branding. Requires API-key scope or
-   * current OAuth user permission: organization:manage-report-branding
+   * Replace the organization logo used on Dashboards, presentations, and PDF
+   * reports. Send contentType and base64 data for a PNG, JPEG, or WebP image of at
+   * most 524288 bytes and 4096 pixels in each dimension. The bytes must match
+   * contentType; SVG is not accepted, so rasterize vector logos first. The brand
+   * color is unchanged. Requires API-key scope or current OAuth user permission:
+   * organization:manage-report-branding
    */
   replace(
     body: ReportBrandingReplaceParams,
@@ -35,28 +37,52 @@ export class ReportBranding extends APIResource {
   }
 
   /**
-   * Remove the organization logo from Dashboards and Dashboard PDFs. Succeeds when
-   * no logo is set. Requires Analytics Suite access and
-   * organization:manage-report-branding. Requires API-key scope or current OAuth
-   * user permission: organization:manage-report-branding
+   * Remove the organization logo from Dashboards, presentations, and PDF reports.
+   * Succeeds when no logo is set. The brand color is kept; clear it with PATCH
+   * /rest/v1/report-branding/colors and brandColor null. Requires API-key scope or
+   * current OAuth user permission: organization:manage-report-branding
    */
   delete(options?: RequestOptions): APIPromise<ReportBrandingDeleteResponse> {
     return this._client.delete('/rest/v1/report-branding/logo', options);
+  }
+
+  /**
+   * Set the brand color printed on PDF reports for the header rule, table headers,
+   * summary band, and (when dark enough for text) headings. Send brandColor as
+   * #RRGGBB in either case (it is stored and returned lowercase), or null to return
+   * to the Ours Privacy default navy; the logo is unchanged. New PDFs use the color
+   * right away. Read it back with GET /rest/v1/report-branding/logo. Requires
+   * API-key scope or current OAuth user permission:
+   * organization:manage-report-branding
+   */
+  update(
+    body: ReportBrandingUpdateParams,
+    options?: RequestOptions,
+  ): APIPromise<ReportBrandingUpdateResponse> {
+    return this._client.patch('/rest/v1/report-branding/colors', { body, ...options });
   }
 }
 
 export interface ReportBrandingRetrieveResponse {
   /**
-   * Organization logo shown on Dashboards and Dashboard PDFs, or null when none is
-   * set.
+   * Brand color as lowercase #rrggbb, printed on PDF reports for the header rule,
+   * table headers, summary band, and (when dark enough for text) headings, or null
+   * when PDFs use the Ours Privacy default navy. Independent of the logo: removing
+   * the logo keeps it.
+   */
+  brandColor: string | null;
+
+  /**
+   * Organization logo shown on Dashboards, presentations, and PDF reports, or null
+   * when none is set.
    */
   logo: ReportBrandingRetrieveResponse.Logo | null;
 }
 
 export namespace ReportBrandingRetrieveResponse {
   /**
-   * Organization logo shown on Dashboards and Dashboard PDFs, or null when none is
-   * set.
+   * Organization logo shown on Dashboards, presentations, and PDF reports, or null
+   * when none is set.
    */
   export interface Logo {
     /**
@@ -90,16 +116,24 @@ export namespace ReportBrandingRetrieveResponse {
 
 export interface ReportBrandingReplaceResponse {
   /**
-   * Organization logo shown on Dashboards and Dashboard PDFs, or null when none is
-   * set.
+   * Brand color as lowercase #rrggbb, printed on PDF reports for the header rule,
+   * table headers, summary band, and (when dark enough for text) headings, or null
+   * when PDFs use the Ours Privacy default navy. Independent of the logo: removing
+   * the logo keeps it.
+   */
+  brandColor: string | null;
+
+  /**
+   * Organization logo shown on Dashboards, presentations, and PDF reports, or null
+   * when none is set.
    */
   logo: ReportBrandingReplaceResponse.Logo | null;
 }
 
 export namespace ReportBrandingReplaceResponse {
   /**
-   * Organization logo shown on Dashboards and Dashboard PDFs, or null when none is
-   * set.
+   * Organization logo shown on Dashboards, presentations, and PDF reports, or null
+   * when none is set.
    */
   export interface Logo {
     /**
@@ -133,16 +167,75 @@ export namespace ReportBrandingReplaceResponse {
 
 export interface ReportBrandingDeleteResponse {
   /**
-   * Organization logo shown on Dashboards and Dashboard PDFs, or null when none is
-   * set.
+   * Brand color as lowercase #rrggbb, printed on PDF reports for the header rule,
+   * table headers, summary band, and (when dark enough for text) headings, or null
+   * when PDFs use the Ours Privacy default navy. Independent of the logo: removing
+   * the logo keeps it.
+   */
+  brandColor: string | null;
+
+  /**
+   * Organization logo shown on Dashboards, presentations, and PDF reports, or null
+   * when none is set.
    */
   logo: ReportBrandingDeleteResponse.Logo | null;
 }
 
 export namespace ReportBrandingDeleteResponse {
   /**
-   * Organization logo shown on Dashboards and Dashboard PDFs, or null when none is
-   * set.
+   * Organization logo shown on Dashboards, presentations, and PDF reports, or null
+   * when none is set.
+   */
+  export interface Logo {
+    /**
+     * Decoded image size in bytes.
+     */
+    byteSize: number;
+
+    contentType: 'image/png' | 'image/jpeg' | 'image/webp';
+
+    /**
+     * Image height in pixels.
+     */
+    height: number;
+
+    updatedAt: string;
+
+    updatedByUserId: string;
+
+    /**
+     * Image width in pixels.
+     */
+    width: number;
+
+    /**
+     * data: URL containing the base64 image. Returned by GET unless includeDataUrl is
+     * false; omitted from write responses.
+     */
+    dataUrl?: string;
+  }
+}
+
+export interface ReportBrandingUpdateResponse {
+  /**
+   * Brand color as lowercase #rrggbb, printed on PDF reports for the header rule,
+   * table headers, summary band, and (when dark enough for text) headings, or null
+   * when PDFs use the Ours Privacy default navy. Independent of the logo: removing
+   * the logo keeps it.
+   */
+  brandColor: string | null;
+
+  /**
+   * Organization logo shown on Dashboards, presentations, and PDF reports, or null
+   * when none is set.
+   */
+  logo: ReportBrandingUpdateResponse.Logo | null;
+}
+
+export namespace ReportBrandingUpdateResponse {
+  /**
+   * Organization logo shown on Dashboards, presentations, and PDF reports, or null
+   * when none is set.
    */
   export interface Logo {
     /**
@@ -196,12 +289,24 @@ export interface ReportBrandingReplaceParams {
   data: string;
 }
 
+export interface ReportBrandingUpdateParams {
+  /**
+   * Brand color as #RRGGBB in either case; it is stored and returned lowercase.
+   * Needs at least 3:1 contrast against white so it stays readable on the page;
+   * lighter colors are rejected. Send null to return to the Ours Privacy default
+   * navy; omit it to leave the color unchanged.
+   */
+  brandColor?: string | null;
+}
+
 export declare namespace ReportBranding {
   export {
     type ReportBrandingRetrieveResponse as ReportBrandingRetrieveResponse,
     type ReportBrandingReplaceResponse as ReportBrandingReplaceResponse,
     type ReportBrandingDeleteResponse as ReportBrandingDeleteResponse,
+    type ReportBrandingUpdateResponse as ReportBrandingUpdateResponse,
     type ReportBrandingRetrieveParams as ReportBrandingRetrieveParams,
     type ReportBrandingReplaceParams as ReportBrandingReplaceParams,
+    type ReportBrandingUpdateParams as ReportBrandingUpdateParams,
   };
 }
