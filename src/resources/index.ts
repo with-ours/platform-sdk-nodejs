@@ -286,6 +286,7 @@ export {
   Locations,
   type LocationListResponse,
   type LocationCreateResponse,
+  type LocationRetrieveResponse,
   type LocationUpdateResponse,
   type LocationEmbedCodeResponse,
   type LocationCreateParams,
