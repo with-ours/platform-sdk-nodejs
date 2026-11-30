@@ -83,11 +83,14 @@ export class JourneyFlows extends APIResource {
   }
 
   /**
-   * Compute a saved Journey Flow result. Pass refresh=true to recompute instead of
-   * serving a cached result for identical inputs. Requires expectedRevision and
-   * permits an optional complete report context override. Reports selecting specific
-   * sources also require source:view permission. Requires API-key scope or current
-   * OAuth user permission: web-analytics:view
+   * Compute a saved Journey Flow result. Requires expectedRevision and permits an
+   * optional complete report context override. Pass `breakdown` to add per-value
+   * segments after All traffic; nodes match across segments by `key`, not `id`. Pass
+   * `comparison` to add a series for other dates; neither is saved. `topPathsLimit`
+   * and `includeSamples=false` shrink large results. Results may be served from a
+   * recent cache; pass refresh=true to recompute. Reports selecting specific sources
+   * also require source:view permission. Requires API-key scope or current OAuth
+   * user permission: web-analytics:view
    */
   results(
     id: string,
@@ -100,10 +103,12 @@ export class JourneyFlows extends APIResource {
   /**
    * Export the saved Journey Flow as CSV with its effective scope, exact aggregate
    * counts, timing, graph and bounded Top Paths. Requires expectedRevision; display
-   * limits and omitted path weight are included. The response contains the CSV
-   * content and filename. Visitor and session samples are not included. Reports
-   * selecting specific sources also require source:view permission. Requires API-key
-   * scope or current OAuth user permission: web-analytics:view
+   * limits and omitted path weight are included. Accepts the same `breakdown` and
+   * `comparison` as the result route; rows then identify their period and segment.
+   * The response contains the CSV content and filename. Visitor and session samples
+   * are not included. Reports selecting specific sources also require source:view
+   * permission. Requires API-key scope or current OAuth user permission:
+   * web-analytics:view
    */
   export(
     id: string,
@@ -115,9 +120,10 @@ export class JourneyFlows extends APIResource {
 
   /**
    * Compute a bounded preview from a serialized Journey Flow definition, report
-   * context, and view. Use GraphQL when the serialized input exceeds the HTTP URL
-   * budget. Reports selecting specific sources also require source:view permission.
-   * Requires API-key scope or current OAuth user permission: web-analytics:view
+   * context, and view, optionally with a breakdown and comparison. Use GraphQL when
+   * the serialized input exceeds the HTTP URL budget. Reports selecting specific
+   * sources also require source:view permission. Requires API-key scope or current
+   * OAuth user permission: web-analytics:view
    */
   preview(query: JourneyFlowPreviewParams, options?: RequestOptions): APIPromise<JourneyFlowPreviewResponse> {
     return this._client.get('/rest/v1/journey-flows/preview', { query, ...options });
@@ -5077,8 +5083,16 @@ export interface JourneyFlowCapabilitiesResponse {
 
   maxAnchors: number;
 
+  /**
+   * Largest accepted breakdown limit.
+   */
+  maxBreakdownSegments: number;
+
   maxBuckets: number;
 
+  /**
+   * Always 0; use the comparison parameter instead.
+   */
   maxComparisons: number;
 
   maxExclusions: number;
@@ -5099,6 +5113,11 @@ export interface JourneyFlowCapabilitiesResponse {
 
   sampleLimitPerOutcome: number;
 
+  /**
+   * Accepted comparison kinds.
+   */
+  supportedComparisons: Array<'previous_period' | 'previous_year' | 'custom'>;
+
   supportedCounting: Array<'UNIQUE' | 'TOTALS' | 'SESSIONS'>;
 
   supportedMatcherKinds: Array<'EVENT' | 'PAGE'>;
@@ -5111,10 +5130,16 @@ export interface JourneyFlowCapabilitiesResponse {
 
   supportedVisualizations: Array<'SANKEY' | 'TOP_PATHS'>;
 
+  /**
+   * Whether the breakdown parameter is available.
+   */
   supportsBreakdowns: boolean;
 
   supportsCollapseRepeats: boolean;
 
+  /**
+   * Whether the comparison parameter is available.
+   */
   supportsComparisons: boolean;
 
   supportsCsvExport: boolean;
@@ -5187,6 +5212,16 @@ export namespace JourneyFlowResultsResponse {
     reentry: 'FIRST' | 'BEST';
 
     sourceIds: Array<string>;
+
+    /**
+     * The requested breakdown; null without one.
+     */
+    breakdown?: EffectiveContext.Breakdown | null;
+
+    /**
+     * The compared dates; null without a comparison.
+     */
+    comparison?: EffectiveContext.Comparison | null;
   }
 
   export namespace EffectiveContext {
@@ -5365,11 +5400,50 @@ export namespace JourneyFlowResultsResponse {
 
       to: string;
     }
+
+    /**
+     * The requested breakdown; null without one.
+     */
+    export interface Breakdown {
+      atAnchorId: string | null;
+
+      limit: number;
+
+      property: Breakdown.Property;
+
+      stepNumber: number | null;
+
+      truncated: boolean;
+
+      /**
+       * Distinct values seen.
+       */
+      valueCount: number;
+    }
+
+    export namespace Breakdown {
+      export interface Property {
+        property: string;
+
+        type: 'string' | 'number' | 'boolean';
+
+        path?: Array<string>;
+      }
+    }
+
+    /**
+     * The compared dates; null without a comparison.
+     */
+    export interface Comparison {
+      from: string;
+
+      kind: 'previous_period' | 'previous_year' | 'custom';
+
+      to: string;
+    }
   }
 
   export interface Execution {
-    cacheHit: boolean;
-
     generatedAt: string;
 
     queryId: string;
@@ -5377,8 +5451,6 @@ export namespace JourneyFlowResultsResponse {
     sampled: boolean;
 
     warnings: Array<Execution.Warning>;
-
-    cacheAgeMs?: number | null;
   }
 
   export namespace Execution {
@@ -5450,15 +5522,27 @@ export namespace JourneyFlowResultsResponse {
   }
 
   export interface Series {
+    /**
+     * Period: '' for the selected dates, or the comparison kind (previous_period,
+     * previous_year, custom).
+     */
     id: string;
 
     label: string;
 
     segments: Array<Series.Segment>;
+
+    /**
+     * The compared dates on a comparison series; null on the selected dates.
+     */
+    comparison?: Series.Comparison | null;
   }
 
   export namespace Series {
     export interface Segment {
+      /**
+       * '' for All traffic (always first), otherwise the breakdown segment key.
+       */
       id: string;
 
       columns: Array<Segment.Column>;
@@ -5484,6 +5568,11 @@ export namespace JourneyFlowResultsResponse {
       totalPathCount: string;
 
       unfocusedEntryCount: string;
+
+      /**
+       * The breakdown segment; null on All traffic.
+       */
+      breakdown?: Segment.Breakdown | null;
 
       observationIncompleteCount?: string | null;
 
@@ -5558,6 +5647,9 @@ export namespace JourneyFlowResultsResponse {
 
         denominator: string;
 
+        /**
+         * Stable across segments and periods; id is not.
+         */
         key: string;
 
         kind: 'ANCHOR' | 'EVENT' | 'PAGE' | 'TERMINAL' | 'OMITTED_STEPS' | 'OTHER_EVENTS';
@@ -6096,6 +6188,38 @@ export namespace JourneyFlowResultsResponse {
           }
         }
       }
+
+      /**
+       * The breakdown segment; null on All traffic.
+       */
+      export interface Breakdown {
+        /**
+         * Segment key: v:<value>, $other, or $none.
+         */
+        key: string;
+
+        kind: 'value' | 'other' | 'not_set';
+
+        label: string;
+
+        rank: number;
+
+        /**
+         * Null for other and not_set.
+         */
+        value: string | null;
+      }
+    }
+
+    /**
+     * The compared dates on a comparison series; null on the selected dates.
+     */
+    export interface Comparison {
+      from: string;
+
+      kind: 'previous_period' | 'previous_year' | 'custom';
+
+      to: string;
     }
   }
 
@@ -6179,6 +6303,16 @@ export namespace JourneyFlowPreviewResponse {
     reentry: 'FIRST' | 'BEST';
 
     sourceIds: Array<string>;
+
+    /**
+     * The requested breakdown; null without one.
+     */
+    breakdown?: EffectiveContext.Breakdown | null;
+
+    /**
+     * The compared dates; null without a comparison.
+     */
+    comparison?: EffectiveContext.Comparison | null;
   }
 
   export namespace EffectiveContext {
@@ -6357,11 +6491,50 @@ export namespace JourneyFlowPreviewResponse {
 
       to: string;
     }
+
+    /**
+     * The requested breakdown; null without one.
+     */
+    export interface Breakdown {
+      atAnchorId: string | null;
+
+      limit: number;
+
+      property: Breakdown.Property;
+
+      stepNumber: number | null;
+
+      truncated: boolean;
+
+      /**
+       * Distinct values seen.
+       */
+      valueCount: number;
+    }
+
+    export namespace Breakdown {
+      export interface Property {
+        property: string;
+
+        type: 'string' | 'number' | 'boolean';
+
+        path?: Array<string>;
+      }
+    }
+
+    /**
+     * The compared dates; null without a comparison.
+     */
+    export interface Comparison {
+      from: string;
+
+      kind: 'previous_period' | 'previous_year' | 'custom';
+
+      to: string;
+    }
   }
 
   export interface Execution {
-    cacheHit: boolean;
-
     generatedAt: string;
 
     queryId: string;
@@ -6369,8 +6542,6 @@ export namespace JourneyFlowPreviewResponse {
     sampled: boolean;
 
     warnings: Array<Execution.Warning>;
-
-    cacheAgeMs?: number | null;
   }
 
   export namespace Execution {
@@ -6442,15 +6613,27 @@ export namespace JourneyFlowPreviewResponse {
   }
 
   export interface Series {
+    /**
+     * Period: '' for the selected dates, or the comparison kind (previous_period,
+     * previous_year, custom).
+     */
     id: string;
 
     label: string;
 
     segments: Array<Series.Segment>;
+
+    /**
+     * The compared dates on a comparison series; null on the selected dates.
+     */
+    comparison?: Series.Comparison | null;
   }
 
   export namespace Series {
     export interface Segment {
+      /**
+       * '' for All traffic (always first), otherwise the breakdown segment key.
+       */
       id: string;
 
       columns: Array<Segment.Column>;
@@ -6476,6 +6659,11 @@ export namespace JourneyFlowPreviewResponse {
       totalPathCount: string;
 
       unfocusedEntryCount: string;
+
+      /**
+       * The breakdown segment; null on All traffic.
+       */
+      breakdown?: Segment.Breakdown | null;
 
       observationIncompleteCount?: string | null;
 
@@ -6550,6 +6738,9 @@ export namespace JourneyFlowPreviewResponse {
 
         denominator: string;
 
+        /**
+         * Stable across segments and periods; id is not.
+         */
         key: string;
 
         kind: 'ANCHOR' | 'EVENT' | 'PAGE' | 'TERMINAL' | 'OMITTED_STEPS' | 'OTHER_EVENTS';
@@ -7088,6 +7279,38 @@ export namespace JourneyFlowPreviewResponse {
           }
         }
       }
+
+      /**
+       * The breakdown segment; null on All traffic.
+       */
+      export interface Breakdown {
+        /**
+         * Segment key: v:<value>, $other, or $none.
+         */
+        key: string;
+
+        kind: 'value' | 'other' | 'not_set';
+
+        label: string;
+
+        rank: number;
+
+        /**
+         * Null for other and not_set.
+         */
+        value: string | null;
+      }
+    }
+
+    /**
+     * The compared dates on a comparison series; null on the selected dates.
+     */
+    export interface Comparison {
+      from: string;
+
+      kind: 'previous_period' | 'previous_year' | 'custom';
+
+      to: string;
     }
   }
 
@@ -9595,6 +9818,28 @@ export interface JourneyFlowResultsParams {
   expectedRevision: string;
 
   /**
+   * Split results by a property. JSON object
+   * {property:{property,path?,type},limit?}. type is string, number or boolean;
+   * limit is 1–10 (default 5). Properties come from GET
+   * /rest/v1/analytics/query-catalog. Optional atAnchorId names the anchor whose
+   * event supplies the value. Example:
+   * {"property":{"property":"session.device_type","type":"string"},"atAnchorId":"<anchor id>"}
+   */
+  breakdown?: string;
+
+  /**
+   * Compare with another range of the same length. JSON object {kind,from?}: kind is
+   * previous_period, previous_year or custom; custom requires from (YYYY-MM-DD).
+   * Example: {"kind":"previous_period"}
+   */
+  comparison?: string;
+
+  /**
+   * Include sample visitor and session IDs; defaults to true.
+   */
+  includeSamples?: boolean;
+
+  /**
    * Recompute instead of serving a cached result for identical inputs.
    */
   refresh?: boolean;
@@ -9603,6 +9848,11 @@ export interface JourneyFlowResultsParams {
    * Complete report context override; JSON-encoded in the REST query string.
    */
   reportContextOverride?: string;
+
+  /**
+   * Top paths per segment, at most the saved view's topPaths.
+   */
+  topPathsLimit?: number;
 }
 
 export interface JourneyFlowExportParams {
@@ -9613,6 +9863,28 @@ export interface JourneyFlowExportParams {
   expectedRevision: string;
 
   /**
+   * Split results by a property. JSON object
+   * {property:{property,path?,type},limit?}. type is string, number or boolean;
+   * limit is 1–10 (default 5). Properties come from GET
+   * /rest/v1/analytics/query-catalog. Optional atAnchorId names the anchor whose
+   * event supplies the value. Example:
+   * {"property":{"property":"session.device_type","type":"string"},"atAnchorId":"<anchor id>"}
+   */
+  breakdown?: string;
+
+  /**
+   * Compare with another range of the same length. JSON object {kind,from?}: kind is
+   * previous_period, previous_year or custom; custom requires from (YYYY-MM-DD).
+   * Example: {"kind":"previous_period"}
+   */
+  comparison?: string;
+
+  /**
+   * Include sample visitor and session IDs; defaults to true.
+   */
+  includeSamples?: boolean;
+
+  /**
    * Recompute instead of serving a cached result for identical inputs.
    */
   refresh?: boolean;
@@ -9621,12 +9893,18 @@ export interface JourneyFlowExportParams {
    * Complete report context override; JSON-encoded in the REST query string.
    */
   reportContextOverride?: string;
+
+  /**
+   * Top paths per segment, at most the saved view's topPaths.
+   */
+  topPathsLimit?: number;
 }
 
 export interface JourneyFlowPreviewParams {
   /**
-   * Object with required definition, reportContext, and view, plus optional refresh.
-   * JSON-encode input in the REST query string; maximum 16384 bytes.
+   * Object with required definition, reportContext, and view, plus optional refresh,
+   * breakdown, and comparison. JSON-encode input in the REST query string; maximum
+   * 16384 bytes.
    */
   input: string;
 }

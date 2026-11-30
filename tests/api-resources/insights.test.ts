@@ -248,6 +248,7 @@ describe('resource insights', () => {
   test('results: required and optional params', async () => {
     const response = await client.insights.results('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       expectedRevision: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      breakdown: 'breakdown',
       comparison: 'comparison',
       cumulativeOverride: true,
       reportContextOverride: 'reportContextOverride',

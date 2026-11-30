@@ -216,6 +216,12 @@ export namespace QueryEventCatalogResponse {
     scope: string;
 
     /**
+     * False when the field identifies a person, so reports can filter on it but not
+     * break down by it.
+     */
+    supportsBreakdown: boolean;
+
+    /**
      * Value type the filter compares against.
      */
     type: string;
@@ -265,6 +271,12 @@ export namespace QueryEventPropertySuggestionsResponse {
      * Property bag the path belongs to.
      */
     property: 'event.properties' | 'event.visitor_properties';
+
+    /**
+     * False when the path identifies a person, so reports can filter on it but not
+     * break down by it.
+     */
+    supportsBreakdown: boolean;
 
     /**
      * Value type observed at this path.

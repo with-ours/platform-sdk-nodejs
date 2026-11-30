@@ -145,10 +145,36 @@ export namespace WebAnalyticsOverviewInsightResponse {
 
     to: string;
 
+    breakdown?: Scope.Breakdown | null;
+
     comparison?: Scope.Comparison | null;
   }
 
   export namespace Scope {
+    export interface Breakdown {
+      atAnchorId: string | null;
+
+      limit: number;
+
+      property: Breakdown.Property;
+
+      stepNumber: number | null;
+
+      truncated: boolean;
+
+      valueCount: number;
+    }
+
+    export namespace Breakdown {
+      export interface Property {
+        property: string;
+
+        type: 'string' | 'number' | 'boolean';
+
+        path?: Array<string>;
+      }
+    }
+
     export interface Comparison {
       from: string;
 
@@ -174,6 +200,8 @@ export namespace WebAnalyticsOverviewInsightResponse {
     points: Array<Series.Point>;
 
     rangeValue: number | null;
+
+    segment?: Series.Segment | null;
   }
 
   export namespace Series {
@@ -195,6 +223,18 @@ export namespace WebAnalyticsOverviewInsightResponse {
       raw: number | null;
 
       smoothed: number | null;
+    }
+
+    export interface Segment {
+      key: string;
+
+      kind: 'value' | 'other' | 'not_set';
+
+      label: string;
+
+      rank: number;
+
+      value: string | null;
     }
   }
 }
