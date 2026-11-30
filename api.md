@@ -286,6 +286,7 @@ Types:
 
 - <code><a href="./src/resources/locations.ts">LocationListResponse</a></code>
 - <code><a href="./src/resources/locations.ts">LocationCreateResponse</a></code>
+- <code><a href="./src/resources/locations.ts">LocationRetrieveResponse</a></code>
 - <code><a href="./src/resources/locations.ts">LocationUpdateResponse</a></code>
 - <code><a href="./src/resources/locations.ts">LocationEmbedCodeResponse</a></code>
 
@@ -293,6 +294,7 @@ Methods:
 
 - <code title="get /rest/v1/locations">client.locations.<a href="./src/resources/locations.ts">list</a>() -> LocationListResponse</code>
 - <code title="post /rest/v1/locations">client.locations.<a href="./src/resources/locations.ts">create</a>({ ...params }) -> LocationCreateResponse</code>
+- <code title="get /rest/v1/locations/{id}">client.locations.<a href="./src/resources/locations.ts">retrieve</a>(id) -> LocationRetrieveResponse</code>
 - <code title="patch /rest/v1/locations/{id}">client.locations.<a href="./src/resources/locations.ts">update</a>(id, { ...params }) -> LocationUpdateResponse</code>
 - <code title="get /rest/v1/locations/{id}/embed-code">client.locations.<a href="./src/resources/locations.ts">embedCode</a>(id, { ...params }) -> LocationEmbedCodeResponse</code>
 
