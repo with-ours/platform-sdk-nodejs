@@ -67,13 +67,16 @@ export class Funnels extends APIResource {
   /**
    * Compute funnel step analytics from the funnel’s saved `queryDefinition` over a
    * requested date window. Returns per-step visitor counts, conversion rates,
-   * drop-off rates, average time to next step, sample session IDs for replay, and
-   * the resolved entry/observation scope. Results are computed on demand from event
-   * data at request time; ad hoc filter, saved-scope, and web-source overrides are
-   * not accepted. Observation completeness is null when the source coverage
-   * watermark is unavailable. `to` must be on or after `from`, and the window may
-   * span at most 93 days including both endpoints. Requires API-key scope or current
-   * OAuth user permission: web-analytics:view
+   * drop-off rates, average time to next step, sample session IDs for replay (omit
+   * them with `includeSamples=false`), and the resolved entry/observation scope.
+   * Pass `breakdown` to split the funnel by one property (top values plus Other and
+   * (not set)) and `comparison` to add the same metrics for other dates. Neither is
+   * saved with the funnel. Ad hoc filter, saved-scope, and web-source overrides are
+   * not accepted. Results may be served from a recent cache; pass `refresh=true` to
+   * recompute. Observation completeness is null when the source coverage watermark
+   * is unavailable. `to` must be on or after `from`, and the window may span at most
+   * 93 days including both endpoints. Requires API-key scope or current OAuth user
+   * permission: web-analytics:view
    */
   results(
     id: string,
@@ -1280,6 +1283,16 @@ export interface FunnelResultsResponse {
   totalVisitors: number;
 
   /**
+   * Per-segment results when `breakdown` was requested; null otherwise.
+   */
+  breakdown?: FunnelResultsResponse.Breakdown | null;
+
+  /**
+   * Results for the compared dates when `comparison` was requested; null otherwise.
+   */
+  comparison?: FunnelResultsResponse.Comparison | null;
+
+  /**
    * Average time from first step to last step in seconds. Null when no completions.
    */
   overallAvgTimeToConversion?: number | null;
@@ -1347,6 +1360,291 @@ export namespace FunnelResultsResponse {
      * Average incoming hop time from the previous step to this step, in seconds.
      */
     avgTimeToNextStep?: number | null;
+  }
+
+  /**
+   * Per-segment results when `breakdown` was requested; null otherwise.
+   */
+  export interface Breakdown {
+    scope: Breakdown.Scope;
+
+    /**
+     * Segments in rank order.
+     */
+    segments: Array<Breakdown.Segment>;
+  }
+
+  export namespace Breakdown {
+    export interface Scope {
+      atAnchorId: string | null;
+
+      limit: number;
+
+      property: Scope.Property;
+
+      stepNumber: number | null;
+
+      truncated: boolean;
+
+      /**
+       * Distinct values seen.
+       */
+      valueCount: number;
+    }
+
+    export namespace Scope {
+      export interface Property {
+        property: string;
+
+        type: 'string' | 'number' | 'boolean';
+
+        path?: Array<string>;
+      }
+    }
+
+    export interface Segment {
+      /**
+       * Ratio of last-step to first-step volume in this segment, as a percentage.
+       */
+      overallConversionRate: number;
+
+      segment: Segment.Segment;
+
+      /**
+       * Per-step results for this segment.
+       */
+      steps: Array<Segment.Step>;
+
+      /**
+       * First-step volume in this segment.
+       */
+      totalVisitors: number;
+
+      /**
+       * Average time from first step to last step in seconds. Null when no completions.
+       */
+      overallAvgTimeToConversion?: number | null;
+    }
+
+    export namespace Segment {
+      export interface Segment {
+        /**
+         * Segment key: v:<value>, $other, or $none.
+         */
+        key: string;
+
+        kind: 'value' | 'other' | 'not_set';
+
+        label: string;
+
+        rank: number;
+
+        /**
+         * Null for other and not_set.
+         */
+        value: string | null;
+      }
+
+      export interface Step {
+        conversionCount: number;
+
+        /**
+         * Step ratio as a percentage. Event-counting ratios may exceed 100%.
+         */
+        conversionRate: number;
+
+        /**
+         * Drop-off percentage for participant counting; zero when the previous step volume
+         * is zero. Not a participant loss measure for event counting.
+         */
+        dropOffRate: number;
+
+        dropOffSessionIds: Array<string>;
+
+        dropOffVisitorIds: Array<string>;
+
+        /**
+         * Ratio to first-step volume as a percentage. Event-counting ratios may exceed
+         * 100%.
+         */
+        overallConversionRate: number;
+
+        sessionIds: Array<string>;
+
+        stepNumber: number;
+
+        /**
+         * Step volume using the saved counting method: unique people, sessions, or events.
+         */
+        visitorCount: number;
+
+        visitorIds: Array<string>;
+
+        /**
+         * Average incoming hop time from the previous step to this step, in seconds.
+         */
+        avgTimeToNextStep?: number | null;
+      }
+    }
+  }
+
+  /**
+   * Results for the compared dates when `comparison` was requested; null otherwise.
+   */
+  export interface Comparison {
+    overallConversionRate: number;
+
+    scope: Comparison.Scope;
+
+    /**
+     * Same keys and order as `breakdown.segments`.
+     */
+    segments: Array<Comparison.Segment>;
+
+    /**
+     * Per-step results for the compared dates. Sample ID arrays are empty.
+     */
+    steps: Array<Comparison.Step>;
+
+    totalVisitors: number;
+
+    overallAvgTimeToConversion?: number | null;
+  }
+
+  export namespace Comparison {
+    export interface Scope {
+      from: string;
+
+      kind: 'previous_period' | 'previous_year' | 'custom';
+
+      to: string;
+    }
+
+    export interface Segment {
+      /**
+       * Ratio of last-step to first-step volume in this segment, as a percentage.
+       */
+      overallConversionRate: number;
+
+      segment: Segment.Segment;
+
+      /**
+       * Per-step results for this segment.
+       */
+      steps: Array<Segment.Step>;
+
+      /**
+       * First-step volume in this segment.
+       */
+      totalVisitors: number;
+
+      /**
+       * Average time from first step to last step in seconds. Null when no completions.
+       */
+      overallAvgTimeToConversion?: number | null;
+    }
+
+    export namespace Segment {
+      export interface Segment {
+        /**
+         * Segment key: v:<value>, $other, or $none.
+         */
+        key: string;
+
+        kind: 'value' | 'other' | 'not_set';
+
+        label: string;
+
+        rank: number;
+
+        /**
+         * Null for other and not_set.
+         */
+        value: string | null;
+      }
+
+      export interface Step {
+        conversionCount: number;
+
+        /**
+         * Step ratio as a percentage. Event-counting ratios may exceed 100%.
+         */
+        conversionRate: number;
+
+        /**
+         * Drop-off percentage for participant counting; zero when the previous step volume
+         * is zero. Not a participant loss measure for event counting.
+         */
+        dropOffRate: number;
+
+        dropOffSessionIds: Array<string>;
+
+        dropOffVisitorIds: Array<string>;
+
+        /**
+         * Ratio to first-step volume as a percentage. Event-counting ratios may exceed
+         * 100%.
+         */
+        overallConversionRate: number;
+
+        sessionIds: Array<string>;
+
+        stepNumber: number;
+
+        /**
+         * Step volume using the saved counting method: unique people, sessions, or events.
+         */
+        visitorCount: number;
+
+        visitorIds: Array<string>;
+
+        /**
+         * Average incoming hop time from the previous step to this step, in seconds.
+         */
+        avgTimeToNextStep?: number | null;
+      }
+    }
+
+    export interface Step {
+      conversionCount: number;
+
+      /**
+       * Step ratio as a percentage. Event-counting ratios may exceed 100%.
+       */
+      conversionRate: number;
+
+      /**
+       * Drop-off percentage for participant counting; zero when the previous step volume
+       * is zero. Not a participant loss measure for event counting.
+       */
+      dropOffRate: number;
+
+      dropOffSessionIds: Array<string>;
+
+      dropOffVisitorIds: Array<string>;
+
+      /**
+       * Ratio to first-step volume as a percentage. Event-counting ratios may exceed
+       * 100%.
+       */
+      overallConversionRate: number;
+
+      sessionIds: Array<string>;
+
+      stepNumber: number;
+
+      /**
+       * Step volume using the saved counting method: unique people, sessions, or events.
+       */
+      visitorCount: number;
+
+      visitorIds: Array<string>;
+
+      /**
+       * Average incoming hop time from the previous step to this step, in seconds.
+       */
+      avgTimeToNextStep?: number | null;
+    }
   }
 }
 
@@ -1800,12 +2098,39 @@ export interface FunnelResultsParams {
   to: string;
 
   /**
+   * Split results by a property. JSON object
+   * {property:{property,path?,type},limit?}. type is string, number or boolean;
+   * limit is 1–10 (default 5). Properties come from GET
+   * /rest/v1/analytics/query-catalog. Optional stepNumber (default 1) is the step
+   * whose event supplies the value; any-order funnels accept only 1. Example:
+   * {"property":{"property":"event.properties","path":["plan"],"type":"string"},"stepNumber":2}
+   */
+  breakdown?: string;
+
+  /**
+   * Compare with another range of the same length. JSON object {kind,from?}: kind is
+   * previous_period, previous_year or custom; custom requires from (YYYY-MM-DD).
+   * Example: {"kind":"previous_period"}
+   */
+  comparison?: string;
+
+  /**
    * Use the saved funnel response's updatedAt from GET /funnels/{id} (MCP:
    * get_funnel.updatedAt) to require that definition revision. Results return the
    * same revision as definitionUpdatedAt. Returns a conflict if the funnel has
    * changed; omit to use the latest saved definition.
    */
   expectedDefinitionUpdatedAt?: string;
+
+  /**
+   * Include sample visitor and session IDs; defaults to true.
+   */
+  includeSamples?: boolean;
+
+  /**
+   * Results may be served from a recent cache; pass refresh=true to recompute.
+   */
+  refresh?: boolean;
 }
 
 export declare namespace Funnels {

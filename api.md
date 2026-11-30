@@ -787,12 +787,14 @@ Types:
 - <code><a href="./src/resources/report-branding.ts">ReportBrandingRetrieveResponse</a></code>
 - <code><a href="./src/resources/report-branding.ts">ReportBrandingReplaceResponse</a></code>
 - <code><a href="./src/resources/report-branding.ts">ReportBrandingDeleteResponse</a></code>
+- <code><a href="./src/resources/report-branding.ts">ReportBrandingUpdateResponse</a></code>
 
 Methods:
 
 - <code title="get /rest/v1/report-branding/logo">client.reportBranding.<a href="./src/resources/report-branding.ts">retrieve</a>({ ...params }) -> ReportBrandingRetrieveResponse</code>
 - <code title="put /rest/v1/report-branding/logo">client.reportBranding.<a href="./src/resources/report-branding.ts">replace</a>({ ...params }) -> ReportBrandingReplaceResponse</code>
 - <code title="delete /rest/v1/report-branding/logo">client.reportBranding.<a href="./src/resources/report-branding.ts">delete</a>() -> ReportBrandingDeleteResponse</code>
+- <code title="patch /rest/v1/report-branding/colors">client.reportBranding.<a href="./src/resources/report-branding.ts">update</a>({ ...params }) -> ReportBrandingUpdateResponse</code>
 
 # AttributionReports
 

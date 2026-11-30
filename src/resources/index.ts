@@ -367,8 +367,10 @@ export {
   type ReportBrandingRetrieveResponse,
   type ReportBrandingReplaceResponse,
   type ReportBrandingDeleteResponse,
+  type ReportBrandingUpdateResponse,
   type ReportBrandingRetrieveParams,
   type ReportBrandingReplaceParams,
+  type ReportBrandingUpdateParams,
 } from './report-branding';
 export {
   SessionReplays,

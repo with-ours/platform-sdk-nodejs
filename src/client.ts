@@ -388,6 +388,8 @@ import {
   ReportBrandingReplaceResponse,
   ReportBrandingRetrieveParams,
   ReportBrandingRetrieveResponse,
+  ReportBrandingUpdateParams,
+  ReportBrandingUpdateResponse,
 } from './resources/report-branding';
 import {
   SessionReplayListParams,
@@ -2052,8 +2054,10 @@ export declare namespace OursPrivacyPlatform {
     type ReportBrandingRetrieveResponse as ReportBrandingRetrieveResponse,
     type ReportBrandingReplaceResponse as ReportBrandingReplaceResponse,
     type ReportBrandingDeleteResponse as ReportBrandingDeleteResponse,
+    type ReportBrandingUpdateResponse as ReportBrandingUpdateResponse,
     type ReportBrandingRetrieveParams as ReportBrandingRetrieveParams,
     type ReportBrandingReplaceParams as ReportBrandingReplaceParams,
+    type ReportBrandingUpdateParams as ReportBrandingUpdateParams,
   };
 
   export {
