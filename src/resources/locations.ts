@@ -26,11 +26,19 @@ export class Locations extends APIResource {
   }
 
   /**
+   * Retrieve a location and its address and map configuration by id. Requires
+   * API-key scope or current OAuth user permission: maps:find
+   */
+  retrieve(id: string, options?: RequestOptions): APIPromise<LocationRetrieveResponse> {
+    return this._client.get(path`/rest/v1/locations/${id}`, options);
+  }
+
+  /**
    * Partially update a location. Only the fields you send are changed.
    * `additionalAddresses` is replaced wholesale when sent — partial item updates are
-   * not merged. The map's computed center is recalculated on every PATCH from the
-   * latest coordinates. Requires API-key scope or current OAuth user permission:
-   * maps:update
+   * not merged. The map's computed center is recalculated from the latest
+   * coordinates unless you send `center` explicitly. Requires API-key scope or
+   * current OAuth user permission: maps:update
    */
   update(
     id: string,
@@ -59,380 +67,1051 @@ export class Locations extends APIResource {
 }
 
 export interface LocationListResponse {
+  /**
+   * Locations visible to this account.
+   */
   entities: Array<LocationListResponse.Entity>;
 }
 
 export namespace LocationListResponse {
   export interface Entity {
+    /**
+     * Unique id of the location.
+     */
     id: string;
 
+    /**
+     * Account that owns the location.
+     */
     accountId: string;
 
     additionalAddresses?: Array<Entity.AdditionalAddress> | null;
 
+    /**
+     * Center point used to display the map.
+     */
     center?: Entity.Center | null;
 
+    /**
+     * City.
+     */
     city?: string | null;
 
+    /**
+     * Country.
+     */
     country?: string | null;
 
+    /**
+     * When the location was created.
+     */
     createdAt?: string | null;
 
+    /**
+     * Custom domain used by the map embed.
+     */
     customDomain?: string | null;
 
+    /**
+     * Latitude coordinate.
+     */
     latitude?: number | null;
 
+    /**
+     * First address line.
+     */
     line1?: string | null;
 
+    /**
+     * Second address line.
+     */
     line2?: string | null;
 
+    /**
+     * Longitude coordinate.
+     */
     longitude?: number | null;
 
+    /**
+     * Name of the map.
+     */
     mapName?: string | null;
 
+    /**
+     * Name of the location.
+     */
     name?: string | null;
 
+    /**
+     * Phone number for the location.
+     */
     phoneNumber?: string | null;
 
+    /**
+     * State or region.
+     */
     state?: string | null;
 
+    /**
+     * When the location was last updated.
+     */
     updatedAt?: string | null;
 
+    /**
+     * Link text for the website URL.
+     */
     websiteLinkText?: string | null;
 
+    /**
+     * Website URL for the location.
+     */
     websiteUrl?: string | null;
 
+    /**
+     * Postal code.
+     */
     zip?: string | null;
   }
 
   export namespace Entity {
     export interface AdditionalAddress {
+      /**
+       * City.
+       */
       city?: string | null;
 
+      /**
+       * Country.
+       */
       country?: string | null;
 
+      /**
+       * Latitude coordinate.
+       */
       latitude?: number | null;
 
+      /**
+       * First address line.
+       */
       line1?: string | null;
 
+      /**
+       * Second address line.
+       */
       line2?: string | null;
 
+      /**
+       * Longitude coordinate.
+       */
       longitude?: number | null;
 
+      /**
+       * Name of this address.
+       */
       name?: string | null;
 
+      /**
+       * Phone number for this address.
+       */
       phoneNumber?: string | null;
 
+      /**
+       * State or region.
+       */
       state?: string | null;
 
+      /**
+       * Link text for the website URL.
+       */
       websiteLinkText?: string | null;
 
+      /**
+       * Website URL for this address.
+       */
       websiteUrl?: string | null;
 
+      /**
+       * Postal code.
+       */
       zip?: string | null;
     }
 
+    /**
+     * Center point used to display the map.
+     */
     export interface Center {
+      /**
+       * Latitude coordinate.
+       */
       latitude: number;
 
+      /**
+       * Longitude coordinate.
+       */
       longitude: number;
     }
   }
 }
 
 export interface LocationCreateResponse {
+  /**
+   * Unique id of the location.
+   */
   id: string;
 
+  /**
+   * Account that owns the location.
+   */
   accountId: string;
 
   additionalAddresses?: Array<LocationCreateResponse.AdditionalAddress> | null;
 
+  /**
+   * Center point used to display the map.
+   */
   center?: LocationCreateResponse.Center | null;
 
+  /**
+   * City.
+   */
   city?: string | null;
 
+  /**
+   * Country.
+   */
   country?: string | null;
 
+  /**
+   * When the location was created.
+   */
   createdAt?: string | null;
 
+  /**
+   * Custom domain used by the map embed.
+   */
   customDomain?: string | null;
 
+  /**
+   * Latitude coordinate.
+   */
   latitude?: number | null;
 
+  /**
+   * First address line.
+   */
   line1?: string | null;
 
+  /**
+   * Second address line.
+   */
   line2?: string | null;
 
+  /**
+   * Longitude coordinate.
+   */
   longitude?: number | null;
 
+  /**
+   * Name of the map.
+   */
   mapName?: string | null;
 
+  /**
+   * Name of the location.
+   */
   name?: string | null;
 
+  /**
+   * Phone number for the location.
+   */
   phoneNumber?: string | null;
 
+  /**
+   * State or region.
+   */
   state?: string | null;
 
+  /**
+   * When the location was last updated.
+   */
   updatedAt?: string | null;
 
+  /**
+   * Link text for the website URL.
+   */
   websiteLinkText?: string | null;
 
+  /**
+   * Website URL for the location.
+   */
   websiteUrl?: string | null;
 
+  /**
+   * Postal code.
+   */
   zip?: string | null;
 }
 
 export namespace LocationCreateResponse {
   export interface AdditionalAddress {
+    /**
+     * City.
+     */
     city?: string | null;
 
+    /**
+     * Country.
+     */
     country?: string | null;
 
+    /**
+     * Latitude coordinate.
+     */
     latitude?: number | null;
 
+    /**
+     * First address line.
+     */
     line1?: string | null;
 
+    /**
+     * Second address line.
+     */
     line2?: string | null;
 
+    /**
+     * Longitude coordinate.
+     */
     longitude?: number | null;
 
+    /**
+     * Name of this address.
+     */
     name?: string | null;
 
+    /**
+     * Phone number for this address.
+     */
     phoneNumber?: string | null;
 
+    /**
+     * State or region.
+     */
     state?: string | null;
 
+    /**
+     * Link text for the website URL.
+     */
     websiteLinkText?: string | null;
 
+    /**
+     * Website URL for this address.
+     */
     websiteUrl?: string | null;
 
+    /**
+     * Postal code.
+     */
     zip?: string | null;
   }
 
+  /**
+   * Center point used to display the map.
+   */
   export interface Center {
+    /**
+     * Latitude coordinate.
+     */
     latitude: number;
 
+    /**
+     * Longitude coordinate.
+     */
+    longitude: number;
+  }
+}
+
+export interface LocationRetrieveResponse {
+  /**
+   * Unique id of the location.
+   */
+  id: string;
+
+  /**
+   * Account that owns the location.
+   */
+  accountId: string;
+
+  additionalAddresses?: Array<LocationRetrieveResponse.AdditionalAddress> | null;
+
+  /**
+   * Center point used to display the map.
+   */
+  center?: LocationRetrieveResponse.Center | null;
+
+  /**
+   * City.
+   */
+  city?: string | null;
+
+  /**
+   * Country.
+   */
+  country?: string | null;
+
+  /**
+   * When the location was created.
+   */
+  createdAt?: string | null;
+
+  /**
+   * Custom domain used by the map embed.
+   */
+  customDomain?: string | null;
+
+  /**
+   * Latitude coordinate.
+   */
+  latitude?: number | null;
+
+  /**
+   * First address line.
+   */
+  line1?: string | null;
+
+  /**
+   * Second address line.
+   */
+  line2?: string | null;
+
+  /**
+   * Longitude coordinate.
+   */
+  longitude?: number | null;
+
+  /**
+   * Name of the map.
+   */
+  mapName?: string | null;
+
+  /**
+   * Name of the location.
+   */
+  name?: string | null;
+
+  /**
+   * Phone number for the location.
+   */
+  phoneNumber?: string | null;
+
+  /**
+   * State or region.
+   */
+  state?: string | null;
+
+  /**
+   * When the location was last updated.
+   */
+  updatedAt?: string | null;
+
+  /**
+   * Link text for the website URL.
+   */
+  websiteLinkText?: string | null;
+
+  /**
+   * Website URL for the location.
+   */
+  websiteUrl?: string | null;
+
+  /**
+   * Postal code.
+   */
+  zip?: string | null;
+}
+
+export namespace LocationRetrieveResponse {
+  export interface AdditionalAddress {
+    /**
+     * City.
+     */
+    city?: string | null;
+
+    /**
+     * Country.
+     */
+    country?: string | null;
+
+    /**
+     * Latitude coordinate.
+     */
+    latitude?: number | null;
+
+    /**
+     * First address line.
+     */
+    line1?: string | null;
+
+    /**
+     * Second address line.
+     */
+    line2?: string | null;
+
+    /**
+     * Longitude coordinate.
+     */
+    longitude?: number | null;
+
+    /**
+     * Name of this address.
+     */
+    name?: string | null;
+
+    /**
+     * Phone number for this address.
+     */
+    phoneNumber?: string | null;
+
+    /**
+     * State or region.
+     */
+    state?: string | null;
+
+    /**
+     * Link text for the website URL.
+     */
+    websiteLinkText?: string | null;
+
+    /**
+     * Website URL for this address.
+     */
+    websiteUrl?: string | null;
+
+    /**
+     * Postal code.
+     */
+    zip?: string | null;
+  }
+
+  /**
+   * Center point used to display the map.
+   */
+  export interface Center {
+    /**
+     * Latitude coordinate.
+     */
+    latitude: number;
+
+    /**
+     * Longitude coordinate.
+     */
     longitude: number;
   }
 }
 
 export interface LocationUpdateResponse {
+  /**
+   * Unique id of the location.
+   */
   id: string;
 
+  /**
+   * Account that owns the location.
+   */
   accountId: string;
 
   additionalAddresses?: Array<LocationUpdateResponse.AdditionalAddress> | null;
 
+  /**
+   * Center point used to display the map.
+   */
   center?: LocationUpdateResponse.Center | null;
 
+  /**
+   * City.
+   */
   city?: string | null;
 
+  /**
+   * Country.
+   */
   country?: string | null;
 
+  /**
+   * When the location was created.
+   */
   createdAt?: string | null;
 
+  /**
+   * Custom domain used by the map embed.
+   */
   customDomain?: string | null;
 
+  /**
+   * Latitude coordinate.
+   */
   latitude?: number | null;
 
+  /**
+   * First address line.
+   */
   line1?: string | null;
 
+  /**
+   * Second address line.
+   */
   line2?: string | null;
 
+  /**
+   * Longitude coordinate.
+   */
   longitude?: number | null;
 
+  /**
+   * Name of the map.
+   */
   mapName?: string | null;
 
+  /**
+   * Name of the location.
+   */
   name?: string | null;
 
+  /**
+   * Phone number for the location.
+   */
   phoneNumber?: string | null;
 
+  /**
+   * State or region.
+   */
   state?: string | null;
 
+  /**
+   * When the location was last updated.
+   */
   updatedAt?: string | null;
 
+  /**
+   * Link text for the website URL.
+   */
   websiteLinkText?: string | null;
 
+  /**
+   * Website URL for the location.
+   */
   websiteUrl?: string | null;
 
+  /**
+   * Postal code.
+   */
   zip?: string | null;
 }
 
 export namespace LocationUpdateResponse {
   export interface AdditionalAddress {
+    /**
+     * City.
+     */
     city?: string | null;
 
+    /**
+     * Country.
+     */
     country?: string | null;
 
+    /**
+     * Latitude coordinate.
+     */
     latitude?: number | null;
 
+    /**
+     * First address line.
+     */
     line1?: string | null;
 
+    /**
+     * Second address line.
+     */
     line2?: string | null;
 
+    /**
+     * Longitude coordinate.
+     */
     longitude?: number | null;
 
+    /**
+     * Name of this address.
+     */
     name?: string | null;
 
+    /**
+     * Phone number for this address.
+     */
     phoneNumber?: string | null;
 
+    /**
+     * State or region.
+     */
     state?: string | null;
 
+    /**
+     * Link text for the website URL.
+     */
     websiteLinkText?: string | null;
 
+    /**
+     * Website URL for this address.
+     */
     websiteUrl?: string | null;
 
+    /**
+     * Postal code.
+     */
     zip?: string | null;
   }
 
+  /**
+   * Center point used to display the map.
+   */
   export interface Center {
+    /**
+     * Latitude coordinate.
+     */
     latitude: number;
 
+    /**
+     * Longitude coordinate.
+     */
     longitude: number;
   }
 }
 
 export interface LocationEmbedCodeResponse {
   /**
-   * Self-contained HTML snippet (a `<style>` + `<div>` wrapping an `<iframe>`, plus
-   * an optional JSON-LD `<script>`) ready to paste into any page. The iframe `src`
-   * points to the maps CDN for the current stage.
+   * Paste-ready HTML snippet containing the map iframe and optional JSON-LD.
    */
   embedCode: string;
 }
 
 export interface LocationCreateParams {
+  /**
+   * Additional map locations.
+   */
   additionalAddresses?: Array<LocationCreateParams.AdditionalAddress> | null;
 
+  /**
+   * Center point used to display the map.
+   */
   center?: LocationCreateParams.Center | null;
 
+  /**
+   * City.
+   */
   city?: string | null;
 
+  /**
+   * Country.
+   */
   country?: string | null;
 
+  /**
+   * Custom domain used by the map embed.
+   */
   customDomain?: string | null;
 
+  /**
+   * Latitude coordinate.
+   */
   latitude?: number | null;
 
+  /**
+   * First address line.
+   */
   line1?: string | null;
 
+  /**
+   * Second address line.
+   */
   line2?: string | null;
 
+  /**
+   * Longitude coordinate.
+   */
   longitude?: number | null;
 
+  /**
+   * Name of the map.
+   */
   mapName?: string | null;
 
+  /**
+   * Name of the location.
+   */
   name?: string | null;
 
+  /**
+   * Phone number for the location.
+   */
   phoneNumber?: string | null;
 
+  /**
+   * State or region.
+   */
   state?: string | null;
 
+  /**
+   * Link text for the website URL.
+   */
   websiteLinkText?: string | null;
 
+  /**
+   * Website URL for the location.
+   */
   websiteUrl?: string | null;
 
+  /**
+   * Postal code.
+   */
   zip?: string | null;
 }
 
 export namespace LocationCreateParams {
   export interface AdditionalAddress {
+    /**
+     * Latitude coordinate.
+     */
     latitude: number;
 
+    /**
+     * Longitude coordinate.
+     */
     longitude: number;
 
+    /**
+     * City.
+     */
     city?: string | null;
 
+    /**
+     * Country.
+     */
     country?: string | null;
 
+    /**
+     * First address line.
+     */
     line1?: string | null;
 
+    /**
+     * Second address line.
+     */
     line2?: string | null;
 
+    /**
+     * Name of this address.
+     */
     name?: string | null;
 
+    /**
+     * Phone number for this address.
+     */
     phoneNumber?: string | null;
 
+    /**
+     * State or region.
+     */
     state?: string | null;
 
+    /**
+     * Link text for the website URL.
+     */
     websiteLinkText?: string | null;
 
+    /**
+     * Website URL for this address.
+     */
     websiteUrl?: string | null;
 
+    /**
+     * Postal code.
+     */
     zip?: string | null;
   }
 
+  /**
+   * Center point used to display the map.
+   */
   export interface Center {
+    /**
+     * Latitude coordinate.
+     */
     latitude: number;
 
+    /**
+     * Longitude coordinate.
+     */
     longitude: number;
   }
 }
 
 export interface LocationUpdateParams {
+  /**
+   * Additional map locations.
+   */
   additionalAddresses?: Array<LocationUpdateParams.AdditionalAddress> | null;
 
+  /**
+   * Center point used to display the map.
+   */
   center?: LocationUpdateParams.Center | null;
 
+  /**
+   * City.
+   */
   city?: string | null;
 
+  /**
+   * Country.
+   */
   country?: string | null;
 
+  /**
+   * Custom domain used by the map embed.
+   */
   customDomain?: string | null;
 
+  /**
+   * Latitude coordinate.
+   */
   latitude?: number | null;
 
+  /**
+   * First address line.
+   */
   line1?: string | null;
 
+  /**
+   * Second address line.
+   */
   line2?: string | null;
 
+  /**
+   * Longitude coordinate.
+   */
   longitude?: number | null;
 
+  /**
+   * Name of the map.
+   */
   mapName?: string | null;
 
+  /**
+   * Name of the location.
+   */
   name?: string | null;
 
+  /**
+   * Phone number for the location.
+   */
   phoneNumber?: string | null;
 
+  /**
+   * State or region.
+   */
   state?: string | null;
 
+  /**
+   * Link text for the website URL.
+   */
   websiteLinkText?: string | null;
 
+  /**
+   * Website URL for the location.
+   */
   websiteUrl?: string | null;
 
+  /**
+   * Postal code.
+   */
   zip?: string | null;
 }
 
 export namespace LocationUpdateParams {
   export interface AdditionalAddress {
+    /**
+     * Latitude coordinate.
+     */
     latitude: number;
 
+    /**
+     * Longitude coordinate.
+     */
     longitude: number;
 
+    /**
+     * City.
+     */
     city?: string | null;
 
+    /**
+     * Country.
+     */
     country?: string | null;
 
+    /**
+     * First address line.
+     */
     line1?: string | null;
 
+    /**
+     * Second address line.
+     */
     line2?: string | null;
 
+    /**
+     * Name of this address.
+     */
     name?: string | null;
 
+    /**
+     * Phone number for this address.
+     */
     phoneNumber?: string | null;
 
+    /**
+     * State or region.
+     */
     state?: string | null;
 
+    /**
+     * Link text for the website URL.
+     */
     websiteLinkText?: string | null;
 
+    /**
+     * Website URL for this address.
+     */
     websiteUrl?: string | null;
 
+    /**
+     * Postal code.
+     */
     zip?: string | null;
   }
 
+  /**
+   * Center point used to display the map.
+   */
   export interface Center {
+    /**
+     * Latitude coordinate.
+     */
     latitude: number;
 
+    /**
+     * Longitude coordinate.
+     */
     longitude: number;
   }
 }
@@ -449,19 +1128,17 @@ export interface LocationEmbedCodeParams {
   colorScheme?: 'light' | 'dark';
 
   /**
-   * Render the address sidebar overlay next to the map. Send `false` to hide.
+   * Render the address sidebar overlay next to the map. Send false to hide it.
    */
   includeAddressBox?: boolean;
 
   /**
-   * Whether the embed renders map controls. `accessible` enables keyboard-navigable
-   * controls.
+   * Whether map controls appear; accessible enables keyboard navigation.
    */
   includeControls?: 'yes' | 'no' | 'accessible';
 
   /**
-   * Emit a `schema.org` Place JSON-LD block alongside the iframe so search engines
-   * can index the location.
+   * Emit a schema.org Place JSON-LD block alongside the iframe.
    */
   includeSEOSchema?: boolean;
 
@@ -476,7 +1153,7 @@ export interface LocationEmbedCodeParams {
   theme?: 'default' | 'modern';
 
   /**
-   * Initial map zoom level (Google-style 1–20).
+   * Initial map zoom level from 1 to 20.
    */
   zoom?: number;
 }
@@ -485,6 +1162,7 @@ export declare namespace Locations {
   export {
     type LocationListResponse as LocationListResponse,
     type LocationCreateResponse as LocationCreateResponse,
+    type LocationRetrieveResponse as LocationRetrieveResponse,
     type LocationUpdateResponse as LocationUpdateResponse,
     type LocationEmbedCodeResponse as LocationEmbedCodeResponse,
     type LocationCreateParams as LocationCreateParams,
