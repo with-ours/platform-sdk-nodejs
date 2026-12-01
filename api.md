@@ -286,6 +286,7 @@ Types:
 
 - <code><a href="./src/resources/locations.ts">LocationListResponse</a></code>
 - <code><a href="./src/resources/locations.ts">LocationCreateResponse</a></code>
+- <code><a href="./src/resources/locations.ts">LocationRetrieveResponse</a></code>
 - <code><a href="./src/resources/locations.ts">LocationUpdateResponse</a></code>
 - <code><a href="./src/resources/locations.ts">LocationEmbedCodeResponse</a></code>
 
@@ -293,6 +294,7 @@ Methods:
 
 - <code title="get /rest/v1/locations">client.locations.<a href="./src/resources/locations.ts">list</a>() -> LocationListResponse</code>
 - <code title="post /rest/v1/locations">client.locations.<a href="./src/resources/locations.ts">create</a>({ ...params }) -> LocationCreateResponse</code>
+- <code title="get /rest/v1/locations/{id}">client.locations.<a href="./src/resources/locations.ts">retrieve</a>(id) -> LocationRetrieveResponse</code>
 - <code title="patch /rest/v1/locations/{id}">client.locations.<a href="./src/resources/locations.ts">update</a>(id, { ...params }) -> LocationUpdateResponse</code>
 - <code title="get /rest/v1/locations/{id}/embed-code">client.locations.<a href="./src/resources/locations.ts">embedCode</a>(id, { ...params }) -> LocationEmbedCodeResponse</code>
 
@@ -843,6 +845,22 @@ Methods:
 - <code title="get /rest/v1/query-events/event-names">client.queryEvents.<a href="./src/resources/query-events.ts">eventNames</a>() -> QueryEventEventNamesResponse</code>
 - <code title="get /rest/v1/query-events/occurrence">client.queryEvents.<a href="./src/resources/query-events.ts">occurrence</a>({ ...params }) -> QueryEventOccurrenceResponse | null</code>
 - <code title="get /rest/v1/query-events/export">client.queryEvents.<a href="./src/resources/query-events.ts">export</a>({ ...params }) -> QueryEventExportResponse</code>
+
+# QueryDispatches
+
+Types:
+
+- <code><a href="./src/resources/query-dispatches.ts">QueryDispatchCapabilitiesResponse</a></code>
+- <code><a href="./src/resources/query-dispatches.ts">QueryDispatchBreakdownResponse</a></code>
+- <code><a href="./src/resources/query-dispatches.ts">QueryDispatchFacetValuesResponse</a></code>
+- <code><a href="./src/resources/query-dispatches.ts">QueryDispatchPropertySuggestionsResponse</a></code>
+
+Methods:
+
+- <code title="get /rest/v1/query-dispatches/capabilities">client.queryDispatches.<a href="./src/resources/query-dispatches.ts">capabilities</a>() -> QueryDispatchCapabilitiesResponse</code>
+- <code title="get /rest/v1/query-dispatches/breakdown">client.queryDispatches.<a href="./src/resources/query-dispatches.ts">breakdown</a>({ ...params }) -> QueryDispatchBreakdownResponse</code>
+- <code title="get /rest/v1/query-dispatches/facet-values">client.queryDispatches.<a href="./src/resources/query-dispatches.ts">facetValues</a>({ ...params }) -> QueryDispatchFacetValuesResponse</code>
+- <code title="get /rest/v1/query-dispatches/property-suggestions">client.queryDispatches.<a href="./src/resources/query-dispatches.ts">propertySuggestions</a>({ ...params }) -> QueryDispatchPropertySuggestionsResponse</code>
 
 # QueryVisitors
 

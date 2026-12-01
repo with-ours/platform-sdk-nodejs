@@ -286,6 +286,7 @@ export {
   Locations,
   type LocationListResponse,
   type LocationCreateResponse,
+  type LocationRetrieveResponse,
   type LocationUpdateResponse,
   type LocationEmbedCodeResponse,
   type LocationCreateParams,
@@ -328,6 +329,16 @@ export {
   type PersonalizationPropertyUpdateParams,
   type PersonalizationPropertyListResponsesCursor,
 } from './personalization-properties';
+export {
+  QueryDispatches,
+  type QueryDispatchCapabilitiesResponse,
+  type QueryDispatchBreakdownResponse,
+  type QueryDispatchFacetValuesResponse,
+  type QueryDispatchPropertySuggestionsResponse,
+  type QueryDispatchBreakdownParams,
+  type QueryDispatchFacetValuesParams,
+  type QueryDispatchPropertySuggestionsParams,
+} from './query-dispatches';
 export {
   QueryEvents,
   type QueryEventListResponse,

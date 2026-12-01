@@ -307,6 +307,7 @@ import {
   LocationEmbedCodeParams,
   LocationEmbedCodeResponse,
   LocationListResponse,
+  LocationRetrieveResponse,
   LocationUpdateParams,
   LocationUpdateResponse,
   Locations,
@@ -347,6 +348,16 @@ import {
   PersonalizationPropertyUpdateParams,
   PersonalizationPropertyUpdateResponse,
 } from './resources/personalization-properties';
+import {
+  QueryDispatchBreakdownParams,
+  QueryDispatchBreakdownResponse,
+  QueryDispatchCapabilitiesResponse,
+  QueryDispatchFacetValuesParams,
+  QueryDispatchFacetValuesResponse,
+  QueryDispatchPropertySuggestionsParams,
+  QueryDispatchPropertySuggestionsResponse,
+  QueryDispatches,
+} from './resources/query-dispatches';
 import {
   QueryEventCapabilitiesResponse,
   QueryEventCatalogResponse,
@@ -1433,6 +1444,7 @@ export class OursPrivacyPlatform {
   reportBranding: API.ReportBranding = new API.ReportBranding(this);
   attributionReports: API.AttributionReports = new API.AttributionReports(this);
   queryEvents: API.QueryEvents = new API.QueryEvents(this);
+  queryDispatches: API.QueryDispatches = new API.QueryDispatches(this);
   queryVisitors: API.QueryVisitors = new API.QueryVisitors(this);
   insights: API.Insights = new API.Insights(this);
   journeyFlows: API.JourneyFlows = new API.JourneyFlows(this);
@@ -1480,6 +1492,7 @@ OursPrivacyPlatform.Dashboards = Dashboards;
 OursPrivacyPlatform.ReportBranding = ReportBranding;
 OursPrivacyPlatform.AttributionReports = AttributionReports;
 OursPrivacyPlatform.QueryEvents = QueryEvents;
+OursPrivacyPlatform.QueryDispatches = QueryDispatches;
 OursPrivacyPlatform.QueryVisitors = QueryVisitors;
 OursPrivacyPlatform.Insights = Insights;
 OursPrivacyPlatform.JourneyFlows = JourneyFlows;
@@ -1694,6 +1707,7 @@ export declare namespace OursPrivacyPlatform {
     Locations as Locations,
     type LocationListResponse as LocationListResponse,
     type LocationCreateResponse as LocationCreateResponse,
+    type LocationRetrieveResponse as LocationRetrieveResponse,
     type LocationUpdateResponse as LocationUpdateResponse,
     type LocationEmbedCodeResponse as LocationEmbedCodeResponse,
     type LocationCreateParams as LocationCreateParams,
@@ -2095,6 +2109,17 @@ export declare namespace OursPrivacyPlatform {
     type QueryEventPropertySuggestionsParams as QueryEventPropertySuggestionsParams,
     type QueryEventOccurrenceParams as QueryEventOccurrenceParams,
     type QueryEventExportParams as QueryEventExportParams,
+  };
+
+  export {
+    QueryDispatches as QueryDispatches,
+    type QueryDispatchCapabilitiesResponse as QueryDispatchCapabilitiesResponse,
+    type QueryDispatchBreakdownResponse as QueryDispatchBreakdownResponse,
+    type QueryDispatchFacetValuesResponse as QueryDispatchFacetValuesResponse,
+    type QueryDispatchPropertySuggestionsResponse as QueryDispatchPropertySuggestionsResponse,
+    type QueryDispatchBreakdownParams as QueryDispatchBreakdownParams,
+    type QueryDispatchFacetValuesParams as QueryDispatchFacetValuesParams,
+    type QueryDispatchPropertySuggestionsParams as QueryDispatchPropertySuggestionsParams,
   };
 
   export {
