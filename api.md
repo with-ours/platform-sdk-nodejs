@@ -155,6 +155,7 @@ Types:
 - <code><a href="./src/resources/destinations.ts">DestinationRetrieveResponse</a></code>
 - <code><a href="./src/resources/destinations.ts">DestinationUpdateResponse</a></code>
 - <code><a href="./src/resources/destinations.ts">DestinationDeleteResponse</a></code>
+- <code><a href="./src/resources/destinations.ts">DestinationCloneResponse</a></code>
 - <code><a href="./src/resources/destinations.ts">DestinationTypesResponse</a></code>
 - <code><a href="./src/resources/destinations.ts">DestinationHealthResponse</a></code>
 
@@ -165,6 +166,7 @@ Methods:
 - <code title="get /rest/v1/destinations/{id}">client.destinations.<a href="./src/resources/destinations.ts">retrieve</a>(id) -> DestinationRetrieveResponse</code>
 - <code title="patch /rest/v1/destinations/{id}">client.destinations.<a href="./src/resources/destinations.ts">update</a>(id, { ...params }) -> DestinationUpdateResponse</code>
 - <code title="delete /rest/v1/destinations/{id}">client.destinations.<a href="./src/resources/destinations.ts">delete</a>(id) -> DestinationDeleteResponse</code>
+- <code title="post /rest/v1/destinations/{id}/clone">client.destinations.<a href="./src/resources/destinations.ts">clone</a>(id, { ...params }) -> DestinationCloneResponse</code>
 - <code title="get /rest/v1/destinations/types">client.destinations.<a href="./src/resources/destinations.ts">types</a>() -> DestinationTypesResponse</code>
 - <code title="get /rest/v1/destinations/{id}/health">client.destinations.<a href="./src/resources/destinations.ts">health</a>(id) -> DestinationHealthResponse</code>
 
@@ -747,12 +749,14 @@ Types:
 - <code><a href="./src/resources/analytics.ts">AnalyticsQueryCatalogResponse</a></code>
 - <code><a href="./src/resources/analytics.ts">AnalyticsPropertySuggestionsResponse</a></code>
 - <code><a href="./src/resources/analytics.ts">AnalyticsEventNamesResponse</a></code>
+- <code><a href="./src/resources/analytics.ts">AnalyticsEventPropertyStatsResponse</a></code>
 
 Methods:
 
 - <code title="get /rest/v1/analytics/query-catalog">client.analytics.<a href="./src/resources/analytics.ts">queryCatalog</a>() -> AnalyticsQueryCatalogResponse</code>
 - <code title="get /rest/v1/analytics/property-suggestions">client.analytics.<a href="./src/resources/analytics.ts">propertySuggestions</a>({ ...params }) -> AnalyticsPropertySuggestionsResponse</code>
 - <code title="get /rest/v1/analytics/event-names">client.analytics.<a href="./src/resources/analytics.ts">eventNames</a>() -> AnalyticsEventNamesResponse</code>
+- <code title="get /rest/v1/analytics/event-property-stats">client.analytics.<a href="./src/resources/analytics.ts">eventPropertyStats</a>({ ...params }) -> AnalyticsEventPropertyStatsResponse</code>
 
 # Dashboards
 
@@ -875,6 +879,16 @@ Methods:
 - <code title="get /rest/v1/query-visitors">client.queryVisitors.<a href="./src/resources/query-visitors.ts">list</a>({ ...params }) -> QueryVisitorListResponse</code>
 - <code title="get /rest/v1/query-visitors/capabilities">client.queryVisitors.<a href="./src/resources/query-visitors.ts">capabilities</a>() -> QueryVisitorCapabilitiesResponse</code>
 - <code title="get /rest/v1/query-visitors/profile-search">client.queryVisitors.<a href="./src/resources/query-visitors.ts">profileSearch</a>({ ...params }) -> QueryVisitorProfileSearchResponse</code>
+
+# VisitorProfiles
+
+Types:
+
+- <code><a href="./src/resources/visitor-profiles.ts">VisitorProfileRetrieveResponse</a></code>
+
+Methods:
+
+- <code title="get /rest/v1/visitor-profiles/{id}">client.visitorProfiles.<a href="./src/resources/visitor-profiles.ts">retrieve</a>(id) -> VisitorProfileRetrieveResponse</code>
 
 # Insights
 
