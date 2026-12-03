@@ -1305,6 +1305,12 @@ export namespace AttributionReportDuplicateResponse {
 }
 
 export interface AttributionReportPreviewResponse {
+  /**
+   * The org channel grouping this result was classified with. version is default or
+   * a content hash of the rules.
+   */
+  channelGrouping: AttributionReportPreviewResponse.ChannelGrouping;
+
   channelRulesVersion: number;
 
   computedAt: string;
@@ -1347,6 +1353,18 @@ export interface AttributionReportPreviewResponse {
 }
 
 export namespace AttributionReportPreviewResponse {
+  /**
+   * The org channel grouping this result was classified with. version is default or
+   * a content hash of the rules.
+   */
+  export interface ChannelGrouping {
+    isCustom: boolean;
+
+    ruleCount: number;
+
+    version: string;
+  }
+
   export interface Point {
     bucket: string;
 
@@ -1489,6 +1507,12 @@ export namespace AttributionReportPreviewResponse {
 
 export interface AttributionReportVisitorsResponse {
   /**
+   * The org channel grouping this result was classified with. version is default or
+   * a content hash of the rules.
+   */
+  channelGrouping: AttributionReportVisitorsResponse.ChannelGrouping;
+
+  /**
    * Visitors ordered by latest matching conversion, newest first, then visitor id.
    */
   entities: Array<AttributionReportVisitorsResponse.Entity>;
@@ -1508,6 +1532,18 @@ export interface AttributionReportVisitorsResponse {
 }
 
 export namespace AttributionReportVisitorsResponse {
+  /**
+   * The org channel grouping this result was classified with. version is default or
+   * a content hash of the rules.
+   */
+  export interface ChannelGrouping {
+    isCustom: boolean;
+
+    ruleCount: number;
+
+    version: string;
+  }
+
   export interface Entity {
     /**
      * When the latest matching conversion happened (UTC).
@@ -1611,6 +1647,12 @@ export namespace AttributionReportVisitorsResponse {
 }
 
 export interface AttributionReportInsightsResponse {
+  /**
+   * The org channel grouping this result was classified with. version is default or
+   * a content hash of the rules.
+   */
+  channelGrouping: AttributionReportInsightsResponse.ChannelGrouping;
+
   computedAt: string;
 
   counting: 'unique' | 'totals' | 'sessions';
@@ -1644,6 +1686,18 @@ export interface AttributionReportInsightsResponse {
 }
 
 export namespace AttributionReportInsightsResponse {
+  /**
+   * The org channel grouping this result was classified with. version is default or
+   * a content hash of the rules.
+   */
+  export interface ChannelGrouping {
+    isCustom: boolean;
+
+    ruleCount: number;
+
+    version: string;
+  }
+
   export interface Insight {
     /**
      * Stable identifier for the same input, made of the kind, outcome, and row.

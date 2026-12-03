@@ -50,4 +50,24 @@ describe('resource analytics', () => {
     expect(dataAndResponse.data).toBe(response);
     expect(dataAndResponse.response).toBe(rawResponse);
   });
+
+  test('eventPropertyStats: only required params', async () => {
+    const responsePromise = client.analytics.eventPropertyStats({ eventName: 'Lead' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('eventPropertyStats: required and optional params', async () => {
+    const response = await client.analytics.eventPropertyStats({
+      eventName: 'Lead',
+      from: '2019-12-27',
+      sourceId: 'x',
+      to: '2019-12-27',
+    });
+  });
 });

@@ -60,6 +60,24 @@ export class Destinations extends APIResource {
   }
 
   /**
+   * Clone a destination, optionally into another type. Same-type clones copy
+   * mappings, allowed events, and settings by default. Cross-type clones copy
+   * allowed events and supported renames, create the target default mapping, and
+   * omit source mappings, settings, and credentials. The clone starts Disabled and
+   * needs type-specific setup. Requires permission to find the source, create a
+   * destination, and create or update allowed events. Requires API-key scope or
+   * current OAuth user permission: destination:create, destination:find,
+   * allowedEvent:create, allowedEvent:update
+   */
+  clone(
+    id: string,
+    body: DestinationCloneParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<DestinationCloneResponse> {
+    return this._client.post(path`/rest/v1/destinations/${id}/clone`, { body, ...options });
+  }
+
+  /**
    * Lists every destination type the platform supports, with its human-readable
    * label, capability flags (oauth, listsAccounts, supportsRenamedEvents), and the
    * settings descriptor used to configure a destination of that type.
@@ -606,6 +624,136 @@ export interface DestinationUpdateResponse {
 
 export type DestinationDeleteResponse = boolean;
 
+export interface DestinationCloneResponse {
+  id: string;
+
+  createdAt: string;
+
+  status: 'Disabled' | 'Enabled';
+
+  /**
+   * Destination type. Read responses may include warehouse, cloud-storage, and
+   * audience-sync types that are not creatable through POST /rest/v1/destinations.
+   */
+  type:
+    | 'AWSEventBridge'
+    | 'AWSKinesis'
+    | 'AWSLambda'
+    | 'AWSS3'
+    | 'AWSSNS'
+    | 'ActiveCampaignApi'
+    | 'AdRollCAPI'
+    | 'Admitad'
+    | 'AdobeAnalytics'
+    | 'Affiliatly'
+    | 'AmazonDSP'
+    | 'Amplitude'
+    | 'AppLovin'
+    | 'ArtsAI'
+    | 'Attentive'
+    | 'Audiohook'
+    | 'AzureBlob'
+    | 'BasisPostback'
+    | 'BeeswaxPostback'
+    | 'BingAds'
+    | 'BingAdsWeb'
+    | 'BingRest'
+    | 'Braze'
+    | 'BrazeAudience'
+    | 'ConvertABTestingEvent'
+    | 'Customerio'
+    | 'DatabricksWarehouse'
+    | 'DomoWarehouse'
+    | 'Everflow'
+    | 'Facebook'
+    | 'FacebookAudience'
+    | 'FloodlightSGTM'
+    | 'FullContact'
+    | 'Fullstory'
+    | 'G4Analytics'
+    | 'GA4MeasurementProtocol'
+    | 'GA4ServerProxy'
+    | 'Google'
+    | 'GoogleAds360'
+    | 'GoogleAdsServerContainer'
+    | 'GoogleAudience'
+    | 'GoogleBigQuery'
+    | 'GoogleBigQueryWarehouse'
+    | 'GoogleDataManagerEventIngest'
+    | 'GooglePubSub'
+    | 'GoogleStorage'
+    | 'GravityCAPI'
+    | 'GrowthChannel'
+    | 'HTTPCustomRequest'
+    | 'HTTPDestination'
+    | 'Hubspot'
+    | 'IHeartMediaMagellan'
+    | 'Impact'
+    | 'Iterable'
+    | 'Katalys'
+    | 'Klaviyo'
+    | 'LeadSquared'
+    | 'LinkedInAdsCAPI'
+    | 'LiveIntent'
+    | 'LiveRampWarehouse'
+    | 'MNTN'
+    | 'MNTNAudience'
+    | 'Mailchimp'
+    | 'MailchimpAudience'
+    | 'MicrosoftCAPI'
+    | 'Mixpanel'
+    | 'NextdoorAds'
+    | 'OpenAIAds'
+    | 'OursSyntheticData'
+    | 'Outbrain'
+    | 'Partnerize'
+    | 'Pinterest'
+    | 'Plausible'
+    | 'Podscribe'
+    | 'PostHog'
+    | 'QuantcastCAPI'
+    | 'QuoraAds'
+    | 'Reddit'
+    | 'RedditCapiV3'
+    | 'Renshu'
+    | 'Rokt'
+    | 'RokuCAPI'
+    | 'SnapchatAdsCapi'
+    | 'Spotify'
+    | 'StackAdaptAPI'
+    | 'Taboola'
+    | 'Tatari'
+    | 'TatariCAPI'
+    | 'TheTradeDesk'
+    | 'TikTok'
+    | 'Trybe'
+    | 'UniversalAds'
+    | 'VWO'
+    | 'Viant'
+    | 'ViantCAPI'
+    | 'Vibe'
+    | 'VibeAudience'
+    | 'Woopra'
+    | 'XAds'
+    | 'XAdsV2'
+    | 'YelpCAPI'
+    | 'Zendesk'
+    | 'ZohoCRM'
+    | 'ZoomInfo';
+
+  hashingSalt?: string | null;
+
+  limitedToSourceIds?: Array<string> | null;
+
+  name?: string | null;
+
+  settings?: {
+    [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
+  } | null;
+
+  updatedAt?: string | null;
+}
+
 export interface DestinationTypesResponse {
   entities: Array<DestinationTypesResponse.Entity>;
 }
@@ -1128,6 +1276,123 @@ export interface DestinationUpdateParams {
   status?: 'Enabled' | 'Disabled' | null;
 }
 
+export interface DestinationCloneParams {
+  /**
+   * Type for the cloned destination. Omit to keep the source type. Call GET
+   * /rest/v1/destinations/types to discover supported types. Cross-type clones
+   * require organization access and a type that supports event dispatch.
+   */
+  destinationType?:
+    | 'Audiohook'
+    | 'BasisPostback'
+    | 'Outbrain'
+    | 'OursSyntheticData'
+    | 'FullContact'
+    | 'ZoomInfo'
+    | 'TheTradeDesk'
+    | 'Braze'
+    | 'LiveIntent'
+    | 'ConvertABTestingEvent'
+    | 'Customerio'
+    | 'BingAds'
+    | 'BingRest'
+    | 'BingAdsWeb'
+    | 'MicrosoftCAPI'
+    | 'HTTPDestination'
+    | 'Woopra'
+    | 'HTTPCustomRequest'
+    | 'Google'
+    | 'GoogleAdsServerContainer'
+    | 'G4Analytics'
+    | 'GA4ServerProxy'
+    | 'GA4MeasurementProtocol'
+    | 'GoogleAds360'
+    | 'Facebook'
+    | 'Mixpanel'
+    | 'Amplitude'
+    | 'TikTok'
+    | 'Reddit'
+    | 'RedditCapiV3'
+    | 'Podscribe'
+    | 'Pinterest'
+    | 'Mailchimp'
+    | 'AWSKinesis'
+    | 'AWSLambda'
+    | 'AWSSNS'
+    | 'GooglePubSub'
+    | 'LinkedInAdsCAPI'
+    | 'ActiveCampaignApi'
+    | 'StackAdaptAPI'
+    | 'Hubspot'
+    | 'Klaviyo'
+    | 'XAds'
+    | 'XAdsV2'
+    | 'QuoraAds'
+    | 'SnapchatAdsCapi'
+    | 'Partnerize'
+    | 'NextdoorAds'
+    | 'Tatari'
+    | 'TatariCAPI'
+    | 'Viant'
+    | 'ViantCAPI'
+    | 'Impact'
+    | 'Spotify'
+    | 'Taboola'
+    | 'AmazonDSP'
+    | 'AppLovin'
+    | 'IHeartMediaMagellan'
+    | 'Vibe'
+    | 'GoogleDataManagerEventIngest'
+    | 'Zendesk'
+    | 'Iterable'
+    | 'ArtsAI'
+    | 'QuantcastCAPI'
+    | 'FloodlightSGTM'
+    | 'VWO'
+    | 'Attentive'
+    | 'Admitad'
+    | 'Plausible'
+    | 'PostHog'
+    | 'RokuCAPI'
+    | 'Everflow'
+    | 'BeeswaxPostback'
+    | 'AdobeAnalytics'
+    | 'UniversalAds'
+    | 'OpenAIAds'
+    | 'YelpCAPI'
+    | 'AdRollCAPI'
+    | 'MNTN'
+    | 'ZohoCRM'
+    | 'Rokt'
+    | 'Fullstory'
+    | 'GravityCAPI'
+    | 'LeadSquared'
+    | 'Trybe'
+    | 'Affiliatly'
+    | 'Katalys'
+    | 'GrowthChannel'
+    | 'Renshu';
+
+  /**
+   * Copy allowed event associations. Defaults to true. Cross-type clones always copy
+   * allowed events and supported event renames, regardless of this value.
+   */
+  includeAllowedEvents?: boolean;
+
+  /**
+   * Copy the source mappings. Defaults to true for same-type clones. Cross-type
+   * clones create the target default mapping and copy supported event renames only,
+   * regardless of this value.
+   */
+  includeMappings?: boolean;
+
+  /**
+   * Copy source settings. Defaults to true for same-type clones. Cross-type clones
+   * never copy settings or credentials, regardless of this value.
+   */
+  includeSettings?: boolean;
+}
+
 export declare namespace Destinations {
   export {
     type DestinationListResponse as DestinationListResponse,
@@ -1135,11 +1400,13 @@ export declare namespace Destinations {
     type DestinationRetrieveResponse as DestinationRetrieveResponse,
     type DestinationUpdateResponse as DestinationUpdateResponse,
     type DestinationDeleteResponse as DestinationDeleteResponse,
+    type DestinationCloneResponse as DestinationCloneResponse,
     type DestinationTypesResponse as DestinationTypesResponse,
     type DestinationHealthResponse as DestinationHealthResponse,
     type DestinationListResponsesCursor as DestinationListResponsesCursor,
     type DestinationListParams as DestinationListParams,
     type DestinationCreateParams as DestinationCreateParams,
     type DestinationUpdateParams as DestinationUpdateParams,
+    type DestinationCloneParams as DestinationCloneParams,
   };
 }
