@@ -15,7 +15,9 @@ export {
   type AnalyticsQueryCatalogResponse,
   type AnalyticsPropertySuggestionsResponse,
   type AnalyticsEventNamesResponse,
+  type AnalyticsEventPropertyStatsResponse,
   type AnalyticsPropertySuggestionsParams,
+  type AnalyticsEventPropertyStatsParams,
 } from './analytics';
 export {
   Attribution,
@@ -160,11 +162,13 @@ export {
   type DestinationRetrieveResponse,
   type DestinationUpdateResponse,
   type DestinationDeleteResponse,
+  type DestinationCloneResponse,
   type DestinationTypesResponse,
   type DestinationHealthResponse,
   type DestinationListParams,
   type DestinationCreateParams,
   type DestinationUpdateParams,
+  type DestinationCloneParams,
   type DestinationListResponsesCursor,
 } from './destinations';
 export {
@@ -571,6 +575,7 @@ export {
   type VideoAnalyticsTimeseriesParams,
   type VideoListResponsesCursor,
 } from './videos';
+export { VisitorProfiles, type VisitorProfileRetrieveResponse } from './visitor-profiles';
 export {
   WebAnalytics,
   type WebAnalyticsOverviewInsightResponse,
