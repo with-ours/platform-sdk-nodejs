@@ -32,6 +32,8 @@ import {
 import {
   Analytics,
   AnalyticsEventNamesResponse,
+  AnalyticsEventPropertyStatsParams,
+  AnalyticsEventPropertyStatsResponse,
   AnalyticsPropertySuggestionsParams,
   AnalyticsPropertySuggestionsResponse,
   AnalyticsQueryCatalogResponse,
@@ -173,6 +175,8 @@ import {
   DefaultMappings,
 } from './resources/default-mappings';
 import {
+  DestinationCloneParams,
+  DestinationCloneResponse,
   DestinationCreateParams,
   DestinationCreateResponse,
   DestinationDeleteResponse,
@@ -590,6 +594,7 @@ import {
   VideoUploadResponse,
   Videos,
 } from './resources/videos';
+import { VisitorProfileRetrieveResponse, VisitorProfiles } from './resources/visitor-profiles';
 import {
   WebAnalytics,
   WebAnalyticsCurrentVisitorsParams,
@@ -1446,6 +1451,7 @@ export class OursPrivacyPlatform {
   queryEvents: API.QueryEvents = new API.QueryEvents(this);
   queryDispatches: API.QueryDispatches = new API.QueryDispatches(this);
   queryVisitors: API.QueryVisitors = new API.QueryVisitors(this);
+  visitorProfiles: API.VisitorProfiles = new API.VisitorProfiles(this);
   insights: API.Insights = new API.Insights(this);
   journeyFlows: API.JourneyFlows = new API.JourneyFlows(this);
   testEvents: API.TestEvents = new API.TestEvents(this);
@@ -1494,6 +1500,7 @@ OursPrivacyPlatform.AttributionReports = AttributionReports;
 OursPrivacyPlatform.QueryEvents = QueryEvents;
 OursPrivacyPlatform.QueryDispatches = QueryDispatches;
 OursPrivacyPlatform.QueryVisitors = QueryVisitors;
+OursPrivacyPlatform.VisitorProfiles = VisitorProfiles;
 OursPrivacyPlatform.Insights = Insights;
 OursPrivacyPlatform.JourneyFlows = JourneyFlows;
 OursPrivacyPlatform.TestEvents = TestEvents;
@@ -1613,12 +1620,14 @@ export declare namespace OursPrivacyPlatform {
     type DestinationRetrieveResponse as DestinationRetrieveResponse,
     type DestinationUpdateResponse as DestinationUpdateResponse,
     type DestinationDeleteResponse as DestinationDeleteResponse,
+    type DestinationCloneResponse as DestinationCloneResponse,
     type DestinationTypesResponse as DestinationTypesResponse,
     type DestinationHealthResponse as DestinationHealthResponse,
     type DestinationListResponsesCursor as DestinationListResponsesCursor,
     type DestinationListParams as DestinationListParams,
     type DestinationCreateParams as DestinationCreateParams,
     type DestinationUpdateParams as DestinationUpdateParams,
+    type DestinationCloneParams as DestinationCloneParams,
   };
 
   export {
@@ -2036,7 +2045,9 @@ export declare namespace OursPrivacyPlatform {
     type AnalyticsQueryCatalogResponse as AnalyticsQueryCatalogResponse,
     type AnalyticsPropertySuggestionsResponse as AnalyticsPropertySuggestionsResponse,
     type AnalyticsEventNamesResponse as AnalyticsEventNamesResponse,
+    type AnalyticsEventPropertyStatsResponse as AnalyticsEventPropertyStatsResponse,
     type AnalyticsPropertySuggestionsParams as AnalyticsPropertySuggestionsParams,
+    type AnalyticsEventPropertyStatsParams as AnalyticsEventPropertyStatsParams,
   };
 
   export {
@@ -2129,6 +2140,11 @@ export declare namespace OursPrivacyPlatform {
     type QueryVisitorProfileSearchResponse as QueryVisitorProfileSearchResponse,
     type QueryVisitorListParams as QueryVisitorListParams,
     type QueryVisitorProfileSearchParams as QueryVisitorProfileSearchParams,
+  };
+
+  export {
+    VisitorProfiles as VisitorProfiles,
+    type VisitorProfileRetrieveResponse as VisitorProfileRetrieveResponse,
   };
 
   export {
