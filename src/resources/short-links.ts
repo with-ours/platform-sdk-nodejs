@@ -165,6 +165,12 @@ export interface ShortLinkListResponse {
   status: 'Disabled' | 'Enabled';
 
   /**
+   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
+   * published.
+   */
+  expiresAt?: string | null;
+
+  /**
    * Whether a user selected this code instead of using a generated code.
    */
   hasCustomShortLinkCode?: boolean | null;
@@ -351,6 +357,12 @@ export interface ShortLinkCreateResponse {
   forwardUtmToDestination: boolean;
 
   status: 'Disabled' | 'Enabled';
+
+  /**
+   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
+   * published.
+   */
+  expiresAt?: string | null;
 
   /**
    * Whether a user selected this code instead of using a generated code.
@@ -541,6 +553,12 @@ export interface ShortLinkRetrieveResponse {
   status: 'Disabled' | 'Enabled';
 
   /**
+   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
+   * published.
+   */
+  expiresAt?: string | null;
+
+  /**
    * Whether a user selected this code instead of using a generated code.
    */
   hasCustomShortLinkCode?: boolean | null;
@@ -727,6 +745,12 @@ export interface ShortLinkUpdateResponse {
   forwardUtmToDestination: boolean;
 
   status: 'Disabled' | 'Enabled';
+
+  /**
+   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
+   * published.
+   */
+  expiresAt?: string | null;
 
   /**
    * Whether a user selected this code instead of using a generated code.
@@ -919,6 +943,12 @@ export interface ShortLinkCloneResponse {
   forwardUtmToDestination: boolean;
 
   status: 'Disabled' | 'Enabled';
+
+  /**
+   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
+   * published.
+   */
+  expiresAt?: string | null;
 
   /**
    * Whether a user selected this code instead of using a generated code.
@@ -1308,6 +1338,11 @@ export namespace ShortLinkCreateParams {
 
 export interface ShortLinkUpdateParams {
   code?: string | null;
+
+  /**
+   * Optional RFC-3339 expiry instant. Send `null` to clear it.
+   */
+  expiresAt?: string | null;
 
   /**
    * When enabled, add saved published design campaign tags to the destination after

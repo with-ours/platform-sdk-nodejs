@@ -385,9 +385,10 @@ export namespace TagManagerTagTypesResponse {
       title: string;
 
       /**
-       * Underlying data type of the parameter value.
+       * Underlying data type of the parameter value. TRIGGER_LIST is an array of trigger
+       * ids in the same container.
        */
-      type: 'STRING' | 'BOOLEAN' | 'INTEGER' | 'FLOAT' | 'TABLE';
+      type: 'STRING' | 'BOOLEAN' | 'INTEGER' | 'FLOAT' | 'TABLE' | 'TRIGGER_LIST';
 
       /**
        * For TABLE-typed fields, the predefined keys each row may contain.
