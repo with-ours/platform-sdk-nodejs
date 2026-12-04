@@ -841,10 +841,12 @@ export interface WebScannerFindingsResponse {
 
   /**
    * Third-party trackers seen on the run. `coveredByCmp` is true when the host is
-   * already mapped to a CMP consent service; `risk` is high/medium/low/unknown.
-   * Hosts that are neither covered nor matched by a suppression rule are the ones
-   * that need a triage decision — clear them by adding the host to a CMP consent
-   * service or creating a suppression rule (POST /rest/v1/web-scanner-rules).
+   * already mapped to a CMP consent service, and `coveredByCategory` names the
+   * consent category of that service (for example `necessary`); `risk` is
+   * high/medium/low/unknown. Hosts that are neither covered nor matched by a
+   * suppression rule are the ones that need a triage decision — clear them by adding
+   * the host to a CMP consent service or creating a suppression rule (POST
+   * /rest/v1/web-scanner-rules).
    */
   items: Array<WebScannerFindingsResponse.Item>;
 
@@ -889,6 +891,8 @@ export namespace WebScannerFindingsResponse {
     category?: string | null;
 
     cookies?: Array<Item.Cookie> | null;
+
+    coveredByCategory?: string | null;
 
     coveredByVendorLabel?: string | null;
 
@@ -1190,6 +1194,8 @@ export namespace WebScannerSummaryResponse {
     category?: string | null;
 
     cookies?: Array<TopUncoveredHost.Cookie> | null;
+
+    coveredByCategory?: string | null;
 
     coveredByVendorLabel?: string | null;
 
