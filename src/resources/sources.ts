@@ -124,6 +124,7 @@ export interface SourceListResponse {
     | 'RubyApi'
     | 'SegmentWebPlugin'
     | 'TypeformWebhooks'
+    | 'Vonage'
     | 'WebSource'
     | 'Webhook'
     | 'WhatConverts'
@@ -134,6 +135,11 @@ export interface SourceListResponse {
   botScoreThreshold?: number | null;
 
   excludeRequestContext?: boolean | null;
+
+  /**
+   * Optional RFC-3339 expiry instant for a RedirectSource. Send null to clear it.
+   */
+  expiresAt?: string | null;
 
   /**
    * Whether this source exists in the currently published version. A source that is
@@ -229,6 +235,7 @@ export interface SourceCreateResponse {
     | 'RubyApi'
     | 'SegmentWebPlugin'
     | 'TypeformWebhooks'
+    | 'Vonage'
     | 'WebSource'
     | 'Webhook'
     | 'WhatConverts'
@@ -239,6 +246,11 @@ export interface SourceCreateResponse {
   botScoreThreshold?: number | null;
 
   excludeRequestContext?: boolean | null;
+
+  /**
+   * Optional RFC-3339 expiry instant for a RedirectSource. Send null to clear it.
+   */
+  expiresAt?: string | null;
 
   /**
    * Whether this source exists in the currently published version. A source that is
@@ -334,6 +346,7 @@ export interface SourceRetrieveResponse {
     | 'RubyApi'
     | 'SegmentWebPlugin'
     | 'TypeformWebhooks'
+    | 'Vonage'
     | 'WebSource'
     | 'Webhook'
     | 'WhatConverts'
@@ -344,6 +357,11 @@ export interface SourceRetrieveResponse {
   botScoreThreshold?: number | null;
 
   excludeRequestContext?: boolean | null;
+
+  /**
+   * Optional RFC-3339 expiry instant for a RedirectSource. Send null to clear it.
+   */
+  expiresAt?: string | null;
 
   /**
    * Whether this source exists in the currently published version. A source that is
@@ -439,6 +457,7 @@ export interface SourceUpdateResponse {
     | 'RubyApi'
     | 'SegmentWebPlugin'
     | 'TypeformWebhooks'
+    | 'Vonage'
     | 'WebSource'
     | 'Webhook'
     | 'WhatConverts'
@@ -449,6 +468,11 @@ export interface SourceUpdateResponse {
   botScoreThreshold?: number | null;
 
   excludeRequestContext?: boolean | null;
+
+  /**
+   * Optional RFC-3339 expiry instant for a RedirectSource. Send null to clear it.
+   */
+  expiresAt?: string | null;
 
   /**
    * Whether this source exists in the currently published version. A source that is
@@ -622,6 +646,7 @@ export interface SourceListParams extends CursorParams {
     | 'RubyApi'
     | 'SegmentWebPlugin'
     | 'TypeformWebhooks'
+    | 'Vonage'
     | 'WebSource'
     | 'Webhook'
     | 'WhatConverts'
@@ -662,6 +687,7 @@ export interface SourceCreateParams {
     | 'RubyApi'
     | 'SegmentWebPlugin'
     | 'TypeformWebhooks'
+    | 'Vonage'
     | 'WebSource'
     | 'Webhook'
     | 'WhatConverts'
@@ -682,6 +708,11 @@ export interface SourceUpdateParams {
   botScoreThreshold?: number | null;
 
   excludeRequestContext?: boolean | null;
+
+  /**
+   * Optional RFC-3339 expiry instant for a RedirectSource. Send null to clear it.
+   */
+  expiresAt?: string | null;
 
   name?: string | null;
 
