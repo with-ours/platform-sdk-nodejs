@@ -20,10 +20,14 @@ import * as Uploads from './core/uploads';
 import * as API from './resources/index';
 import { APIPromise } from './core/api-promise';
 import {
+  AllowedEventAddDestinationParams,
+  AllowedEventAddDestinationResponse,
   AllowedEventCreateParams,
   AllowedEventCreateResponse,
   AllowedEventDeleteResponse,
   AllowedEventListResponse,
+  AllowedEventRemoveDestinationParams,
+  AllowedEventRemoveDestinationResponse,
   AllowedEventRetrieveResponse,
   AllowedEventUpdateParams,
   AllowedEventUpdateResponse,
@@ -285,6 +289,22 @@ import {
   InsightUpdateResponse,
   Insights,
 } from './resources/insights';
+import {
+  IssueHistoryParams,
+  IssueHistoryResponse,
+  IssueIgnoreParams,
+  IssueIgnoreResponse,
+  IssueListParams,
+  IssueListResponse,
+  IssueListResponsesCursor,
+  IssueReopenResponse,
+  IssueResolveParams,
+  IssueResolveResponse,
+  IssueRetrieveResponse,
+  IssueSnoozeParams,
+  IssueSnoozeResponse,
+  Issues,
+} from './resources/issues';
 import {
   JourneyFlowCapabilitiesResponse,
   JourneyFlowCreateParams,
@@ -1455,6 +1475,7 @@ export class OursPrivacyPlatform {
   insights: API.Insights = new API.Insights(this);
   journeyFlows: API.JourneyFlows = new API.JourneyFlows(this);
   testEvents: API.TestEvents = new API.TestEvents(this);
+  issues: API.Issues = new API.Issues(this);
 }
 
 OursPrivacyPlatform.AllowedEvents = AllowedEvents;
@@ -1504,6 +1525,7 @@ OursPrivacyPlatform.VisitorProfiles = VisitorProfiles;
 OursPrivacyPlatform.Insights = Insights;
 OursPrivacyPlatform.JourneyFlows = JourneyFlows;
 OursPrivacyPlatform.TestEvents = TestEvents;
+OursPrivacyPlatform.Issues = Issues;
 
 export declare namespace OursPrivacyPlatform {
   export type RequestOptions = Opts.RequestOptions;
@@ -1518,8 +1540,12 @@ export declare namespace OursPrivacyPlatform {
     type AllowedEventRetrieveResponse as AllowedEventRetrieveResponse,
     type AllowedEventUpdateResponse as AllowedEventUpdateResponse,
     type AllowedEventDeleteResponse as AllowedEventDeleteResponse,
+    type AllowedEventAddDestinationResponse as AllowedEventAddDestinationResponse,
+    type AllowedEventRemoveDestinationResponse as AllowedEventRemoveDestinationResponse,
     type AllowedEventCreateParams as AllowedEventCreateParams,
     type AllowedEventUpdateParams as AllowedEventUpdateParams,
+    type AllowedEventAddDestinationParams as AllowedEventAddDestinationParams,
+    type AllowedEventRemoveDestinationParams as AllowedEventRemoveDestinationParams,
   };
 
   export {
@@ -2196,5 +2222,22 @@ export declare namespace OursPrivacyPlatform {
     type TestEventListResponsesCursor as TestEventListResponsesCursor,
     type TestEventListParams as TestEventListParams,
     type TestEventCreateParams as TestEventCreateParams,
+  };
+
+  export {
+    Issues as Issues,
+    type IssueListResponse as IssueListResponse,
+    type IssueRetrieveResponse as IssueRetrieveResponse,
+    type IssueHistoryResponse as IssueHistoryResponse,
+    type IssueSnoozeResponse as IssueSnoozeResponse,
+    type IssueIgnoreResponse as IssueIgnoreResponse,
+    type IssueResolveResponse as IssueResolveResponse,
+    type IssueReopenResponse as IssueReopenResponse,
+    type IssueListResponsesCursor as IssueListResponsesCursor,
+    type IssueListParams as IssueListParams,
+    type IssueHistoryParams as IssueHistoryParams,
+    type IssueSnoozeParams as IssueSnoozeParams,
+    type IssueIgnoreParams as IssueIgnoreParams,
+    type IssueResolveParams as IssueResolveParams,
   };
 }

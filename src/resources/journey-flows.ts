@@ -149,7 +149,9 @@ export interface JourneyFlowListResponse {
   name: string;
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   reportContext: JourneyFlowListResponse.ReportContext;
 
@@ -1207,7 +1209,9 @@ export namespace JourneyFlowListResponse {
   }
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.DateRange;
@@ -1219,9 +1223,9 @@ export namespace JourneyFlowListResponse {
     export interface DateRange {
       from: string;
 
-      timeZone: string;
-
       to: string;
+
+      timeZone?: string;
     }
 
     export interface Comparison {
@@ -1240,9 +1244,9 @@ export namespace JourneyFlowListResponse {
       export interface DateRange {
         from: string;
 
-        timeZone: string;
-
         to: string;
+
+        timeZone?: string;
       }
 
       export interface EntryFilter {
@@ -1383,7 +1387,9 @@ export interface JourneyFlowCreateResponse {
   name: string;
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   reportContext: JourneyFlowCreateResponse.ReportContext;
 
@@ -2441,7 +2447,9 @@ export namespace JourneyFlowCreateResponse {
   }
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.DateRange;
@@ -2453,9 +2461,9 @@ export namespace JourneyFlowCreateResponse {
     export interface DateRange {
       from: string;
 
-      timeZone: string;
-
       to: string;
+
+      timeZone?: string;
     }
 
     export interface Comparison {
@@ -2474,9 +2482,9 @@ export namespace JourneyFlowCreateResponse {
       export interface DateRange {
         from: string;
 
-        timeZone: string;
-
         to: string;
+
+        timeZone?: string;
       }
 
       export interface EntryFilter {
@@ -2617,7 +2625,9 @@ export interface JourneyFlowRetrieveResponse {
   name: string;
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   reportContext: JourneyFlowRetrieveResponse.ReportContext;
 
@@ -3675,7 +3685,9 @@ export namespace JourneyFlowRetrieveResponse {
   }
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.DateRange;
@@ -3687,9 +3699,9 @@ export namespace JourneyFlowRetrieveResponse {
     export interface DateRange {
       from: string;
 
-      timeZone: string;
-
       to: string;
+
+      timeZone?: string;
     }
 
     export interface Comparison {
@@ -3708,9 +3720,9 @@ export namespace JourneyFlowRetrieveResponse {
       export interface DateRange {
         from: string;
 
-        timeZone: string;
-
         to: string;
+
+        timeZone?: string;
       }
 
       export interface EntryFilter {
@@ -3851,7 +3863,9 @@ export interface JourneyFlowUpdateResponse {
   name: string;
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   reportContext: JourneyFlowUpdateResponse.ReportContext;
 
@@ -4909,7 +4923,9 @@ export namespace JourneyFlowUpdateResponse {
   }
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.DateRange;
@@ -4921,9 +4937,9 @@ export namespace JourneyFlowUpdateResponse {
     export interface DateRange {
       from: string;
 
-      timeZone: string;
-
       to: string;
+
+      timeZone?: string;
     }
 
     export interface Comparison {
@@ -4942,9 +4958,9 @@ export namespace JourneyFlowUpdateResponse {
       export interface DateRange {
         from: string;
 
-        timeZone: string;
-
         to: string;
+
+        timeZone?: string;
       }
 
       export interface EntryFilter {
@@ -7360,7 +7376,9 @@ export interface JourneyFlowCreateParams {
   name: string;
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   reportContext: JourneyFlowCreateParams.ReportContext;
 
@@ -8412,7 +8430,9 @@ export namespace JourneyFlowCreateParams {
   }
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.DateRange;
@@ -8424,9 +8444,9 @@ export namespace JourneyFlowCreateParams {
     export interface DateRange {
       from: string;
 
-      timeZone: string;
-
       to: string;
+
+      timeZone?: string;
     }
 
     export interface Comparison {
@@ -8445,9 +8465,9 @@ export namespace JourneyFlowCreateParams {
       export interface DateRange {
         from: string;
 
-        timeZone: string;
-
         to: string;
+
+        timeZone?: string;
       }
 
       export interface EntryFilter {
@@ -8596,7 +8616,9 @@ export interface JourneyFlowUpdateParams {
   name?: string;
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   reportContext?: JourneyFlowUpdateParams.ReportContext;
 
@@ -9643,7 +9665,9 @@ export namespace JourneyFlowUpdateParams {
   }
 
   /**
-   * Complete UTC date range and comparisons for this Journey Flow.
+   * Calendar date range, counted in the organization reporting time zone (UTC unless
+   * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+   * ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.DateRange;
@@ -9655,9 +9679,9 @@ export namespace JourneyFlowUpdateParams {
     export interface DateRange {
       from: string;
 
-      timeZone: string;
-
       to: string;
+
+      timeZone?: string;
     }
 
     export interface Comparison {
@@ -9676,9 +9700,9 @@ export namespace JourneyFlowUpdateParams {
       export interface DateRange {
         from: string;
 
-        timeZone: string;
-
         to: string;
+
+        timeZone?: string;
       }
 
       export interface EntryFilter {

@@ -2709,7 +2709,11 @@ export namespace DashboardPreviewResponse {
 
         observationTo: string;
 
-        timezone: 'UTC';
+        /**
+         * The organization's reporting time zone the entry days were counted in (UTC
+         * unless set).
+         */
+        timezone: string;
 
         windowMs: number;
 
@@ -3082,7 +3086,9 @@ export namespace DashboardPreviewResponse {
       name: string;
 
       /**
-       * Complete UTC date range and comparisons for this Journey Flow.
+       * Calendar date range, counted in the organization reporting time zone (UTC unless
+       * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+       * ignored.
        */
       reportContext: Report.ReportContext;
 
@@ -4140,7 +4146,9 @@ export namespace DashboardPreviewResponse {
       }
 
       /**
-       * Complete UTC date range and comparisons for this Journey Flow.
+       * Calendar date range, counted in the organization reporting time zone (UTC unless
+       * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+       * ignored.
        */
       export interface ReportContext {
         dateRange: ReportContext.DateRange;
@@ -4152,9 +4160,9 @@ export namespace DashboardPreviewResponse {
         export interface DateRange {
           from: string;
 
-          timeZone: string;
-
           to: string;
+
+          timeZone?: string;
         }
 
         export interface Comparison {
@@ -4173,9 +4181,9 @@ export namespace DashboardPreviewResponse {
           export interface DateRange {
             from: string;
 
-            timeZone: string;
-
             to: string;
+
+            timeZone?: string;
           }
 
           export interface EntryFilter {
@@ -6130,7 +6138,11 @@ export namespace DashboardResultsResponse {
 
         observationTo: string;
 
-        timezone: 'UTC';
+        /**
+         * The organization's reporting time zone the entry days were counted in (UTC
+         * unless set).
+         */
+        timezone: string;
 
         windowMs: number;
 
@@ -6503,7 +6515,9 @@ export namespace DashboardResultsResponse {
       name: string;
 
       /**
-       * Complete UTC date range and comparisons for this Journey Flow.
+       * Calendar date range, counted in the organization reporting time zone (UTC unless
+       * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+       * ignored.
        */
       reportContext: Report.ReportContext;
 
@@ -7561,7 +7575,9 @@ export namespace DashboardResultsResponse {
       }
 
       /**
-       * Complete UTC date range and comparisons for this Journey Flow.
+       * Calendar date range, counted in the organization reporting time zone (UTC unless
+       * set), and comparisons for this Journey Flow. A sent timeZone is accepted and
+       * ignored.
        */
       export interface ReportContext {
         dateRange: ReportContext.DateRange;
@@ -7573,9 +7589,9 @@ export namespace DashboardResultsResponse {
         export interface DateRange {
           from: string;
 
-          timeZone: string;
-
           to: string;
+
+          timeZone?: string;
         }
 
         export interface Comparison {
@@ -7594,9 +7610,9 @@ export namespace DashboardResultsResponse {
           export interface DateRange {
             from: string;
 
-            timeZone: string;
-
             to: string;
+
+            timeZone?: string;
           }
 
           export interface EntryFilter {
