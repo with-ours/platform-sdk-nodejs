@@ -7,6 +7,8 @@ Types:
 - <code><a href="./src/resources/allowed-events.ts">AllowedEventRetrieveResponse</a></code>
 - <code><a href="./src/resources/allowed-events.ts">AllowedEventUpdateResponse</a></code>
 - <code><a href="./src/resources/allowed-events.ts">AllowedEventDeleteResponse</a></code>
+- <code><a href="./src/resources/allowed-events.ts">AllowedEventAddDestinationResponse</a></code>
+- <code><a href="./src/resources/allowed-events.ts">AllowedEventRemoveDestinationResponse</a></code>
 
 Methods:
 
@@ -15,6 +17,8 @@ Methods:
 - <code title="get /rest/v1/allowed-events/{id}">client.allowedEvents.<a href="./src/resources/allowed-events.ts">retrieve</a>(id) -> AllowedEventRetrieveResponse</code>
 - <code title="patch /rest/v1/allowed-events/{id}">client.allowedEvents.<a href="./src/resources/allowed-events.ts">update</a>(id, { ...params }) -> AllowedEventUpdateResponse</code>
 - <code title="delete /rest/v1/allowed-events/{id}">client.allowedEvents.<a href="./src/resources/allowed-events.ts">delete</a>(id) -> AllowedEventDeleteResponse</code>
+- <code title="post /rest/v1/allowed-events/{id}/destinations">client.allowedEvents.<a href="./src/resources/allowed-events.ts">addDestination</a>(id, { ...params }) -> AllowedEventAddDestinationResponse</code>
+- <code title="delete /rest/v1/allowed-events/{id}/destinations">client.allowedEvents.<a href="./src/resources/allowed-events.ts">removeDestination</a>(id, { ...params }) -> AllowedEventRemoveDestinationResponse</code>
 
 # Attribution
 
@@ -955,3 +959,25 @@ Methods:
 - <code title="post /rest/v1/test-events">client.testEvents.<a href="./src/resources/test-events.ts">create</a>({ ...params }) -> TestEventCreateResponse</code>
 - <code title="get /rest/v1/test-events/{id}">client.testEvents.<a href="./src/resources/test-events.ts">retrieve</a>(id) -> TestEventRetrieveResponse</code>
 - <code title="get /rest/v1/test-events/{id}/dispatches">client.testEvents.<a href="./src/resources/test-events.ts">dispatches</a>(id) -> TestEventDispatchesResponse</code>
+
+# Issues
+
+Types:
+
+- <code><a href="./src/resources/issues.ts">IssueListResponse</a></code>
+- <code><a href="./src/resources/issues.ts">IssueRetrieveResponse</a></code>
+- <code><a href="./src/resources/issues.ts">IssueHistoryResponse</a></code>
+- <code><a href="./src/resources/issues.ts">IssueSnoozeResponse</a></code>
+- <code><a href="./src/resources/issues.ts">IssueIgnoreResponse</a></code>
+- <code><a href="./src/resources/issues.ts">IssueResolveResponse</a></code>
+- <code><a href="./src/resources/issues.ts">IssueReopenResponse</a></code>
+
+Methods:
+
+- <code title="get /rest/v1/issues">client.issues.<a href="./src/resources/issues.ts">list</a>({ ...params }) -> IssueListResponsesCursor</code>
+- <code title="get /rest/v1/issues/{id}">client.issues.<a href="./src/resources/issues.ts">retrieve</a>(id) -> IssueRetrieveResponse</code>
+- <code title="get /rest/v1/issues/{id}/history">client.issues.<a href="./src/resources/issues.ts">history</a>(id, { ...params }) -> IssueHistoryResponse</code>
+- <code title="post /rest/v1/issues/{id}/snooze">client.issues.<a href="./src/resources/issues.ts">snooze</a>(id, { ...params }) -> IssueSnoozeResponse</code>
+- <code title="post /rest/v1/issues/{id}/ignore">client.issues.<a href="./src/resources/issues.ts">ignore</a>(id, { ...params }) -> IssueIgnoreResponse</code>
+- <code title="post /rest/v1/issues/{id}/resolve">client.issues.<a href="./src/resources/issues.ts">resolve</a>(id, { ...params }) -> IssueResolveResponse</code>
+- <code title="post /rest/v1/issues/{id}/reopen">client.issues.<a href="./src/resources/issues.ts">reopen</a>(id) -> IssueReopenResponse</code>

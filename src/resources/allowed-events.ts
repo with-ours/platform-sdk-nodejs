@@ -84,6 +84,42 @@ export class AllowedEvents extends APIResource {
   delete(id: string, options?: RequestOptions): APIPromise<AllowedEventDeleteResponse> {
     return this._client.delete(path`/rest/v1/allowed-events/${id}`, options);
   }
+
+  /**
+   * Route this event to one more destination, leaving its other destinations
+   * unchanged. Unlike PATCH, which replaces `destinationIds` wholesale, this cannot
+   * drop a destination another caller added since you last read the event. Adding a
+   * destination that is already routed changes nothing and returns the event. Find
+   * destination ids with `GET /destinations`; undo with
+   * `DELETE /allowed-events/{id}/destinations`. Requires API-key scope or current
+   * OAuth user permission: allowedEvent:update
+   */
+  addDestination(
+    id: string,
+    body: AllowedEventAddDestinationParams,
+    options?: RequestOptions,
+  ): APIPromise<AllowedEventAddDestinationResponse> {
+    return this._client.post(path`/rest/v1/allowed-events/${id}/destinations`, { body, ...options });
+  }
+
+  /**
+   * Stop routing this event to one destination, identified by the `destinationId`
+   * query parameter, leaving its other destinations unchanged. The destination and
+   * the allowed event are not deleted. Removing a destination that is not routed
+   * changes nothing and returns the event. Requires API-key scope or current OAuth
+   * user permission: allowedEvent:update
+   */
+  removeDestination(
+    id: string,
+    params: AllowedEventRemoveDestinationParams,
+    options?: RequestOptions,
+  ): APIPromise<AllowedEventRemoveDestinationResponse> {
+    const { destinationId } = params;
+    return this._client.delete(path`/rest/v1/allowed-events/${id}/destinations`, {
+      query: { destinationId },
+      ...options,
+    });
+  }
 }
 
 export interface AllowedEventListResponse {
@@ -104,7 +140,9 @@ export namespace AllowedEventListResponse {
 
     /**
      * Destinations that receive this event. Empty array means the event is allowed but
-     * routed nowhere (effectively dropped). PATCH replaces this list wholesale.
+     * routed nowhere (effectively dropped). Add or remove one destination with `POST`
+     * or `DELETE /allowed-events/{id}/destinations`; PATCH replaces this list
+     * wholesale.
      */
     destinationIds: Array<string>;
 
@@ -142,7 +180,9 @@ export interface AllowedEventCreateResponse {
 
   /**
    * Destinations that receive this event. Empty array means the event is allowed but
-   * routed nowhere (effectively dropped). PATCH replaces this list wholesale.
+   * routed nowhere (effectively dropped). Add or remove one destination with `POST`
+   * or `DELETE /allowed-events/{id}/destinations`; PATCH replaces this list
+   * wholesale.
    */
   destinationIds: Array<string>;
 
@@ -179,7 +219,9 @@ export interface AllowedEventRetrieveResponse {
 
   /**
    * Destinations that receive this event. Empty array means the event is allowed but
-   * routed nowhere (effectively dropped). PATCH replaces this list wholesale.
+   * routed nowhere (effectively dropped). Add or remove one destination with `POST`
+   * or `DELETE /allowed-events/{id}/destinations`; PATCH replaces this list
+   * wholesale.
    */
   destinationIds: Array<string>;
 
@@ -216,7 +258,9 @@ export interface AllowedEventUpdateResponse {
 
   /**
    * Destinations that receive this event. Empty array means the event is allowed but
-   * routed nowhere (effectively dropped). PATCH replaces this list wholesale.
+   * routed nowhere (effectively dropped). Add or remove one destination with `POST`
+   * or `DELETE /allowed-events/{id}/destinations`; PATCH replaces this list
+   * wholesale.
    */
   destinationIds: Array<string>;
 
@@ -241,6 +285,84 @@ export interface AllowedEventUpdateResponse {
 }
 
 export type AllowedEventDeleteResponse = boolean;
+
+export interface AllowedEventAddDestinationResponse {
+  /**
+   * Server-assigned UUID for this allowed event.
+   */
+  id: string;
+
+  /**
+   * ISO 8601 timestamp when the allowed event was created.
+   */
+  createdAt: string;
+
+  /**
+   * Destinations that receive this event. Empty array means the event is allowed but
+   * routed nowhere (effectively dropped). Add or remove one destination with `POST`
+   * or `DELETE /allowed-events/{id}/destinations`; PATCH replaces this list
+   * wholesale.
+   */
+  destinationIds: Array<string>;
+
+  /**
+   * Case-insensitive event name. Inbound events whose `event` field matches this
+   * value are gated through this allowed event. Reserved: names starting with `$`
+   * are system events and cannot be created (except `$identify`).
+   */
+  name: string;
+
+  /**
+   * Optional free-form trigger description. Not used by the dispatch pipeline —
+   * surfaced in the dashboard so teams can record where each event fires.
+   */
+  trigger?: string | null;
+
+  /**
+   * ISO 8601 timestamp of the last PATCH. Equal to createdAt on a freshly created
+   * event.
+   */
+  updatedAt?: string | null;
+}
+
+export interface AllowedEventRemoveDestinationResponse {
+  /**
+   * Server-assigned UUID for this allowed event.
+   */
+  id: string;
+
+  /**
+   * ISO 8601 timestamp when the allowed event was created.
+   */
+  createdAt: string;
+
+  /**
+   * Destinations that receive this event. Empty array means the event is allowed but
+   * routed nowhere (effectively dropped). Add or remove one destination with `POST`
+   * or `DELETE /allowed-events/{id}/destinations`; PATCH replaces this list
+   * wholesale.
+   */
+  destinationIds: Array<string>;
+
+  /**
+   * Case-insensitive event name. Inbound events whose `event` field matches this
+   * value are gated through this allowed event. Reserved: names starting with `$`
+   * are system events and cannot be created (except `$identify`).
+   */
+  name: string;
+
+  /**
+   * Optional free-form trigger description. Not used by the dispatch pipeline —
+   * surfaced in the dashboard so teams can record where each event fires.
+   */
+  trigger?: string | null;
+
+  /**
+   * ISO 8601 timestamp of the last PATCH. Equal to createdAt on a freshly created
+   * event.
+   */
+  updatedAt?: string | null;
+}
 
 export interface AllowedEventCreateParams {
   name: string;
@@ -271,6 +393,22 @@ export interface AllowedEventUpdateParams {
   trigger?: string | null;
 }
 
+export interface AllowedEventAddDestinationParams {
+  /**
+   * A destination on this account. Use list_destinations or GET /destinations to
+   * find it. A missing id and another account’s id return the same 400.
+   */
+  destinationId: string;
+}
+
+export interface AllowedEventRemoveDestinationParams {
+  /**
+   * A destination on this account. Use list_destinations or GET /destinations to
+   * find it. A missing id and another account’s id return the same 400.
+   */
+  destinationId: string;
+}
+
 export declare namespace AllowedEvents {
   export {
     type AllowedEventListResponse as AllowedEventListResponse,
@@ -278,7 +416,11 @@ export declare namespace AllowedEvents {
     type AllowedEventRetrieveResponse as AllowedEventRetrieveResponse,
     type AllowedEventUpdateResponse as AllowedEventUpdateResponse,
     type AllowedEventDeleteResponse as AllowedEventDeleteResponse,
+    type AllowedEventAddDestinationResponse as AllowedEventAddDestinationResponse,
+    type AllowedEventRemoveDestinationResponse as AllowedEventRemoveDestinationResponse,
     type AllowedEventCreateParams as AllowedEventCreateParams,
     type AllowedEventUpdateParams as AllowedEventUpdateParams,
+    type AllowedEventAddDestinationParams as AllowedEventAddDestinationParams,
+    type AllowedEventRemoveDestinationParams as AllowedEventRemoveDestinationParams,
   };
 }

@@ -7,8 +7,12 @@ export {
   type AllowedEventRetrieveResponse,
   type AllowedEventUpdateResponse,
   type AllowedEventDeleteResponse,
+  type AllowedEventAddDestinationResponse,
+  type AllowedEventRemoveDestinationResponse,
   type AllowedEventCreateParams,
   type AllowedEventUpdateParams,
+  type AllowedEventAddDestinationParams,
+  type AllowedEventRemoveDestinationParams,
 } from './allowed-events';
 export {
   Analytics,
@@ -266,6 +270,22 @@ export {
   type InsightPreviewParams,
   type InsightListResponsesCursor,
 } from './insights';
+export {
+  Issues,
+  type IssueListResponse,
+  type IssueRetrieveResponse,
+  type IssueHistoryResponse,
+  type IssueSnoozeResponse,
+  type IssueIgnoreResponse,
+  type IssueResolveResponse,
+  type IssueReopenResponse,
+  type IssueListParams,
+  type IssueHistoryParams,
+  type IssueSnoozeParams,
+  type IssueIgnoreParams,
+  type IssueResolveParams,
+  type IssueListResponsesCursor,
+} from './issues';
 export {
   JourneyFlows,
   type JourneyFlowListResponse,

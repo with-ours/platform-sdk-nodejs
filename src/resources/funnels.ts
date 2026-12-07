@@ -1310,7 +1310,11 @@ export namespace FunnelResultsResponse {
 
     observationTo: string;
 
-    timezone: 'UTC';
+    /**
+     * The organization's reporting time zone the entry days were counted in (UTC
+     * unless set).
+     */
+    timezone: string;
 
     windowMs: number;
 
@@ -2084,16 +2088,17 @@ export namespace FunnelUpdateParams {
 
 export interface FunnelResultsParams {
   /**
-   * Inclusive lower bound of the analysis window, as a UTC calendar day in
-   * `YYYY-MM-DD` format. The window may span at most 93 days including both
-   * endpoints.
+   * Inclusive lower bound of the analysis window, as a calendar day in the
+   * organization reporting time zone (UTC unless set), in `YYYY-MM-DD` format. The
+   * window may span at most 93 days including both endpoints.
    */
   from: string;
 
   /**
-   * Inclusive upper bound of the analysis window, as a UTC calendar day in
-   * `YYYY-MM-DD` format. Must be on or after `from`, and the window may span at most
-   * 93 days including both endpoints.
+   * Inclusive upper bound of the analysis window, as a calendar day in the
+   * organization reporting time zone (UTC unless set), in `YYYY-MM-DD` format. Must
+   * be on or after `from`, and the window may span at most 93 days including both
+   * endpoints.
    */
   to: string;
 
