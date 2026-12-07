@@ -43,13 +43,7 @@ describe('resource journeyFlows', () => {
         version: 1,
       },
       name: 'x',
-      reportContext: {
-        dateRange: {
-          from: '7321-69-10',
-          timeZone: 'x',
-          to: '7321-69-10',
-        },
-      },
+      reportContext: { dateRange: { from: '7321-69-10', to: '7321-69-10' } },
       view: {},
     });
     const rawResponse = await responsePromise.asResponse();
@@ -211,8 +205,8 @@ describe('resource journeyFlows', () => {
       reportContext: {
         dateRange: {
           from: '7321-69-10',
-          timeZone: 'x',
           to: '7321-69-10',
+          timeZone: 'x',
         },
         comparisons: [
           {
@@ -220,8 +214,8 @@ describe('resource journeyFlows', () => {
             label: 'x',
             dateRange: {
               from: '7321-69-10',
-              timeZone: 'x',
               to: '7321-69-10',
+              timeZone: 'x',
             },
             entryFilter: {
               filter: { children: [], kind: 'and' },
@@ -421,8 +415,8 @@ describe('resource journeyFlows', () => {
       reportContext: {
         dateRange: {
           from: '7321-69-10',
-          timeZone: 'x',
           to: '7321-69-10',
+          timeZone: 'x',
         },
         comparisons: [
           {
@@ -430,8 +424,8 @@ describe('resource journeyFlows', () => {
             label: 'x',
             dateRange: {
               from: '7321-69-10',
-              timeZone: 'x',
               to: '7321-69-10',
+              timeZone: 'x',
             },
             entryFilter: {
               filter: { children: [], kind: 'and' },
