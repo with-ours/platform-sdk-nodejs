@@ -443,6 +443,27 @@ export {
   type SourceListResponsesCursor,
 } from './sources';
 export {
+  Surveys,
+  type SurveyListResponse,
+  type SurveyCreateResponse,
+  type SurveyRetrieveResponse,
+  type SurveyUpdateResponse,
+  type SurveyDeleteResponse,
+  type SurveyDuplicateResponse,
+  type SurveyPublishResponse,
+  type SurveyCloseResponse,
+  type SurveySummaryResponse,
+  type SurveyResultsResponse,
+  type SurveyListParams,
+  type SurveyCreateParams,
+  type SurveyUpdateParams,
+  type SurveyPublishParams,
+  type SurveyCloseParams,
+  type SurveySummaryParams,
+  type SurveyResultsParams,
+  type SurveyListResponsesCursor,
+} from './surveys';
+export {
   TagManagerAssetFolders,
   type TagManagerAssetFolderCreateResponse,
   type TagManagerAssetFolderCreateParams,

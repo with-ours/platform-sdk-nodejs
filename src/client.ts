@@ -462,6 +462,27 @@ import {
   Sources,
 } from './resources/sources';
 import {
+  SurveyCloseParams,
+  SurveyCloseResponse,
+  SurveyCreateParams,
+  SurveyCreateResponse,
+  SurveyDeleteResponse,
+  SurveyDuplicateResponse,
+  SurveyListParams,
+  SurveyListResponse,
+  SurveyListResponsesCursor,
+  SurveyPublishParams,
+  SurveyPublishResponse,
+  SurveyResultsParams,
+  SurveyResultsResponse,
+  SurveyRetrieveResponse,
+  SurveySummaryParams,
+  SurveySummaryResponse,
+  SurveyUpdateParams,
+  SurveyUpdateResponse,
+  Surveys,
+} from './resources/surveys';
+import {
   TagManagerAssetFolderCreateParams,
   TagManagerAssetFolderCreateResponse,
   TagManagerAssetFolders,
@@ -1474,6 +1495,7 @@ export class OursPrivacyPlatform {
   visitorProfiles: API.VisitorProfiles = new API.VisitorProfiles(this);
   insights: API.Insights = new API.Insights(this);
   journeyFlows: API.JourneyFlows = new API.JourneyFlows(this);
+  surveys: API.Surveys = new API.Surveys(this);
   testEvents: API.TestEvents = new API.TestEvents(this);
   issues: API.Issues = new API.Issues(this);
 }
@@ -1524,6 +1546,7 @@ OursPrivacyPlatform.QueryVisitors = QueryVisitors;
 OursPrivacyPlatform.VisitorProfiles = VisitorProfiles;
 OursPrivacyPlatform.Insights = Insights;
 OursPrivacyPlatform.JourneyFlows = JourneyFlows;
+OursPrivacyPlatform.Surveys = Surveys;
 OursPrivacyPlatform.TestEvents = TestEvents;
 OursPrivacyPlatform.Issues = Issues;
 
@@ -2211,6 +2234,28 @@ export declare namespace OursPrivacyPlatform {
     type JourneyFlowResultsParams as JourneyFlowResultsParams,
     type JourneyFlowExportParams as JourneyFlowExportParams,
     type JourneyFlowPreviewParams as JourneyFlowPreviewParams,
+  };
+
+  export {
+    Surveys as Surveys,
+    type SurveyListResponse as SurveyListResponse,
+    type SurveyCreateResponse as SurveyCreateResponse,
+    type SurveyRetrieveResponse as SurveyRetrieveResponse,
+    type SurveyUpdateResponse as SurveyUpdateResponse,
+    type SurveyDeleteResponse as SurveyDeleteResponse,
+    type SurveyDuplicateResponse as SurveyDuplicateResponse,
+    type SurveyPublishResponse as SurveyPublishResponse,
+    type SurveyCloseResponse as SurveyCloseResponse,
+    type SurveySummaryResponse as SurveySummaryResponse,
+    type SurveyResultsResponse as SurveyResultsResponse,
+    type SurveyListResponsesCursor as SurveyListResponsesCursor,
+    type SurveyListParams as SurveyListParams,
+    type SurveyCreateParams as SurveyCreateParams,
+    type SurveyUpdateParams as SurveyUpdateParams,
+    type SurveyPublishParams as SurveyPublishParams,
+    type SurveyCloseParams as SurveyCloseParams,
+    type SurveySummaryParams as SurveySummaryParams,
+    type SurveyResultsParams as SurveyResultsParams,
   };
 
   export {
