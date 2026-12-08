@@ -944,6 +944,34 @@ Methods:
 - <code title="get /rest/v1/journey-flows/{id}/export">client.journeyFlows.<a href="./src/resources/journey-flows.ts">export</a>(id, { ...params }) -> JourneyFlowExportResponse</code>
 - <code title="get /rest/v1/journey-flows/preview">client.journeyFlows.<a href="./src/resources/journey-flows.ts">preview</a>({ ...params }) -> JourneyFlowPreviewResponse</code>
 
+# Surveys
+
+Types:
+
+- <code><a href="./src/resources/surveys.ts">SurveyListResponse</a></code>
+- <code><a href="./src/resources/surveys.ts">SurveyCreateResponse</a></code>
+- <code><a href="./src/resources/surveys.ts">SurveyRetrieveResponse</a></code>
+- <code><a href="./src/resources/surveys.ts">SurveyUpdateResponse</a></code>
+- <code><a href="./src/resources/surveys.ts">SurveyDeleteResponse</a></code>
+- <code><a href="./src/resources/surveys.ts">SurveyDuplicateResponse</a></code>
+- <code><a href="./src/resources/surveys.ts">SurveyPublishResponse</a></code>
+- <code><a href="./src/resources/surveys.ts">SurveyCloseResponse</a></code>
+- <code><a href="./src/resources/surveys.ts">SurveySummaryResponse</a></code>
+- <code><a href="./src/resources/surveys.ts">SurveyResultsResponse</a></code>
+
+Methods:
+
+- <code title="get /rest/v1/surveys">client.surveys.<a href="./src/resources/surveys.ts">list</a>({ ...params }) -> SurveyListResponsesCursor</code>
+- <code title="post /rest/v1/surveys">client.surveys.<a href="./src/resources/surveys.ts">create</a>({ ...params }) -> SurveyCreateResponse</code>
+- <code title="get /rest/v1/surveys/{id}">client.surveys.<a href="./src/resources/surveys.ts">retrieve</a>(id) -> SurveyRetrieveResponse</code>
+- <code title="patch /rest/v1/surveys/{id}">client.surveys.<a href="./src/resources/surveys.ts">update</a>(id, { ...params }) -> SurveyUpdateResponse</code>
+- <code title="delete /rest/v1/surveys/{id}">client.surveys.<a href="./src/resources/surveys.ts">delete</a>(id) -> SurveyDeleteResponse</code>
+- <code title="post /rest/v1/surveys/{id}/duplicate">client.surveys.<a href="./src/resources/surveys.ts">duplicate</a>(id) -> SurveyDuplicateResponse</code>
+- <code title="post /rest/v1/surveys/{id}/publish">client.surveys.<a href="./src/resources/surveys.ts">publish</a>(id, { ...params }) -> SurveyPublishResponse</code>
+- <code title="post /rest/v1/surveys/{id}/close">client.surveys.<a href="./src/resources/surveys.ts">close</a>(id, { ...params }) -> SurveyCloseResponse</code>
+- <code title="get /rest/v1/surveys/{id}/summary">client.surveys.<a href="./src/resources/surveys.ts">summary</a>(id, { ...params }) -> SurveySummaryResponse</code>
+- <code title="get /rest/v1/surveys/{id}/results">client.surveys.<a href="./src/resources/surveys.ts">results</a>(id, { ...params }) -> SurveyResultsResponse</code>
+
 # TestEvents
 
 Types:
