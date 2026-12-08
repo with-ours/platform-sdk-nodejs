@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.75.0 (2026-12-08)
+
+Full Changelog: [v1.74.0...v1.75.0](https://github.com/with-ours/platform-sdk-nodejs/compare/v1.74.0...v1.75.0)
+
+### Features
+
+* **api:** API update.
 ## 1.74.0 (2026-12-07)
 
 Full Changelog: [v1.73.0...v1.74.0](https://github.com/with-ours/platform-sdk-nodejs/compare/v1.73.0...v1.74.0)
