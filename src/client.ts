@@ -160,6 +160,12 @@ import {
   Dashboards,
 } from './resources/dashboards';
 import {
+  DataDeletionCreateParams,
+  DataDeletionCreateResponse,
+  DataDeletionRetrieveResponse,
+  DataDeletions,
+} from './resources/data-deletions';
+import {
   DataGovernance,
   DataGovernanceCreateParams,
   DataGovernanceCreateResponse,
@@ -1498,6 +1504,7 @@ export class OursPrivacyPlatform {
   surveys: API.Surveys = new API.Surveys(this);
   testEvents: API.TestEvents = new API.TestEvents(this);
   issues: API.Issues = new API.Issues(this);
+  dataDeletions: API.DataDeletions = new API.DataDeletions(this);
 }
 
 OursPrivacyPlatform.AllowedEvents = AllowedEvents;
@@ -1549,6 +1556,7 @@ OursPrivacyPlatform.JourneyFlows = JourneyFlows;
 OursPrivacyPlatform.Surveys = Surveys;
 OursPrivacyPlatform.TestEvents = TestEvents;
 OursPrivacyPlatform.Issues = Issues;
+OursPrivacyPlatform.DataDeletions = DataDeletions;
 
 export declare namespace OursPrivacyPlatform {
   export type RequestOptions = Opts.RequestOptions;
@@ -2284,5 +2292,12 @@ export declare namespace OursPrivacyPlatform {
     type IssueSnoozeParams as IssueSnoozeParams,
     type IssueIgnoreParams as IssueIgnoreParams,
     type IssueResolveParams as IssueResolveParams,
+  };
+
+  export {
+    DataDeletions as DataDeletions,
+    type DataDeletionCreateResponse as DataDeletionCreateResponse,
+    type DataDeletionRetrieveResponse as DataDeletionRetrieveResponse,
+    type DataDeletionCreateParams as DataDeletionCreateParams,
   };
 }

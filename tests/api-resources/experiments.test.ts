@@ -66,6 +66,7 @@ describe('resource experiments', () => {
         },
         sidedness: 'GREATER_THAN_CONTROL',
       },
+      controlName: 'Standard',
       controlWeight: 34,
       description: 'description',
       includeQueryString: true,
