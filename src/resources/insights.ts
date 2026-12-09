@@ -122,8 +122,9 @@ export interface InsightListResponse {
   name: string;
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   reportContext: InsightListResponse.ReportContext;
 
@@ -307,8 +308,9 @@ export namespace InsightListResponse {
   }
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -399,8 +401,9 @@ export interface InsightCreateResponse {
   name: string;
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   reportContext: InsightCreateResponse.ReportContext;
 
@@ -584,8 +587,9 @@ export namespace InsightCreateResponse {
   }
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -676,8 +680,9 @@ export interface InsightRetrieveResponse {
   name: string;
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   reportContext: InsightRetrieveResponse.ReportContext;
 
@@ -861,8 +866,9 @@ export namespace InsightRetrieveResponse {
   }
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -953,8 +959,9 @@ export interface InsightUpdateResponse {
   name: string;
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   reportContext: InsightUpdateResponse.ReportContext;
 
@@ -1138,8 +1145,9 @@ export namespace InsightUpdateResponse {
   }
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -1309,7 +1317,7 @@ export namespace InsightResultsResponse {
 
     sourceCompleteness: 'unknown';
 
-    timeZone: 'UTC';
+    timeZone: string;
 
     to: string;
 
@@ -1445,7 +1453,7 @@ export namespace InsightPreviewResponse {
 
     sourceCompleteness: 'unknown';
 
-    timeZone: 'UTC';
+    timeZone: string;
 
     to: string;
 
@@ -1565,8 +1573,9 @@ export interface InsightCreateParams {
   name: string;
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   reportContext: InsightCreateParams.ReportContext;
 
@@ -1744,8 +1753,9 @@ export namespace InsightCreateParams {
   }
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -1841,8 +1851,9 @@ export interface InsightUpdateParams {
   name?: string;
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   reportContext?: InsightUpdateParams.ReportContext;
 
@@ -2015,8 +2026,9 @@ export namespace InsightUpdateParams {
   }
 
   /**
-   * UTC date range using either a preset or inclusive from/to calendar dates, up to
-   * 366 days.
+   * Date range using either a preset or inclusive from/to calendar dates, up to 366
+   * days, counted in the organization reporting time zone (UTC unless set). A sent
+   * timeZone must be UTC and is ignored.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;

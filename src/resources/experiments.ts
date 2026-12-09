@@ -11435,6 +11435,12 @@ export interface ExperimentCreateParams {
   analysisConfig?: ExperimentCreateParams.AnalysisConfig | null;
 
   /**
+   * Optional human-readable label for the baseline control variant. Defaults to
+   * Control.
+   */
+  controlName?: string | null;
+
+  /**
    * Weight of the auto-created control variant, as a percentage (1–100). Defaults to
    * 100 (a new experiment is all control until treatments are added). The control
    * must keep at least 1% — a 0% control leaves visitors with no bucket to assign at
@@ -12590,7 +12596,7 @@ export interface ExperimentStopParams {
    * Optional variant to roll out to 100% of traffic immediately on stop — the
    * explicit serving decision that keeps the winning experience live (a winning
    * redirect becomes an ongoing redirect). Must be a non-control variant. Reverse
-   * later via `POST /experiments/{id}/end-rollout`.
+   * later with end-rollout.
    */
   rolloutVariantId?: string;
 

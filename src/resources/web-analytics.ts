@@ -141,7 +141,7 @@ export namespace WebAnalyticsOverviewInsightResponse {
 
     sourceCompleteness: 'unknown';
 
-    timeZone: 'UTC';
+    timeZone: string;
 
     to: string;
 
