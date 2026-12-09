@@ -2001,8 +2001,9 @@ export namespace DashboardPreviewResponse {
       name: string;
 
       /**
-       * UTC date range using either a preset or inclusive from/to calendar dates, up to
-       * 366 days.
+       * Date range using either a preset or inclusive from/to calendar dates, up to 366
+       * days, counted in the organization reporting time zone (UTC unless set). A sent
+       * timeZone must be UTC and is ignored.
        */
       reportContext: Report.ReportContext;
 
@@ -2186,8 +2187,9 @@ export namespace DashboardPreviewResponse {
       }
 
       /**
-       * UTC date range using either a preset or inclusive from/to calendar dates, up to
-       * 366 days.
+       * Date range using either a preset or inclusive from/to calendar dates, up to 366
+       * days, counted in the organization reporting time zone (UTC unless set). A sent
+       * timeZone must be UTC and is ignored.
        */
       export interface ReportContext {
         dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -2295,7 +2297,7 @@ export namespace DashboardPreviewResponse {
 
         sourceCompleteness: 'unknown';
 
-        timeZone: 'UTC';
+        timeZone: string;
 
         to: string;
 
@@ -5430,8 +5432,9 @@ export namespace DashboardResultsResponse {
       name: string;
 
       /**
-       * UTC date range using either a preset or inclusive from/to calendar dates, up to
-       * 366 days.
+       * Date range using either a preset or inclusive from/to calendar dates, up to 366
+       * days, counted in the organization reporting time zone (UTC unless set). A sent
+       * timeZone must be UTC and is ignored.
        */
       reportContext: Report.ReportContext;
 
@@ -5615,8 +5618,9 @@ export namespace DashboardResultsResponse {
       }
 
       /**
-       * UTC date range using either a preset or inclusive from/to calendar dates, up to
-       * 366 days.
+       * Date range using either a preset or inclusive from/to calendar dates, up to 366
+       * days, counted in the organization reporting time zone (UTC unless set). A sent
+       * timeZone must be UTC and is ignored.
        */
       export interface ReportContext {
         dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -5724,7 +5728,7 @@ export namespace DashboardResultsResponse {
 
         sourceCompleteness: 'unknown';
 
-        timeZone: 'UTC';
+        timeZone: string;
 
         to: string;
 
