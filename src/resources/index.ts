@@ -141,6 +141,12 @@ export {
   type DashboardListResponsesCursor,
 } from './dashboards';
 export {
+  DataDeletions,
+  type DataDeletionCreateResponse,
+  type DataDeletionRetrieveResponse,
+  type DataDeletionCreateParams,
+} from './data-deletions';
+export {
   DataGovernance,
   type DataGovernanceListResponse,
   type DataGovernanceCreateResponse,

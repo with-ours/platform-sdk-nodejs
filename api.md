@@ -1009,3 +1009,15 @@ Methods:
 - <code title="post /rest/v1/issues/{id}/ignore">client.issues.<a href="./src/resources/issues.ts">ignore</a>(id, { ...params }) -> IssueIgnoreResponse</code>
 - <code title="post /rest/v1/issues/{id}/resolve">client.issues.<a href="./src/resources/issues.ts">resolve</a>(id, { ...params }) -> IssueResolveResponse</code>
 - <code title="post /rest/v1/issues/{id}/reopen">client.issues.<a href="./src/resources/issues.ts">reopen</a>(id) -> IssueReopenResponse</code>
+
+# DataDeletions
+
+Types:
+
+- <code><a href="./src/resources/data-deletions.ts">DataDeletionCreateResponse</a></code>
+- <code><a href="./src/resources/data-deletions.ts">DataDeletionRetrieveResponse</a></code>
+
+Methods:
+
+- <code title="post /rest/v1/data-deletions">client.dataDeletions.<a href="./src/resources/data-deletions.ts">create</a>({ ...params }) -> DataDeletionCreateResponse</code>
+- <code title="get /rest/v1/data-deletions/{id}">client.dataDeletions.<a href="./src/resources/data-deletions.ts">retrieve</a>(id) -> DataDeletionRetrieveResponse</code>
