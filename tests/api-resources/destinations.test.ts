@@ -25,7 +25,9 @@ describe('resource destinations', () => {
       client.destinations.list(
         {
           cursor: 'cursor',
+          folder: '11111111-1111-4111-8111-111111111111',
           limit: 25,
+          search: 'meta',
           status: 'Disabled',
           type: 'AWSEventBridge',
         },
