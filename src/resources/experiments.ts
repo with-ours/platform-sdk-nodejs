@@ -420,6 +420,12 @@ export interface ExperimentListResponse {
   description?: string | null;
 
   /**
+   * Organization folder this experiment is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
+
+  /**
    * For redirect variants, whether the original page query string should be
    * forwarded onto the redirect URL.
    */
@@ -862,7 +868,8 @@ export namespace ExperimentListResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -1054,7 +1061,8 @@ export namespace ExperimentListResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -1378,6 +1386,12 @@ export interface ExperimentCreateResponse {
    * experiment hypothesis field.
    */
   description?: string | null;
+
+  /**
+   * Organization folder this experiment is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   /**
    * For redirect variants, whether the original page query string should be
@@ -1822,7 +1836,8 @@ export namespace ExperimentCreateResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -2014,7 +2029,8 @@ export namespace ExperimentCreateResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -2338,6 +2354,12 @@ export interface ExperimentRetrieveResponse {
    * experiment hypothesis field.
    */
   description?: string | null;
+
+  /**
+   * Organization folder this experiment is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   /**
    * For redirect variants, whether the original page query string should be
@@ -2782,7 +2804,8 @@ export namespace ExperimentRetrieveResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -2974,7 +2997,8 @@ export namespace ExperimentRetrieveResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -3298,6 +3322,12 @@ export interface ExperimentUpdateResponse {
    * experiment hypothesis field.
    */
   description?: string | null;
+
+  /**
+   * Organization folder this experiment is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   /**
    * For redirect variants, whether the original page query string should be
@@ -3742,7 +3772,8 @@ export namespace ExperimentUpdateResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -3934,7 +3965,8 @@ export namespace ExperimentUpdateResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -4263,6 +4295,12 @@ export interface ExperimentDuplicateResponse {
    * experiment hypothesis field.
    */
   description?: string | null;
+
+  /**
+   * Organization folder this experiment is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   /**
    * For redirect variants, whether the original page query string should be
@@ -4707,7 +4745,8 @@ export namespace ExperimentDuplicateResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -4899,7 +4938,8 @@ export namespace ExperimentDuplicateResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -5233,6 +5273,12 @@ export namespace ExperimentStartResponse {
     description?: string | null;
 
     /**
+     * Organization folder this experiment is filed in, or `null` when unassigned.
+     * Filter the list by it with `folder`.
+     */
+    folderId?: string | null;
+
+    /**
      * For redirect variants, whether the original page query string should be
      * forwarded onto the redirect URL.
      */
@@ -5555,7 +5601,8 @@ export namespace ExperimentStartResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -5747,7 +5794,8 @@ export namespace ExperimentStartResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -6082,6 +6130,12 @@ export namespace ExperimentStopResponse {
     description?: string | null;
 
     /**
+     * Organization folder this experiment is filed in, or `null` when unassigned.
+     * Filter the list by it with `folder`.
+     */
+    folderId?: string | null;
+
+    /**
      * For redirect variants, whether the original page query string should be
      * forwarded onto the redirect URL.
      */
@@ -6404,7 +6458,8 @@ export namespace ExperimentStopResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -6596,7 +6651,8 @@ export namespace ExperimentStopResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -6931,6 +6987,12 @@ export namespace ExperimentRolloutResponse {
     description?: string | null;
 
     /**
+     * Organization folder this experiment is filed in, or `null` when unassigned.
+     * Filter the list by it with `folder`.
+     */
+    folderId?: string | null;
+
+    /**
      * For redirect variants, whether the original page query string should be
      * forwarded onto the redirect URL.
      */
@@ -7253,7 +7315,8 @@ export namespace ExperimentRolloutResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -7445,7 +7508,8 @@ export namespace ExperimentRolloutResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -7780,6 +7844,12 @@ export namespace ExperimentEndRolloutResponse {
     description?: string | null;
 
     /**
+     * Organization folder this experiment is filed in, or `null` when unassigned.
+     * Filter the list by it with `folder`.
+     */
+    folderId?: string | null;
+
+    /**
      * For redirect variants, whether the original page query string should be
      * forwarded onto the redirect URL.
      */
@@ -8102,7 +8172,8 @@ export namespace ExperimentEndRolloutResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -8294,7 +8365,8 @@ export namespace ExperimentEndRolloutResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -8608,6 +8680,12 @@ export interface ExperimentWinnerResponse {
    * experiment hypothesis field.
    */
   description?: string | null;
+
+  /**
+   * Organization folder this experiment is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   /**
    * For redirect variants, whether the original page query string should be
@@ -8930,7 +9008,8 @@ export namespace ExperimentWinnerResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -9122,7 +9201,8 @@ export namespace ExperimentWinnerResponse {
 
       /**
        * Complete OR-list of event matchers. Each matcher is an event name plus an
-       * optional analytics filter.
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
        */
       eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -9456,6 +9536,12 @@ export namespace ExperimentPauseResponse {
     description?: string | null;
 
     /**
+     * Organization folder this experiment is filed in, or `null` when unassigned.
+     * Filter the list by it with `folder`.
+     */
+    folderId?: string | null;
+
+    /**
      * For redirect variants, whether the original page query string should be
      * forwarded onto the redirect URL.
      */
@@ -9778,7 +9864,8 @@ export namespace ExperimentPauseResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -9970,7 +10057,8 @@ export namespace ExperimentPauseResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -10305,6 +10393,12 @@ export namespace ExperimentResumeResponse {
     description?: string | null;
 
     /**
+     * Organization folder this experiment is filed in, or `null` when unassigned.
+     * Filter the list by it with `folder`.
+     */
+    folderId?: string | null;
+
+    /**
      * For redirect variants, whether the original page query string should be
      * forwarded onto the redirect URL.
      */
@@ -10627,7 +10721,8 @@ export namespace ExperimentResumeResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Primary.EventMatcher> | null;
 
@@ -10819,7 +10914,8 @@ export namespace ExperimentResumeResponse {
 
         /**
          * Complete OR-list of event matchers. Each matcher is an event name plus an
-         * optional analytics filter.
+         * optional analytics filter. When set, also send `eventName`, matching one of the
+         * matcher event names.
          */
         eventMatchers?: Array<Secondary.EventMatcher> | null;
 
@@ -11398,6 +11494,13 @@ export namespace ExperimentSessionReplaysResponse {
 }
 
 export interface ExperimentListParams extends CursorParams {
+  /**
+   * Optional folder filter: a folder ID lists only the experiments in that folder,
+   * and `__unassigned` lists the experiments in no folder. Empty values apply no
+   * filter.
+   */
+  folder?: '__unassigned' | '' | (string & {});
+
   /**
    * Optional case-insensitive text search matched against experiment ID, name, and
    * description.
@@ -12611,8 +12714,7 @@ export interface ExperimentRolloutParams {
   /**
    * Non-control variant to roll out to 100% of targeted traffic. The runtime keeps
    * serving it to every matching visitor — a winning redirect becomes an ongoing
-   * redirect. Reverse via `POST /experiments/{id}/end-rollout`. The experiment must
-   * be completed.
+   * redirect. Reverse via end-rollout. The experiment must be completed.
    */
   variantId: string;
 }

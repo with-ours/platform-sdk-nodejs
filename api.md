@@ -972,6 +972,30 @@ Methods:
 - <code title="get /rest/v1/surveys/{id}/summary">client.surveys.<a href="./src/resources/surveys.ts">summary</a>(id, { ...params }) -> SurveySummaryResponse</code>
 - <code title="get /rest/v1/surveys/{id}/results">client.surveys.<a href="./src/resources/surveys.ts">results</a>(id, { ...params }) -> SurveyResultsResponse</code>
 
+# Workflows
+
+Types:
+
+- <code><a href="./src/resources/workflows.ts">WorkflowListResponse</a></code>
+- <code><a href="./src/resources/workflows.ts">WorkflowCreateResponse</a></code>
+- <code><a href="./src/resources/workflows.ts">WorkflowRetrieveResponse</a></code>
+- <code><a href="./src/resources/workflows.ts">WorkflowUpdateResponse</a></code>
+- <code><a href="./src/resources/workflows.ts">WorkflowDeleteResponse</a></code>
+- <code><a href="./src/resources/workflows.ts">WorkflowPublishResponse</a></code>
+- <code><a href="./src/resources/workflows.ts">WorkflowPauseResponse</a></code>
+- <code><a href="./src/resources/workflows.ts">WorkflowResumeResponse</a></code>
+
+Methods:
+
+- <code title="get /rest/v1/workflows">client.workflows.<a href="./src/resources/workflows.ts">list</a>({ ...params }) -> WorkflowListResponsesCursor</code>
+- <code title="post /rest/v1/workflows">client.workflows.<a href="./src/resources/workflows.ts">create</a>({ ...params }) -> WorkflowCreateResponse</code>
+- <code title="get /rest/v1/workflows/{id}">client.workflows.<a href="./src/resources/workflows.ts">retrieve</a>(id) -> WorkflowRetrieveResponse</code>
+- <code title="patch /rest/v1/workflows/{id}">client.workflows.<a href="./src/resources/workflows.ts">update</a>(id, { ...params }) -> WorkflowUpdateResponse</code>
+- <code title="delete /rest/v1/workflows/{id}">client.workflows.<a href="./src/resources/workflows.ts">delete</a>(id) -> WorkflowDeleteResponse</code>
+- <code title="post /rest/v1/workflows/{id}/publish">client.workflows.<a href="./src/resources/workflows.ts">publish</a>(id, { ...params }) -> WorkflowPublishResponse</code>
+- <code title="post /rest/v1/workflows/{id}/pause">client.workflows.<a href="./src/resources/workflows.ts">pause</a>(id, { ...params }) -> WorkflowPauseResponse</code>
+- <code title="post /rest/v1/workflows/{id}/resume">client.workflows.<a href="./src/resources/workflows.ts">resume</a>(id, { ...params }) -> WorkflowResumeResponse</code>
+
 # TestEvents
 
 Types:

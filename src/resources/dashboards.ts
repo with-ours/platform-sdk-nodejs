@@ -110,10 +110,12 @@ export class Dashboards extends APIResource {
    * JSON-encode context as {from,to,filter?} with inclusive UTC calendar dates;
    * optional JSON comparison applies to Insights. Query context never changes saved
    * defaults. Text tiles need no result, and replay tiles use GET
-   * /rest/v1/dashboards/{id}/replay-tile-result; other tile kinds return 400.
-   * Requires Analytics Suite access and report read access; Insights also require
-   * variables:find-custom, and Journeys selecting sources require source:view.
-   * Requires API-key scope or current OAuth user permission: web-analytics:view
+   * /rest/v1/dashboards/{id}/replay-tile-result, and widget tile results are not
+   * available through REST yet (open the Dashboard to see them); widget and other
+   * tile kinds return 400. Requires Analytics Suite access and report read access;
+   * Insights also require variables:find-custom, and Journeys selecting sources
+   * require source:view. Requires API-key scope or current OAuth user permission:
+   * web-analytics:view
    */
   results(
     id: string,
@@ -184,9 +186,16 @@ export interface DashboardListResponse {
    * Ordered collection of up to 12 tiles; every kind counts toward the limit. Each
    * tile has id, layout { width 3-12, height }, and exactly one of report { kind:
    * insight|funnel|journey, id }, text { markdown } (at most 10000 characters per
-   * tile and 20000 per Dashboard; height 80-960), or replays { title?, eventName?,
-   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles). Replaces
-   * the collection on PATCH; removing a tile does not delete its report. Referenced
+   * tile and 20000 per Dashboard; height 80-960), replays { title?, eventName?,
+   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles), or widget
+   * { surface, params } (height 240-960). Widget surfaces: unapproved-events (Event
+   * names tracked in the last 7 days that are not on the allowed events list, from
+   * the Unapproved Events report. Params: source (js-pixel, server-sdks,
+   * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
+   * names shown, default 5). Requires report:unapproved-events.). Widget tile
+   * results are not readable through this API yet; they show on the dashboard, which
+   * requires web-analytics:view plus each surface's permissions. Replaces the
+   * collection on PATCH; removing a tile does not delete its report. Referenced
    * reports require web-analytics:view; Insights also require variables:find-custom
    * and Journeys with selected sources require source:view. Replay tile results
    * require web-analytics:view, like the Session Replay list.
@@ -195,6 +204,7 @@ export interface DashboardListResponse {
     | DashboardListResponse.UnionMember0
     | DashboardListResponse.UnionMember1
     | DashboardListResponse.UnionMember2
+    | DashboardListResponse.UnionMember3
   >;
 
   updatedAt: string;
@@ -371,6 +381,30 @@ export namespace DashboardListResponse {
     }
   }
 
+  export interface UnionMember3 {
+    id: string;
+
+    layout: UnionMember3.Layout;
+
+    widget: UnionMember3.Widget;
+  }
+
+  export namespace UnionMember3 {
+    export interface Layout {
+      height: number;
+
+      width: number;
+    }
+
+    export interface Widget {
+      params: {
+        [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
+      };
+
+      surface: string;
+    }
+  }
+
   /**
    * Shared analytics filter, combined with Insight report filters or Funnel and
    * Journey entry filters. Null clears it; report-specific filters remain in effect.
@@ -542,9 +576,16 @@ export interface DashboardCreateResponse {
    * Ordered collection of up to 12 tiles; every kind counts toward the limit. Each
    * tile has id, layout { width 3-12, height }, and exactly one of report { kind:
    * insight|funnel|journey, id }, text { markdown } (at most 10000 characters per
-   * tile and 20000 per Dashboard; height 80-960), or replays { title?, eventName?,
-   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles). Replaces
-   * the collection on PATCH; removing a tile does not delete its report. Referenced
+   * tile and 20000 per Dashboard; height 80-960), replays { title?, eventName?,
+   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles), or widget
+   * { surface, params } (height 240-960). Widget surfaces: unapproved-events (Event
+   * names tracked in the last 7 days that are not on the allowed events list, from
+   * the Unapproved Events report. Params: source (js-pixel, server-sdks,
+   * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
+   * names shown, default 5). Requires report:unapproved-events.). Widget tile
+   * results are not readable through this API yet; they show on the dashboard, which
+   * requires web-analytics:view plus each surface's permissions. Replaces the
+   * collection on PATCH; removing a tile does not delete its report. Referenced
    * reports require web-analytics:view; Insights also require variables:find-custom
    * and Journeys with selected sources require source:view. Replay tile results
    * require web-analytics:view, like the Session Replay list.
@@ -553,6 +594,7 @@ export interface DashboardCreateResponse {
     | DashboardCreateResponse.UnionMember0
     | DashboardCreateResponse.UnionMember1
     | DashboardCreateResponse.UnionMember2
+    | DashboardCreateResponse.UnionMember3
   >;
 
   updatedAt: string;
@@ -729,6 +771,30 @@ export namespace DashboardCreateResponse {
     }
   }
 
+  export interface UnionMember3 {
+    id: string;
+
+    layout: UnionMember3.Layout;
+
+    widget: UnionMember3.Widget;
+  }
+
+  export namespace UnionMember3 {
+    export interface Layout {
+      height: number;
+
+      width: number;
+    }
+
+    export interface Widget {
+      params: {
+        [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
+      };
+
+      surface: string;
+    }
+  }
+
   /**
    * Shared analytics filter, combined with Insight report filters or Funnel and
    * Journey entry filters. Null clears it; report-specific filters remain in effect.
@@ -900,9 +966,16 @@ export interface DashboardRetrieveResponse {
    * Ordered collection of up to 12 tiles; every kind counts toward the limit. Each
    * tile has id, layout { width 3-12, height }, and exactly one of report { kind:
    * insight|funnel|journey, id }, text { markdown } (at most 10000 characters per
-   * tile and 20000 per Dashboard; height 80-960), or replays { title?, eventName?,
-   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles). Replaces
-   * the collection on PATCH; removing a tile does not delete its report. Referenced
+   * tile and 20000 per Dashboard; height 80-960), replays { title?, eventName?,
+   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles), or widget
+   * { surface, params } (height 240-960). Widget surfaces: unapproved-events (Event
+   * names tracked in the last 7 days that are not on the allowed events list, from
+   * the Unapproved Events report. Params: source (js-pixel, server-sdks,
+   * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
+   * names shown, default 5). Requires report:unapproved-events.). Widget tile
+   * results are not readable through this API yet; they show on the dashboard, which
+   * requires web-analytics:view plus each surface's permissions. Replaces the
+   * collection on PATCH; removing a tile does not delete its report. Referenced
    * reports require web-analytics:view; Insights also require variables:find-custom
    * and Journeys with selected sources require source:view. Replay tile results
    * require web-analytics:view, like the Session Replay list.
@@ -911,6 +984,7 @@ export interface DashboardRetrieveResponse {
     | DashboardRetrieveResponse.UnionMember0
     | DashboardRetrieveResponse.UnionMember1
     | DashboardRetrieveResponse.UnionMember2
+    | DashboardRetrieveResponse.UnionMember3
   >;
 
   updatedAt: string;
@@ -1087,6 +1161,30 @@ export namespace DashboardRetrieveResponse {
     }
   }
 
+  export interface UnionMember3 {
+    id: string;
+
+    layout: UnionMember3.Layout;
+
+    widget: UnionMember3.Widget;
+  }
+
+  export namespace UnionMember3 {
+    export interface Layout {
+      height: number;
+
+      width: number;
+    }
+
+    export interface Widget {
+      params: {
+        [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
+      };
+
+      surface: string;
+    }
+  }
+
   /**
    * Shared analytics filter, combined with Insight report filters or Funnel and
    * Journey entry filters. Null clears it; report-specific filters remain in effect.
@@ -1258,9 +1356,16 @@ export interface DashboardUpdateResponse {
    * Ordered collection of up to 12 tiles; every kind counts toward the limit. Each
    * tile has id, layout { width 3-12, height }, and exactly one of report { kind:
    * insight|funnel|journey, id }, text { markdown } (at most 10000 characters per
-   * tile and 20000 per Dashboard; height 80-960), or replays { title?, eventName?,
-   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles). Replaces
-   * the collection on PATCH; removing a tile does not delete its report. Referenced
+   * tile and 20000 per Dashboard; height 80-960), replays { title?, eventName?,
+   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles), or widget
+   * { surface, params } (height 240-960). Widget surfaces: unapproved-events (Event
+   * names tracked in the last 7 days that are not on the allowed events list, from
+   * the Unapproved Events report. Params: source (js-pixel, server-sdks,
+   * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
+   * names shown, default 5). Requires report:unapproved-events.). Widget tile
+   * results are not readable through this API yet; they show on the dashboard, which
+   * requires web-analytics:view plus each surface's permissions. Replaces the
+   * collection on PATCH; removing a tile does not delete its report. Referenced
    * reports require web-analytics:view; Insights also require variables:find-custom
    * and Journeys with selected sources require source:view. Replay tile results
    * require web-analytics:view, like the Session Replay list.
@@ -1269,6 +1374,7 @@ export interface DashboardUpdateResponse {
     | DashboardUpdateResponse.UnionMember0
     | DashboardUpdateResponse.UnionMember1
     | DashboardUpdateResponse.UnionMember2
+    | DashboardUpdateResponse.UnionMember3
   >;
 
   updatedAt: string;
@@ -1442,6 +1548,30 @@ export namespace DashboardUpdateResponse {
           value?: string | number | boolean | Array<string | number | boolean>;
         }
       }
+    }
+  }
+
+  export interface UnionMember3 {
+    id: string;
+
+    layout: UnionMember3.Layout;
+
+    widget: UnionMember3.Widget;
+  }
+
+  export namespace UnionMember3 {
+    export interface Layout {
+      height: number;
+
+      width: number;
+    }
+
+    export interface Widget {
+      params: {
+        [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
+      };
+
+      surface: string;
     }
   }
 
@@ -1624,9 +1754,16 @@ export interface DashboardDuplicateResponse {
    * Ordered collection of up to 12 tiles; every kind counts toward the limit. Each
    * tile has id, layout { width 3-12, height }, and exactly one of report { kind:
    * insight|funnel|journey, id }, text { markdown } (at most 10000 characters per
-   * tile and 20000 per Dashboard; height 80-960), or replays { title?, eventName?,
-   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles). Replaces
-   * the collection on PATCH; removing a tile does not delete its report. Referenced
+   * tile and 20000 per Dashboard; height 80-960), replays { title?, eventName?,
+   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles), or widget
+   * { surface, params } (height 240-960). Widget surfaces: unapproved-events (Event
+   * names tracked in the last 7 days that are not on the allowed events list, from
+   * the Unapproved Events report. Params: source (js-pixel, server-sdks,
+   * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
+   * names shown, default 5). Requires report:unapproved-events.). Widget tile
+   * results are not readable through this API yet; they show on the dashboard, which
+   * requires web-analytics:view plus each surface's permissions. Replaces the
+   * collection on PATCH; removing a tile does not delete its report. Referenced
    * reports require web-analytics:view; Insights also require variables:find-custom
    * and Journeys with selected sources require source:view. Replay tile results
    * require web-analytics:view, like the Session Replay list.
@@ -1635,6 +1772,7 @@ export interface DashboardDuplicateResponse {
     | DashboardDuplicateResponse.UnionMember0
     | DashboardDuplicateResponse.UnionMember1
     | DashboardDuplicateResponse.UnionMember2
+    | DashboardDuplicateResponse.UnionMember3
   >;
 
   updatedAt: string;
@@ -1808,6 +1946,30 @@ export namespace DashboardDuplicateResponse {
           value?: string | number | boolean | Array<string | number | boolean>;
         }
       }
+    }
+  }
+
+  export interface UnionMember3 {
+    id: string;
+
+    layout: UnionMember3.Layout;
+
+    widget: UnionMember3.Widget;
+  }
+
+  export namespace UnionMember3 {
+    export interface Layout {
+      height: number;
+
+      width: number;
+    }
+
+    export interface Widget {
+      params: {
+        [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
+      };
+
+      surface: string;
     }
   }
 
@@ -8973,9 +9135,16 @@ export interface DashboardCreateParams {
    * Ordered collection of up to 12 tiles; every kind counts toward the limit. Each
    * tile has id, layout { width 3-12, height }, and exactly one of report { kind:
    * insight|funnel|journey, id }, text { markdown } (at most 10000 characters per
-   * tile and 20000 per Dashboard; height 80-960), or replays { title?, eventName?,
-   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles). Replaces
-   * the collection on PATCH; removing a tile does not delete its report. Referenced
+   * tile and 20000 per Dashboard; height 80-960), replays { title?, eventName?,
+   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles), or widget
+   * { surface, params } (height 240-960). Widget surfaces: unapproved-events (Event
+   * names tracked in the last 7 days that are not on the allowed events list, from
+   * the Unapproved Events report. Params: source (js-pixel, server-sdks,
+   * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
+   * names shown, default 5). Requires report:unapproved-events.). Widget tile
+   * results are not readable through this API yet; they show on the dashboard, which
+   * requires web-analytics:view plus each surface's permissions. Replaces the
+   * collection on PATCH; removing a tile does not delete its report. Referenced
    * reports require web-analytics:view; Insights also require variables:find-custom
    * and Journeys with selected sources require source:view. Replay tile results
    * require web-analytics:view, like the Session Replay list.
@@ -8984,6 +9153,7 @@ export interface DashboardCreateParams {
     | DashboardCreateParams.UnionMember0
     | DashboardCreateParams.UnionMember1
     | DashboardCreateParams.UnionMember2
+    | DashboardCreateParams.UnionMember3
   >;
 
   /**
@@ -9153,6 +9323,30 @@ export namespace DashboardCreateParams {
           value?: string | number | boolean | Array<string | number | boolean>;
         }
       }
+    }
+  }
+
+  export interface UnionMember3 {
+    id: string;
+
+    layout: UnionMember3.Layout;
+
+    widget: UnionMember3.Widget;
+  }
+
+  export namespace UnionMember3 {
+    export interface Layout {
+      height: number;
+
+      width: number;
+    }
+
+    export interface Widget {
+      params: {
+        [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
+      };
+
+      surface: string;
     }
   }
 
@@ -9336,9 +9530,16 @@ export interface DashboardUpdateParams {
    * Ordered collection of up to 12 tiles; every kind counts toward the limit. Each
    * tile has id, layout { width 3-12, height }, and exactly one of report { kind:
    * insight|funnel|journey, id }, text { markdown } (at most 10000 characters per
-   * tile and 20000 per Dashboard; height 80-960), or replays { title?, eventName?,
-   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles). Replaces
-   * the collection on PATCH; removing a tile does not delete its report. Referenced
+   * tile and 20000 per Dashboard; height 80-960), replays { title?, eventName?,
+   * pathname?, filter?, limit 5-25 } (height 240-960, like report tiles), or widget
+   * { surface, params } (height 240-960). Widget surfaces: unapproved-events (Event
+   * names tracked in the last 7 days that are not on the allowed events list, from
+   * the Unapproved Events report. Params: source (js-pixel, server-sdks,
+   * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
+   * names shown, default 5). Requires report:unapproved-events.). Widget tile
+   * results are not readable through this API yet; they show on the dashboard, which
+   * requires web-analytics:view plus each surface's permissions. Replaces the
+   * collection on PATCH; removing a tile does not delete its report. Referenced
    * reports require web-analytics:view; Insights also require variables:find-custom
    * and Journeys with selected sources require source:view. Replay tile results
    * require web-analytics:view, like the Session Replay list.
@@ -9347,6 +9548,7 @@ export interface DashboardUpdateParams {
     | DashboardUpdateParams.UnionMember0
     | DashboardUpdateParams.UnionMember1
     | DashboardUpdateParams.UnionMember2
+    | DashboardUpdateParams.UnionMember3
   >;
 }
 
@@ -9650,6 +9852,30 @@ export namespace DashboardUpdateParams {
           value?: string | number | boolean | Array<string | number | boolean>;
         }
       }
+    }
+  }
+
+  export interface UnionMember3 {
+    id: string;
+
+    layout: UnionMember3.Layout;
+
+    widget: UnionMember3.Widget;
+  }
+
+  export namespace UnionMember3 {
+    export interface Layout {
+      height: number;
+
+      width: number;
+    }
+
+    export interface Widget {
+      params: {
+        [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
+      };
+
+      surface: string;
     }
   }
 }

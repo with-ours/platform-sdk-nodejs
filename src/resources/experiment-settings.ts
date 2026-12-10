@@ -43,9 +43,9 @@ export class ExperimentSettings extends APIResource {
    * Find an experiment settings record by ID, including its cookie name, public
    * pixel token, and domain allowlist. Discover the ID with GET
    * /rest/v1/experiment-settings. Returns 404 when the record is unavailable to this
-   * account; returns 403 when Experimentation is disabled for an otherwise
-   * authorized record. Requires API-key scope or current OAuth user permission:
-   * experimentSettings:find
+   * account; returns 403 when the organization has neither Experimentation nor
+   * FeatureFlags for an otherwise authorized record. Requires API-key scope or
+   * current OAuth user permission: experimentSettings:find
    *
    * @example
    * ```ts
@@ -62,9 +62,10 @@ export class ExperimentSettings extends APIResource {
   /**
    * Partially update an experiment settings record. Only the fields you send change.
    * Discover the ID with GET /rest/v1/experiment-settings. Missing IDs and IDs this
-   * credential cannot access return the same 404; returns 403 when Experimentation
-   * is disabled for an otherwise authorized record. Requires API-key scope or
-   * current OAuth user permission: experimentSettings:update
+   * credential cannot access return the same 404; returns 403 when the organization
+   * has neither Experimentation nor FeatureFlags for an otherwise authorized record.
+   * Requires API-key scope or current OAuth user permission:
+   * experimentSettings:update
    *
    * @example
    * ```ts

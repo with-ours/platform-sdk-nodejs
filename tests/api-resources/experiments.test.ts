@@ -25,6 +25,7 @@ describe('resource experiments', () => {
       client.experiments.list(
         {
           cursor: 'cursor',
+          folder: '11111111-1111-4111-8111-111111111111',
           limit: 25,
           search: 'pricing hero',
           status: 'completed',
