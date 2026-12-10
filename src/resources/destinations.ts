@@ -221,6 +221,12 @@ export interface DestinationListResponse {
     | 'ZohoCRM'
     | 'ZoomInfo';
 
+  /**
+   * Organization folder this destination is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
+
   hashingSalt?: string | null;
 
   limitedToSourceIds?: Array<string> | null;
@@ -352,6 +358,12 @@ export interface DestinationCreateResponse {
     | 'Zendesk'
     | 'ZohoCRM'
     | 'ZoomInfo';
+
+  /**
+   * Organization folder this destination is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   hashingSalt?: string | null;
 
@@ -485,6 +497,12 @@ export interface DestinationRetrieveResponse {
     | 'ZohoCRM'
     | 'ZoomInfo';
 
+  /**
+   * Organization folder this destination is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
+
   hashingSalt?: string | null;
 
   limitedToSourceIds?: Array<string> | null;
@@ -616,6 +634,12 @@ export interface DestinationUpdateResponse {
     | 'Zendesk'
     | 'ZohoCRM'
     | 'ZoomInfo';
+
+  /**
+   * Organization folder this destination is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   hashingSalt?: string | null;
 
@@ -750,6 +774,12 @@ export interface DestinationCloneResponse {
     | 'Zendesk'
     | 'ZohoCRM'
     | 'ZoomInfo';
+
+  /**
+   * Organization folder this destination is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   hashingSalt?: string | null;
 
@@ -1012,6 +1042,19 @@ export interface DestinationHealthResponse {
 }
 
 export interface DestinationListParams extends CursorParams {
+  /**
+   * Optional folder filter: a folder ID lists only the destinations in that folder,
+   * and `__unassigned` lists the destinations in no folder. Empty values apply no
+   * filter.
+   */
+  folder?: '__unassigned' | '' | (string & {});
+
+  /**
+   * Optional case-insensitive text search matched against destination name, type,
+   * ID, and non-secret identifiers such as a pixel ID.
+   */
+  search?: string;
+
   /**
    * Filter destinations by status.
    */

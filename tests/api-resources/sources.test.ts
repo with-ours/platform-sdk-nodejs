@@ -26,8 +26,10 @@ describe('resource sources', () => {
         {
           cursor: 'cursor',
           excludeShortLinks: 'true',
+          folder: '11111111-1111-4111-8111-111111111111',
           limit: 25,
           nameContains: 'nameContains',
+          search: 'checkout',
           status: 'Disabled',
           type: 'AlchemerWebhook',
         },
