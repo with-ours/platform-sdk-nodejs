@@ -703,6 +703,24 @@ import {
   WebScannerVerificationRunsResponse,
   WebScanners,
 } from './resources/web-scanners';
+import {
+  WorkflowCreateParams,
+  WorkflowCreateResponse,
+  WorkflowDeleteResponse,
+  WorkflowListParams,
+  WorkflowListResponse,
+  WorkflowListResponsesCursor,
+  WorkflowPauseParams,
+  WorkflowPauseResponse,
+  WorkflowPublishParams,
+  WorkflowPublishResponse,
+  WorkflowResumeParams,
+  WorkflowResumeResponse,
+  WorkflowRetrieveResponse,
+  WorkflowUpdateParams,
+  WorkflowUpdateResponse,
+  Workflows,
+} from './resources/workflows';
 import { type Fetch } from './internal/builtin-types';
 import { HeadersLike, NullableHeaders, buildHeaders } from './internal/headers';
 import { FinalRequestOptions, RequestOptions } from './internal/request-options';
@@ -1502,6 +1520,7 @@ export class OursPrivacyPlatform {
   insights: API.Insights = new API.Insights(this);
   journeyFlows: API.JourneyFlows = new API.JourneyFlows(this);
   surveys: API.Surveys = new API.Surveys(this);
+  workflows: API.Workflows = new API.Workflows(this);
   testEvents: API.TestEvents = new API.TestEvents(this);
   issues: API.Issues = new API.Issues(this);
   dataDeletions: API.DataDeletions = new API.DataDeletions(this);
@@ -1554,6 +1573,7 @@ OursPrivacyPlatform.VisitorProfiles = VisitorProfiles;
 OursPrivacyPlatform.Insights = Insights;
 OursPrivacyPlatform.JourneyFlows = JourneyFlows;
 OursPrivacyPlatform.Surveys = Surveys;
+OursPrivacyPlatform.Workflows = Workflows;
 OursPrivacyPlatform.TestEvents = TestEvents;
 OursPrivacyPlatform.Issues = Issues;
 OursPrivacyPlatform.DataDeletions = DataDeletions;
@@ -2264,6 +2284,25 @@ export declare namespace OursPrivacyPlatform {
     type SurveyCloseParams as SurveyCloseParams,
     type SurveySummaryParams as SurveySummaryParams,
     type SurveyResultsParams as SurveyResultsParams,
+  };
+
+  export {
+    Workflows as Workflows,
+    type WorkflowListResponse as WorkflowListResponse,
+    type WorkflowCreateResponse as WorkflowCreateResponse,
+    type WorkflowRetrieveResponse as WorkflowRetrieveResponse,
+    type WorkflowUpdateResponse as WorkflowUpdateResponse,
+    type WorkflowDeleteResponse as WorkflowDeleteResponse,
+    type WorkflowPublishResponse as WorkflowPublishResponse,
+    type WorkflowPauseResponse as WorkflowPauseResponse,
+    type WorkflowResumeResponse as WorkflowResumeResponse,
+    type WorkflowListResponsesCursor as WorkflowListResponsesCursor,
+    type WorkflowListParams as WorkflowListParams,
+    type WorkflowCreateParams as WorkflowCreateParams,
+    type WorkflowUpdateParams as WorkflowUpdateParams,
+    type WorkflowPublishParams as WorkflowPublishParams,
+    type WorkflowPauseParams as WorkflowPauseParams,
+    type WorkflowResumeParams as WorkflowResumeParams,
   };
 
   export {

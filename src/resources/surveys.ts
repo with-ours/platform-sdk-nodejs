@@ -10,8 +10,9 @@ export class Surveys extends APIResource {
   /**
    * List surveys, most recently updated first, with cursor pagination and optional
    * `search` (name) and `status` filters. Entries omit the questions and display
-   * options; fetch a survey by id for them. Requires API-key scope or current OAuth
-   * user permission: survey:list
+   * options; fetch a survey by id for them. A survey changed while you page moves to
+   * the front, so it can be skipped; to change every survey, collect the ids first.
+   * Requires API-key scope or current OAuth user permission: survey:list
    */
   list(
     query: SurveyListParams | null | undefined = {},
@@ -55,9 +56,10 @@ export class Surveys extends APIResource {
   }
 
   /**
-   * Delete a survey and remove it from your sites. Its results are no longer
-   * available through the survey endpoints; responses already recorded stay in your
-   * events. Requires API-key scope or current OAuth user permission: survey:delete
+   * Delete a survey. A live survey stays on your sites until the next version
+   * publish (`POST /rest/v1/versions`). Its results are no longer available through
+   * the survey endpoints; responses already recorded stay in your events. Requires
+   * API-key scope or current OAuth user permission: survey:delete
    */
   delete(id: string, options?: RequestOptions): APIPromise<SurveyDeleteResponse> {
     return this._client.delete(path`/rest/v1/surveys/${id}`, options);
@@ -141,6 +143,18 @@ export interface SurveyListResponse {
 
   accountId: string;
 
+  /**
+   * The survey launcher script for the install snippets, for example
+   * `<script src="EMBED_SCRIPT_URL" data-ours-survey="SHORT_ID" async></script>`.
+   */
+  embedScriptUrl: string;
+
+  /**
+   * Full-page survey link to send by email or text. Add `?your_hidden_field=value`
+   * to pass hidden fields.
+   */
+  hostedUrl: string;
+
   name: string;
 
   /**
@@ -191,11 +205,25 @@ export interface SurveyCreateResponse {
    * `hiddenFields`, `variables`, `logic`, `settings`, and `theme`. Element `type` is
    * one of short_text, long_text, email, phone, number, single_choice,
    * multiple_choice, dropdown, rating, nps, csat, yes_no, date, consent, or
-   * statement. Visitor-facing text is an object such as
-   * `{ "default": "How likely are you to recommend us?" }`. Read a survey created
-   * from a template for a complete example.
+   * statement. single_choice, multiple_choice, and dropdown need
+   * `choices: [{ "id": "…", "label": { "default": "…" } }]`; the
+   * `patient-experience` template has examples. Visitor-facing text is an object
+   * such as `{ "default": "How likely are you to recommend us?" }`. Read a survey
+   * created from a template for a complete example.
    */
   definition: { [key: string]: unknown };
+
+  /**
+   * The survey launcher script for the install snippets, for example
+   * `<script src="EMBED_SCRIPT_URL" data-ours-survey="SHORT_ID" async></script>`.
+   */
+  embedScriptUrl: string;
+
+  /**
+   * Full-page survey link to send by email or text. Add `?your_hidden_field=value`
+   * to pass hidden fields.
+   */
+  hostedUrl: string;
 
   name: string;
 
@@ -264,11 +292,25 @@ export interface SurveyRetrieveResponse {
    * `hiddenFields`, `variables`, `logic`, `settings`, and `theme`. Element `type` is
    * one of short_text, long_text, email, phone, number, single_choice,
    * multiple_choice, dropdown, rating, nps, csat, yes_no, date, consent, or
-   * statement. Visitor-facing text is an object such as
-   * `{ "default": "How likely are you to recommend us?" }`. Read a survey created
-   * from a template for a complete example.
+   * statement. single_choice, multiple_choice, and dropdown need
+   * `choices: [{ "id": "…", "label": { "default": "…" } }]`; the
+   * `patient-experience` template has examples. Visitor-facing text is an object
+   * such as `{ "default": "How likely are you to recommend us?" }`. Read a survey
+   * created from a template for a complete example.
    */
   definition: { [key: string]: unknown };
+
+  /**
+   * The survey launcher script for the install snippets, for example
+   * `<script src="EMBED_SCRIPT_URL" data-ours-survey="SHORT_ID" async></script>`.
+   */
+  embedScriptUrl: string;
+
+  /**
+   * Full-page survey link to send by email or text. Add `?your_hidden_field=value`
+   * to pass hidden fields.
+   */
+  hostedUrl: string;
 
   name: string;
 
@@ -337,11 +379,25 @@ export interface SurveyUpdateResponse {
    * `hiddenFields`, `variables`, `logic`, `settings`, and `theme`. Element `type` is
    * one of short_text, long_text, email, phone, number, single_choice,
    * multiple_choice, dropdown, rating, nps, csat, yes_no, date, consent, or
-   * statement. Visitor-facing text is an object such as
-   * `{ "default": "How likely are you to recommend us?" }`. Read a survey created
-   * from a template for a complete example.
+   * statement. single_choice, multiple_choice, and dropdown need
+   * `choices: [{ "id": "…", "label": { "default": "…" } }]`; the
+   * `patient-experience` template has examples. Visitor-facing text is an object
+   * such as `{ "default": "How likely are you to recommend us?" }`. Read a survey
+   * created from a template for a complete example.
    */
   definition: { [key: string]: unknown };
+
+  /**
+   * The survey launcher script for the install snippets, for example
+   * `<script src="EMBED_SCRIPT_URL" data-ours-survey="SHORT_ID" async></script>`.
+   */
+  embedScriptUrl: string;
+
+  /**
+   * Full-page survey link to send by email or text. Add `?your_hidden_field=value`
+   * to pass hidden fields.
+   */
+  hostedUrl: string;
 
   name: string;
 
@@ -416,11 +472,25 @@ export interface SurveyDuplicateResponse {
    * `hiddenFields`, `variables`, `logic`, `settings`, and `theme`. Element `type` is
    * one of short_text, long_text, email, phone, number, single_choice,
    * multiple_choice, dropdown, rating, nps, csat, yes_no, date, consent, or
-   * statement. Visitor-facing text is an object such as
-   * `{ "default": "How likely are you to recommend us?" }`. Read a survey created
-   * from a template for a complete example.
+   * statement. single_choice, multiple_choice, and dropdown need
+   * `choices: [{ "id": "…", "label": { "default": "…" } }]`; the
+   * `patient-experience` template has examples. Visitor-facing text is an object
+   * such as `{ "default": "How likely are you to recommend us?" }`. Read a survey
+   * created from a template for a complete example.
    */
   definition: { [key: string]: unknown };
+
+  /**
+   * The survey launcher script for the install snippets, for example
+   * `<script src="EMBED_SCRIPT_URL" data-ours-survey="SHORT_ID" async></script>`.
+   */
+  embedScriptUrl: string;
+
+  /**
+   * Full-page survey link to send by email or text. Add `?your_hidden_field=value`
+   * to pass hidden fields.
+   */
+  hostedUrl: string;
 
   name: string;
 
@@ -492,6 +562,23 @@ export interface SurveyPublishResponse {
    * Null when no publish was requested or the changes could not be counted.
    */
   concurrentVersionChanges?: number | null;
+
+  /**
+   * Why the change waits, when `publishStatus` is `pending_publish`: `not_requested`
+   * (`publishAfter: false`), `impersonation` (a support session never publishes),
+   * `no_publish_access` (the key lacks `version:publish`), `no_changes`,
+   * `blocked_by_configuration` (your setup blocks publishing, most often a web
+   * source with no allowed domains; fix it in Settings, then publish a version), or
+   * `publish_failed` (try `POST /rest/v1/versions`). Null when published.
+   */
+  pendingReason?:
+    | 'not_requested'
+    | 'impersonation'
+    | 'no_publish_access'
+    | 'no_changes'
+    | 'blocked_by_configuration'
+    | 'publish_failed'
+    | null;
 }
 
 export namespace SurveyPublishResponse {
@@ -506,11 +593,25 @@ export namespace SurveyPublishResponse {
      * `hiddenFields`, `variables`, `logic`, `settings`, and `theme`. Element `type` is
      * one of short_text, long_text, email, phone, number, single_choice,
      * multiple_choice, dropdown, rating, nps, csat, yes_no, date, consent, or
-     * statement. Visitor-facing text is an object such as
-     * `{ "default": "How likely are you to recommend us?" }`. Read a survey created
-     * from a template for a complete example.
+     * statement. single_choice, multiple_choice, and dropdown need
+     * `choices: [{ "id": "…", "label": { "default": "…" } }]`; the
+     * `patient-experience` template has examples. Visitor-facing text is an object
+     * such as `{ "default": "How likely are you to recommend us?" }`. Read a survey
+     * created from a template for a complete example.
      */
     definition: { [key: string]: unknown };
+
+    /**
+     * The survey launcher script for the install snippets, for example
+     * `<script src="EMBED_SCRIPT_URL" data-ours-survey="SHORT_ID" async></script>`.
+     */
+    embedScriptUrl: string;
+
+    /**
+     * Full-page survey link to send by email or text. Add `?your_hidden_field=value`
+     * to pass hidden fields.
+     */
+    hostedUrl: string;
 
     name: string;
 
@@ -583,6 +684,23 @@ export interface SurveyCloseResponse {
    * Null when no publish was requested or the changes could not be counted.
    */
   concurrentVersionChanges?: number | null;
+
+  /**
+   * Why the change waits, when `publishStatus` is `pending_publish`: `not_requested`
+   * (`publishAfter: false`), `impersonation` (a support session never publishes),
+   * `no_publish_access` (the key lacks `version:publish`), `no_changes`,
+   * `blocked_by_configuration` (your setup blocks publishing, most often a web
+   * source with no allowed domains; fix it in Settings, then publish a version), or
+   * `publish_failed` (try `POST /rest/v1/versions`). Null when published.
+   */
+  pendingReason?:
+    | 'not_requested'
+    | 'impersonation'
+    | 'no_publish_access'
+    | 'no_changes'
+    | 'blocked_by_configuration'
+    | 'publish_failed'
+    | null;
 }
 
 export namespace SurveyCloseResponse {
@@ -597,11 +715,25 @@ export namespace SurveyCloseResponse {
      * `hiddenFields`, `variables`, `logic`, `settings`, and `theme`. Element `type` is
      * one of short_text, long_text, email, phone, number, single_choice,
      * multiple_choice, dropdown, rating, nps, csat, yes_no, date, consent, or
-     * statement. Visitor-facing text is an object such as
-     * `{ "default": "How likely are you to recommend us?" }`. Read a survey created
-     * from a template for a complete example.
+     * statement. single_choice, multiple_choice, and dropdown need
+     * `choices: [{ "id": "…", "label": { "default": "…" } }]`; the
+     * `patient-experience` template has examples. Visitor-facing text is an object
+     * such as `{ "default": "How likely are you to recommend us?" }`. Read a survey
+     * created from a template for a complete example.
      */
     definition: { [key: string]: unknown };
+
+    /**
+     * The survey launcher script for the install snippets, for example
+     * `<script src="EMBED_SCRIPT_URL" data-ours-survey="SHORT_ID" async></script>`.
+     */
+    embedScriptUrl: string;
+
+    /**
+     * Full-page survey link to send by email or text. Add `?your_hidden_field=value`
+     * to pass hidden fields.
+     */
+    hostedUrl: string;
 
     name: string;
 
@@ -913,9 +1045,11 @@ export interface SurveyUpdateParams {
    * `hiddenFields`, `variables`, `logic`, `settings`, and `theme`. Element `type` is
    * one of short_text, long_text, email, phone, number, single_choice,
    * multiple_choice, dropdown, rating, nps, csat, yes_no, date, consent, or
-   * statement. Visitor-facing text is an object such as
-   * `{ "default": "How likely are you to recommend us?" }`. Read a survey created
-   * from a template for a complete example. Replaces the whole definition.
+   * statement. single_choice, multiple_choice, and dropdown need
+   * `choices: [{ "id": "…", "label": { "default": "…" } }]`; the
+   * `patient-experience` template has examples. Visitor-facing text is an object
+   * such as `{ "default": "How likely are you to recommend us?" }`. Read a survey
+   * created from a template for a complete example. Replaces the whole definition.
    */
   definition?: { [key: string]: unknown };
 
@@ -948,8 +1082,8 @@ export interface SurveyPublishParams {
   /**
    * Publish a new version right away so your sites pick up the change. Defaults to
    * true. Needs version publish access; without it, or when `false`, the change
-   * waits for the next version publish and `publishStatus` is `pending_publish`.
-   * Other unpublished changes go out in the same version.
+   * waits for the next version publish, `publishStatus` is `pending_publish`, and
+   * `pendingReason` says why. Other unpublished changes go out in the same version.
    */
   publishAfter?: boolean;
 }
@@ -958,8 +1092,8 @@ export interface SurveyCloseParams {
   /**
    * Publish a new version right away so your sites pick up the change. Defaults to
    * true. Needs version publish access; without it, or when `false`, the change
-   * waits for the next version publish and `publishStatus` is `pending_publish`.
-   * Other unpublished changes go out in the same version.
+   * waits for the next version publish, `publishStatus` is `pending_publish`, and
+   * `pendingReason` says why. Other unpublished changes go out in the same version.
    */
   publishAfter?: boolean;
 }

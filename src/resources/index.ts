@@ -684,3 +684,21 @@ export {
   type WebScannerDecisionQueueParams,
   type WebScannerResolveCoverageGapParams,
 } from './web-scanners';
+export {
+  Workflows,
+  type WorkflowListResponse,
+  type WorkflowCreateResponse,
+  type WorkflowRetrieveResponse,
+  type WorkflowUpdateResponse,
+  type WorkflowDeleteResponse,
+  type WorkflowPublishResponse,
+  type WorkflowPauseResponse,
+  type WorkflowResumeResponse,
+  type WorkflowListParams,
+  type WorkflowCreateParams,
+  type WorkflowUpdateParams,
+  type WorkflowPublishParams,
+  type WorkflowPauseParams,
+  type WorkflowResumeParams,
+  type WorkflowListResponsesCursor,
+} from './workflows';
