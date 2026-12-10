@@ -142,6 +142,12 @@ export interface SourceListResponse {
   expiresAt?: string | null;
 
   /**
+   * Organization folder this source is filed in, or `null` when unassigned. Filter
+   * the list by it with `folder`.
+   */
+  folderId?: string | null;
+
+  /**
    * Whether this source exists in the currently published version. A source that is
    * not published will not accept events.
    */
@@ -251,6 +257,12 @@ export interface SourceCreateResponse {
    * Optional RFC-3339 expiry instant for a RedirectSource. Send null to clear it.
    */
   expiresAt?: string | null;
+
+  /**
+   * Organization folder this source is filed in, or `null` when unassigned. Filter
+   * the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   /**
    * Whether this source exists in the currently published version. A source that is
@@ -364,6 +376,12 @@ export interface SourceRetrieveResponse {
   expiresAt?: string | null;
 
   /**
+   * Organization folder this source is filed in, or `null` when unassigned. Filter
+   * the list by it with `folder`.
+   */
+  folderId?: string | null;
+
+  /**
    * Whether this source exists in the currently published version. A source that is
    * not published will not accept events.
    */
@@ -473,6 +491,12 @@ export interface SourceUpdateResponse {
    * Optional RFC-3339 expiry instant for a RedirectSource. Send null to clear it.
    */
   expiresAt?: string | null;
+
+  /**
+   * Organization folder this source is filed in, or `null` when unassigned. Filter
+   * the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   /**
    * Whether this source exists in the currently published version. A source that is
@@ -601,9 +625,21 @@ export interface SourceListParams extends CursorParams {
   excludeShortLinks?: boolean | 'true' | 'false';
 
   /**
+   * Optional folder filter: a folder ID lists only the sources in that folder, and
+   * `__unassigned` lists the sources in no folder. Empty values apply no filter.
+   */
+  folder?: '__unassigned' | '' | (string & {});
+
+  /**
    * Case-insensitive substring filter on the source name.
    */
   nameContains?: string;
+
+  /**
+   * Optional case-insensitive text search matched against source name, type, ID,
+   * allowed domains, connected account, and redirect host.
+   */
+  search?: string;
 
   /**
    * Filter by source status.
