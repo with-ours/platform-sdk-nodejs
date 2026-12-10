@@ -96,11 +96,13 @@ export class WebScanners extends APIResource {
    * Manually kick off a new scan for this web scanner. The request body is empty (or
    * `{}`). A successful response means the request was accepted; because the scan
    * starts asynchronously, the returned entity may still reflect pre-trigger values
-   * for fields like `scanStatus` and `lastScanStartedAt`. The trigger is
-   * rate-limited: a 409 is returned if another scan is already in flight, or if this
-   * production monitor has `urlLimit >= 5000` and its previous scan completed within
-   * the last 10 minutes; the reason is in the response `error` field. Requires
-   * API-key scope or current OAuth user permission: webScanner:trigger
+   * for fields like `scanStatus` and `lastScanStartedAt`. When the scan finishes,
+   * `latestScanFailure` on GET /rest/v1/web-scanners/{id}/summary says whether it
+   * failed. The trigger is rate-limited: a 409 is returned if another scan is
+   * already in flight, or if this production monitor has `urlLimit >= 5000` and its
+   * previous scan completed within the last 10 minutes; the reason is in the
+   * response `error` field. Requires API-key scope or current OAuth user permission:
+   * webScanner:trigger
    *
    * @example
    * ```ts
@@ -1084,6 +1086,14 @@ export interface WebScannerSummaryResponse {
 
   delta?: WebScannerSummaryResponse.Delta | null;
 
+  /**
+   * The scanner's latest finished scan attempt when it failed, whatever `date`
+   * selects. A failed attempt keeps the earlier run's report, so check this before
+   * reading the counts as current. Null while scanning, when the latest attempt
+   * succeeded, or when evidence is unavailable.
+   */
+  latestScanFailure?: WebScannerSummaryResponse.LatestScanFailure | null;
+
   runDate?: string | null;
 
   runRevision?: string | null;
@@ -1419,6 +1429,39 @@ export namespace WebScannerSummaryResponse {
     newHostCount: number;
 
     removedHostCount: number;
+  }
+
+  /**
+   * The scanner's latest finished scan attempt when it failed, whatever `date`
+   * selects. A failed attempt keeps the earlier run's report, so check this before
+   * reading the counts as current. Null while scanning, when the latest attempt
+   * succeeded, or when evidence is unavailable.
+   */
+  export interface LatestScanFailure {
+    /**
+     * How many pages failed to load in this attempt.
+     */
+    failedUrlCount: number;
+
+    /**
+     * The first 10 pages that failed to load, with the HTTP status when one was
+     * returned.
+     */
+    failedUrls: Array<LatestScanFailure.FailedURL>;
+
+    startedAt: string;
+
+    completedAt?: string | null;
+  }
+
+  export namespace LatestScanFailure {
+    export interface FailedURL {
+      url: string;
+
+      details?: string | null;
+
+      status_code?: number | null;
+    }
   }
 }
 
