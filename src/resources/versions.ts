@@ -3752,21 +3752,21 @@ export interface VersionStatusResponse {
    * Echo of the requested collection.
    */
   collection:
-    | 'allowedEvents'
-    | 'consentSettings'
-    | 'dataGovernanceEvents'
-    | 'dataGovernanceRules'
     | 'destinations'
-    | 'experimentSettings'
-    | 'externalAllowedEventData'
-    | 'globalDispatchCenters'
-    | 'mappings'
-    | 'replaySettings'
     | 'sources'
+    | 'allowedEvents'
+    | 'externalAllowedEventData'
+    | 'mappings'
+    | 'consentSettings'
+    | 'globalDispatchCenters'
+    | 'replaySettings'
+    | 'tagManagers'
     | 'tagManagerTags'
     | 'tagManagerTriggers'
     | 'tagManagerVariables'
-    | 'tagManagers';
+    | 'dataGovernanceRules'
+    | 'dataGovernanceEvents'
+    | 'experimentSettings';
 
   /**
    * How the entity differs from the latest published version: `added` exists only in
@@ -4034,21 +4034,21 @@ export interface VersionStatusParams {
    * `experimentSettings` is.
    */
   collection:
-    | 'allowedEvents'
-    | 'consentSettings'
-    | 'dataGovernanceEvents'
-    | 'dataGovernanceRules'
     | 'destinations'
-    | 'experimentSettings'
-    | 'externalAllowedEventData'
-    | 'globalDispatchCenters'
-    | 'mappings'
-    | 'replaySettings'
     | 'sources'
+    | 'allowedEvents'
+    | 'externalAllowedEventData'
+    | 'mappings'
+    | 'consentSettings'
+    | 'globalDispatchCenters'
+    | 'replaySettings'
+    | 'tagManagers'
     | 'tagManagerTags'
     | 'tagManagerTriggers'
     | 'tagManagerVariables'
-    | 'tagManagers';
+    | 'dataGovernanceRules'
+    | 'dataGovernanceEvents'
+    | 'experimentSettings';
 
   /**
    * Id of the entity to check. Most collections use UUIDs; `allowedEvents`,

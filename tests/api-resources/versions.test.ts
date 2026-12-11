@@ -113,7 +113,7 @@ describe('resource versions', () => {
   });
 
   test('status: only required params', async () => {
-    const responsePromise = client.versions.status('draft', { collection: 'allowedEvents', entityId: 'x' });
+    const responsePromise = client.versions.status('draft', { collection: 'destinations', entityId: 'x' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -124,7 +124,7 @@ describe('resource versions', () => {
   });
 
   test('status: required and optional params', async () => {
-    const response = await client.versions.status('draft', { collection: 'allowedEvents', entityId: 'x' });
+    const response = await client.versions.status('draft', { collection: 'destinations', entityId: 'x' });
   });
 
   test('revert: only required params', async () => {
