@@ -29,13 +29,15 @@ export class AllowedEvents extends APIResource {
    *   accepted.
    * - `destinationIds` is optional. Unknown ids and ids belonging to other accounts
    *   are silently filtered out at write time (the destination must exist on this
-   *   account to be saved).
+   *   account to be saved). A workflow destination (`type: Workflow`) is refused
+   *   with 409, since only its workflow links it.
    *
    * Returns the full entity so callers can read the server-assigned `id`,
    * `createdAt`, and the filtered `destinationIds` without a follow-up GET. Known
-   * input failures (duplicate name, name length, `$`-prefix reservation, empty name)
-   * are returned as HTTP 409 with the reason in the response `error` field. Requires
-   * API-key scope or current OAuth user permission: allowedEvent:create
+   * input failures (duplicate name, name length, `$`-prefix reservation, empty name,
+   * workflow destination) are returned as HTTP 409 with the reason in the response
+   * `error` field. Requires API-key scope or current OAuth user permission:
+   * allowedEvent:create
    */
   create(body: AllowedEventCreateParams, options?: RequestOptions): APIPromise<AllowedEventCreateResponse> {
     return this._client.post('/rest/v1/allowed-events', { body, ...options });
@@ -57,15 +59,17 @@ export class AllowedEvents extends APIResource {
    * - `destinationIds` is replaced wholesale when sent — the canonical way to add or
    *   remove a destination is to fetch, modify the array, and PATCH it back. Stale
    *   ids (deleted destinations or destinations on another account) are silently
-   *   filtered out at write time.
+   *   filtered out at write time. Workflow destinations (`type: Workflow`) the event
+   *   already routes to stay even when left out, and adding a new one is refused
+   *   with 409.
    * - `name` is subject to the same rules as create: case-insensitive uniqueness,
    *   length cap, `$`-prefix reservation.
    * - `trigger` accepts `null` to clear the existing value.
    *
    * Returns the full entity. Known input failures (duplicate name, length,
-   * `$`-prefix, empty name) are returned as HTTP 409 with the reason in the response
-   * `error` field. Requires API-key scope or current OAuth user permission:
-   * allowedEvent:update
+   * `$`-prefix, empty name, workflow destination) are returned as HTTP 409 with the
+   * reason in the response `error` field. Requires API-key scope or current OAuth
+   * user permission: allowedEvent:update
    */
   update(
     id: string,
