@@ -1272,7 +1272,7 @@ export interface InsightCapabilitiesResponse {
 
   supportsMetricFilter: true;
 
-  supportsNonUtcTimeZones: false;
+  supportsNonUtcTimeZones: true;
 
   supportsNumericProperty: true;
 
