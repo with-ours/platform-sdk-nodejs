@@ -41,6 +41,7 @@ import {
   AnalyticsPropertySuggestionsParams,
   AnalyticsPropertySuggestionsResponse,
   AnalyticsQueryCatalogResponse,
+  AnalyticsReportingTimeZoneResponse,
 } from './resources/analytics';
 import {
   Attribution,
@@ -225,6 +226,7 @@ import {
 import {
   ExperimentAnalysisParams,
   ExperimentAnalysisResponse,
+  ExperimentArchiveResponse,
   ExperimentCreateParams,
   ExperimentCreateResponse,
   ExperimentDeleteResponse,
@@ -250,6 +252,7 @@ import {
   ExperimentStartResponse,
   ExperimentStopParams,
   ExperimentStopResponse,
+  ExperimentUnarchiveResponse,
   ExperimentUpdateParams,
   ExperimentUpdateResponse,
   ExperimentWinnerParams,
@@ -462,6 +465,7 @@ import {
   SourceListResponse,
   SourceListResponsesCursor,
   SourceRetrieveResponse,
+  SourceTokensParams,
   SourceTokensResponse,
   SourceUpdateParams,
   SourceUpdateResponse,
@@ -703,24 +707,6 @@ import {
   WebScannerVerificationRunsResponse,
   WebScanners,
 } from './resources/web-scanners';
-import {
-  WorkflowCreateParams,
-  WorkflowCreateResponse,
-  WorkflowDeleteResponse,
-  WorkflowListParams,
-  WorkflowListResponse,
-  WorkflowListResponsesCursor,
-  WorkflowPauseParams,
-  WorkflowPauseResponse,
-  WorkflowPublishParams,
-  WorkflowPublishResponse,
-  WorkflowResumeParams,
-  WorkflowResumeResponse,
-  WorkflowRetrieveResponse,
-  WorkflowUpdateParams,
-  WorkflowUpdateResponse,
-  Workflows,
-} from './resources/workflows';
 import { type Fetch } from './internal/builtin-types';
 import { HeadersLike, NullableHeaders, buildHeaders } from './internal/headers';
 import { FinalRequestOptions, RequestOptions } from './internal/request-options';
@@ -1520,7 +1506,6 @@ export class OursPrivacyPlatform {
   insights: API.Insights = new API.Insights(this);
   journeyFlows: API.JourneyFlows = new API.JourneyFlows(this);
   surveys: API.Surveys = new API.Surveys(this);
-  workflows: API.Workflows = new API.Workflows(this);
   testEvents: API.TestEvents = new API.TestEvents(this);
   issues: API.Issues = new API.Issues(this);
   dataDeletions: API.DataDeletions = new API.DataDeletions(this);
@@ -1573,7 +1558,6 @@ OursPrivacyPlatform.VisitorProfiles = VisitorProfiles;
 OursPrivacyPlatform.Insights = Insights;
 OursPrivacyPlatform.JourneyFlows = JourneyFlows;
 OursPrivacyPlatform.Surveys = Surveys;
-OursPrivacyPlatform.Workflows = Workflows;
 OursPrivacyPlatform.TestEvents = TestEvents;
 OursPrivacyPlatform.Issues = Issues;
 OursPrivacyPlatform.DataDeletions = DataDeletions;
@@ -1740,6 +1724,8 @@ export declare namespace OursPrivacyPlatform {
     type ExperimentDeleteResponse as ExperimentDeleteResponse,
     type ExperimentDuplicateResponse as ExperimentDuplicateResponse,
     type ExperimentStartResponse as ExperimentStartResponse,
+    type ExperimentArchiveResponse as ExperimentArchiveResponse,
+    type ExperimentUnarchiveResponse as ExperimentUnarchiveResponse,
     type ExperimentStopResponse as ExperimentStopResponse,
     type ExperimentRolloutResponse as ExperimentRolloutResponse,
     type ExperimentEndRolloutResponse as ExperimentEndRolloutResponse,
@@ -1874,6 +1860,7 @@ export declare namespace OursPrivacyPlatform {
     type SourceListParams as SourceListParams,
     type SourceCreateParams as SourceCreateParams,
     type SourceUpdateParams as SourceUpdateParams,
+    type SourceTokensParams as SourceTokensParams,
   };
 
   export {
@@ -2121,6 +2108,7 @@ export declare namespace OursPrivacyPlatform {
     Analytics as Analytics,
     type AnalyticsQueryCatalogResponse as AnalyticsQueryCatalogResponse,
     type AnalyticsPropertySuggestionsResponse as AnalyticsPropertySuggestionsResponse,
+    type AnalyticsReportingTimeZoneResponse as AnalyticsReportingTimeZoneResponse,
     type AnalyticsEventNamesResponse as AnalyticsEventNamesResponse,
     type AnalyticsEventPropertyStatsResponse as AnalyticsEventPropertyStatsResponse,
     type AnalyticsPropertySuggestionsParams as AnalyticsPropertySuggestionsParams,
@@ -2284,25 +2272,6 @@ export declare namespace OursPrivacyPlatform {
     type SurveyCloseParams as SurveyCloseParams,
     type SurveySummaryParams as SurveySummaryParams,
     type SurveyResultsParams as SurveyResultsParams,
-  };
-
-  export {
-    Workflows as Workflows,
-    type WorkflowListResponse as WorkflowListResponse,
-    type WorkflowCreateResponse as WorkflowCreateResponse,
-    type WorkflowRetrieveResponse as WorkflowRetrieveResponse,
-    type WorkflowUpdateResponse as WorkflowUpdateResponse,
-    type WorkflowDeleteResponse as WorkflowDeleteResponse,
-    type WorkflowPublishResponse as WorkflowPublishResponse,
-    type WorkflowPauseResponse as WorkflowPauseResponse,
-    type WorkflowResumeResponse as WorkflowResumeResponse,
-    type WorkflowListResponsesCursor as WorkflowListResponsesCursor,
-    type WorkflowListParams as WorkflowListParams,
-    type WorkflowCreateParams as WorkflowCreateParams,
-    type WorkflowUpdateParams as WorkflowUpdateParams,
-    type WorkflowPublishParams as WorkflowPublishParams,
-    type WorkflowPauseParams as WorkflowPauseParams,
-    type WorkflowResumeParams as WorkflowResumeParams,
   };
 
   export {

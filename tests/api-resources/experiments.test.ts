@@ -24,6 +24,7 @@ describe('resource experiments', () => {
     await expect(
       client.experiments.list(
         {
+          archived: true,
           cursor: 'cursor',
           folder: '11111111-1111-4111-8111-111111111111',
           limit: 25,
@@ -188,6 +189,28 @@ describe('resource experiments', () => {
     await expect(
       client.experiments.start('id', { publishAfterStart: true }, { path: '/_stainless_unknown_path' }),
     ).rejects.toThrow(OursPrivacyPlatform.NotFoundError);
+  });
+
+  test('archive', async () => {
+    const responsePromise = client.experiments.archive('id');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('unarchive', async () => {
+    const responsePromise = client.experiments.unarchive('id');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
   });
 
   test('stop', async () => {

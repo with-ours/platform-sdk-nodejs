@@ -142,6 +142,37 @@ export class Experiments extends APIResource {
   }
 
   /**
+   * Archive an experiment that serves nothing: a draft, a paused test, or a
+   * completed test with no live rollout. It leaves the default list (list with
+   * `archived=true` to see it) and cannot start, resume, or roll out until
+   * unarchived. Archiving never publishes. Archiving an archived experiment returns
+   * it unchanged. Returns 409 for a running experiment or a live rollout. Requires
+   * API-key scope or current OAuth user permission: experiment:update
+   *
+   * @example
+   * ```ts
+   * const response = await client.experiments.archive('id');
+   * ```
+   */
+  archive(id: string, options?: RequestOptions): APIPromise<ExperimentArchiveResponse> {
+    return this._client.post(path`/rest/v1/experiments/${id}/archive`, options);
+  }
+
+  /**
+   * Return an archived experiment to the list with its status unchanged. Unarchiving
+   * an unarchived experiment returns it unchanged. Requires API-key scope or current
+   * OAuth user permission: experiment:update
+   *
+   * @example
+   * ```ts
+   * const response = await client.experiments.unarchive('id');
+   * ```
+   */
+  unarchive(id: string, options?: RequestOptions): APIPromise<ExperimentUnarchiveResponse> {
+    return this._client.post(path`/rest/v1/experiments/${id}/unarchive`, options);
+  }
+
+  /**
    * Stop an experiment. The request body is optional — send `{}` to stop without
    * recording a winner. Optionally pass `winnerVariantId` to record the winner
    * (reporting only) and/or `rolloutVariantId` to keep that variant serving to all
@@ -412,6 +443,13 @@ export interface ExperimentListResponse {
    * ISO-8601 timestamp when the analysis plan was locked at experiment start.
    */
   analysisStartedAt?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+   * left out of the list unless `archived=true`, and cannot start, resume, or roll
+   * out until unarchived.
+   */
+  archivedAt?: string | null;
 
   /**
    * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
@@ -1382,6 +1420,13 @@ export interface ExperimentCreateResponse {
   analysisStartedAt?: string | null;
 
   /**
+   * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+   * left out of the list unless `archived=true`, and cannot start, resume, or roll
+   * out until unarchived.
+   */
+  archivedAt?: string | null;
+
+  /**
    * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
    * experiment hypothesis field.
    */
@@ -2350,6 +2395,13 @@ export interface ExperimentRetrieveResponse {
   analysisStartedAt?: string | null;
 
   /**
+   * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+   * left out of the list unless `archived=true`, and cannot start, resume, or roll
+   * out until unarchived.
+   */
+  archivedAt?: string | null;
+
+  /**
    * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
    * experiment hypothesis field.
    */
@@ -3316,6 +3368,13 @@ export interface ExperimentUpdateResponse {
    * ISO-8601 timestamp when the analysis plan was locked at experiment start.
    */
   analysisStartedAt?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+   * left out of the list unless `archived=true`, and cannot start, resume, or roll
+   * out until unarchived.
+   */
+  archivedAt?: string | null;
 
   /**
    * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
@@ -4289,6 +4348,13 @@ export interface ExperimentDuplicateResponse {
    * ISO-8601 timestamp when the analysis plan was locked at experiment start.
    */
   analysisStartedAt?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+   * left out of the list unless `archived=true`, and cannot start, resume, or roll
+   * out until unarchived.
+   */
+  archivedAt?: string | null;
 
   /**
    * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
@@ -5267,6 +5333,13 @@ export namespace ExperimentStartResponse {
     analysisStartedAt?: string | null;
 
     /**
+     * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+     * left out of the list unless `archived=true`, and cannot start, resume, or roll
+     * out until unarchived.
+     */
+    archivedAt?: string | null;
+
+    /**
      * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
      * experiment hypothesis field.
      */
@@ -6053,6 +6126,1956 @@ export namespace ExperimentStartResponse {
   }
 }
 
+export interface ExperimentArchiveResponse {
+  /**
+   * Unique identifier for the experiment.
+   */
+  id: string;
+
+  /**
+   * ISO-8601 timestamp when the experiment was created.
+   */
+  createdAt: string;
+
+  /**
+   * Stable code-facing key for the experiment. Use this with the headless SDK
+   * `getExperimentByKey()` API instead of hard-coding opaque experiment IDs into
+   * application code.
+   */
+  key: string;
+
+  /**
+   * Short, human-readable experiment name.
+   */
+  name: string;
+
+  /**
+   * Lifecycle state. `draft` is editable, `running` is active, `paused` is
+   * temporarily inactive, and `completed` is permanently stopped.
+   */
+  status: 'completed' | 'draft' | 'paused' | 'running';
+
+  /**
+   * Percent of eligible traffic assigned into the experiment. Use 0 to fully disable
+   * enrollment without deleting the experiment.
+   */
+  trafficAllocation: number;
+
+  /**
+   * All persisted variants for this experiment, including the control variant. A
+   * non-personalization experiment needs at least two variants before it can be
+   * started. Reading variants is gated by the `experiment:find` permission: a key
+   * holding the `experiment:find` scope always receives them, and a key created by
+   * an org admin/member receives them too (that role satisfies the check). A key
+   * that holds neither the scope nor a qualifying creator role receives an empty
+   * array here.
+   */
+  variants: Array<ExperimentArchiveResponse.Variant>;
+
+  /**
+   * Normalized statistical analysis plan. Missing legacy rows resolve to Bayesian
+   * analysis in GraphQL.
+   */
+  analysisConfig?: ExperimentArchiveResponse.AnalysisConfig | null;
+
+  /**
+   * Primary metric definition frozen with the analysis plan at start time.
+   */
+  analysisMetricSnapshot?: ExperimentArchiveResponse.AnalysisMetricSnapshot | null;
+
+  /**
+   * ISO-8601 timestamp when the analysis plan was locked at experiment start.
+   */
+  analysisStartedAt?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+   * left out of the list unless `archived=true`, and cannot start, resume, or roll
+   * out until unarchived.
+   */
+  archivedAt?: string | null;
+
+  /**
+   * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
+   * experiment hypothesis field.
+   */
+  description?: string | null;
+
+  /**
+   * Organization folder this experiment is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
+
+  /**
+   * For redirect variants, whether the original page query string should be
+   * forwarded onto the redirect URL.
+   */
+  includeQueryString?: boolean | null;
+
+  /**
+   * Configured success metrics. The read shape mirrors the write shape — `metrics`
+   * from a GET response can be PATCHed back without modification.
+   */
+  metrics?: ExperimentArchiveResponse.Metrics | null;
+
+  /**
+   * Variant currently rolled out to 100% of targeted traffic on a completed
+   * experiment. When set (and not the control), the runtime keeps serving it to
+   * every matching visitor — a winning redirect becomes an ongoing redirect.
+   * Independent of `winnerVariantId`. Set via `POST /experiments/{id}/rollout`;
+   * cleared via `POST /experiments/{id}/end-rollout`.
+   */
+  rolloutVariantId?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment most recently entered a running state.
+   */
+  startedAt?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment was completed, if it has been stopped.
+   */
+  stoppedAt?: string | null;
+
+  /**
+   * Eligibility rules: URL-pattern globs, query-param conditions, visitor status,
+   * and runtime visitor-context or accumulated-property rules. Same shape as the
+   * create/patch input.
+   */
+  targetingRules?: ExperimentArchiveResponse.TargetingRules | null;
+
+  /**
+   * Experiment mode. `ab` and `multivariate` use traffic allocation and results;
+   * `personalization` is always-on targeting.
+   */
+  type?: 'ab' | 'multivariate' | 'personalization' | null;
+
+  /**
+   * ISO-8601 timestamp for the last persisted update, if any.
+   */
+  updatedAt?: string | null;
+
+  /**
+   * Declared winning variant — reporting metadata only. Records which variant won;
+   * does NOT change what visitors are served. Set at stop time or later via
+   * `POST /experiments/{id}/winner`.
+   */
+  winnerVariantId?: string | null;
+}
+
+export namespace ExperimentArchiveResponse {
+  export interface Variant {
+    /**
+     * Unique identifier for this experiment variant.
+     */
+    id: string;
+
+    /**
+     * Parent experiment ID this variant belongs to.
+     */
+    experimentId: string;
+
+    /**
+     * Whether this is the baseline control variant.
+     */
+    isControl: boolean;
+
+    /**
+     * Human-readable variant name shown in the dashboard and results.
+     */
+    name: string;
+
+    /**
+     * Share of the experiment's traffic as a percentage (0–100). Weights across all
+     * variants total 100; the control's weight is the remainder after the treatments.
+     */
+    weight: number;
+
+    /**
+     * Ordered list of declarative DOM mutations applied when this variant is assigned.
+     */
+    domModifications?: Array<Variant.DomModification> | null;
+
+    /**
+     * Target URL for redirect variants. Use either a site-relative path such as
+     * `/pricing-v2` or an absolute `https://` URL. Cross-origin `http://` URLs are
+     * rejected. Omit for DOM modification variants.
+     */
+    redirectUrl?: string | null;
+
+    /**
+     * How this variant changes the user experience. `dom_modifications` for on-page
+     * changes or `redirect` for redirect tests.
+     */
+    variantType?: 'dom_modifications' | 'redirect' | null;
+  }
+
+  export namespace Variant {
+    export interface DomModification {
+      /**
+       * Mutation to apply when the selector matches. Use `redirectUrl` instead of DOM
+       * modifications for redirect variants.
+       */
+      action:
+        | 'customCss'
+        | 'customJs'
+        | 'insertAfter'
+        | 'insertBefore'
+        | 'remove'
+        | 'setAttribute'
+        | 'setHtml'
+        | 'setImage'
+        | 'setStyle'
+        | 'setText';
+
+      /**
+       * CSS selector used to find the element to modify on the page at runtime.
+       */
+      selector: string;
+
+      /**
+       * Canonical action payload. For `setText` / `setHtml` / `customCss` / `customJs` /
+       * `setImage` / `insertBefore` / `insertAfter` this is the literal
+       * text/HTML/CSS/JS/URL. For `setStyle` and `setAttribute` it is a JSON-stringified
+       * `{key: value}` object; the structured `styles` / `attribute` fields carry the
+       * same data.
+       */
+      value: string;
+
+      /**
+       * Populated on read for `setAttribute` modifications, parsed from `value`. May
+       * also be sent instead of a JSON-stringified `value` on write.
+       */
+      attribute?: DomModification.Attribute | null;
+
+      /**
+       * Populated on read for `setStyle` modifications, parsed from `value`. May also be
+       * sent instead of a JSON-stringified `value` on write.
+       */
+      styles?: Array<DomModification.Style> | null;
+    }
+
+    export namespace DomModification {
+      /**
+       * Populated on read for `setAttribute` modifications, parsed from `value`. May
+       * also be sent instead of a JSON-stringified `value` on write.
+       */
+      export interface Attribute {
+        /**
+         * HTML attribute name.
+         */
+        name: string;
+
+        /**
+         * Attribute value to assign.
+         */
+        value: string;
+      }
+
+      export interface Style {
+        /**
+         * CSS property name in camelCase or kebab-case.
+         */
+        property: string;
+
+        /**
+         * CSS value to assign to the property.
+         */
+        value: string;
+      }
+    }
+  }
+
+  /**
+   * Normalized statistical analysis plan. Missing legacy rows resolve to Bayesian
+   * analysis in GraphQL.
+   */
+  export interface AnalysisConfig {
+    confidenceLevel: number;
+
+    method: 'BAYESIAN' | 'FREQUENTIST' | 'SEQUENTIAL';
+
+    version: number;
+
+    boundary?: string | null;
+
+    cuped?: AnalysisConfig.Cuped | null;
+
+    outcomeWindowDays?: number | null;
+
+    planning?: AnalysisConfig.Planning | null;
+
+    sidedness?: 'GREATER_THAN_CONTROL' | 'TWO_SIDED' | null;
+  }
+
+  export namespace AnalysisConfig {
+    export interface Cuped {
+      covariate: string;
+
+      enabled: boolean;
+
+      prePeriodDays: number;
+    }
+
+    export interface Planning {
+      mode: 'MANUAL_TARGET' | 'POWER';
+
+      targetVisitorsByVariant: Array<Planning.TargetVisitorsByVariant>;
+
+      baseline?: number | null;
+
+      minimumDetectableEffect?: number | null;
+
+      power?: number | null;
+    }
+
+    export namespace Planning {
+      export interface TargetVisitorsByVariant {
+        /**
+         * Variant identifier covered by this fixed-horizon target.
+         */
+        variantId: string;
+
+        /**
+         * Unique exposed visitors required for this variant.
+         */
+        visitors: number;
+      }
+    }
+  }
+
+  /**
+   * Primary metric definition frozen with the analysis plan at start time.
+   */
+  export interface AnalysisMetricSnapshot {
+    eventMatchers: Array<AnalysisMetricSnapshot.EventMatcher>;
+
+    eventName: string;
+
+    goalId: string;
+
+    metricType: 'CONVERSION' | 'VALUE';
+
+    winsorize: boolean;
+
+    winsorizePercentile: number;
+  }
+
+  export namespace AnalysisMetricSnapshot {
+    export interface EventMatcher {
+      /**
+       * Event name required by this OR branch.
+       */
+      eventName: string;
+
+      /**
+       * Versioned analytics filter using catalog property IDs and operators.
+       */
+      filter?: EventMatcher.Filter | null;
+    }
+
+    export namespace EventMatcher {
+      /**
+       * Versioned analytics filter using catalog property IDs and operators.
+       */
+      export interface Filter {
+        filter: Filter.UnionMember0 | Filter.UnionMember1 | Filter.UnionMember2;
+
+        version: 1;
+      }
+
+      export namespace Filter {
+        export interface UnionMember0 {
+          children: Array<UnionMember0.UnionMember0 | UnionMember0.UnionMember1 | UnionMember0.UnionMember2>;
+
+          kind: 'and' | 'or';
+        }
+
+        export namespace UnionMember0 {
+          export interface UnionMember0 {
+            children: Array<unknown>;
+
+            kind: 'and' | 'or';
+          }
+
+          export interface UnionMember1 {
+            child: unknown;
+
+            kind: 'not';
+          }
+
+          export interface UnionMember2 {
+            kind: 'predicate';
+
+            operator:
+              | 'eq'
+              | 'neq'
+              | 'gt'
+              | 'gte'
+              | 'lt'
+              | 'lte'
+              | 'contains'
+              | 'not_contains'
+              | 'contains_ci'
+              | 'not_contains_ci'
+              | 'starts_with'
+              | 'ends_with'
+              | 'in'
+              | 'not_in'
+              | 'exists'
+              | 'missing'
+              | 'is_null';
+
+            property: string;
+
+            path?: Array<string>;
+
+            type?: 'string' | 'number' | 'boolean';
+
+            value?: string | number | boolean | Array<string | number | boolean>;
+          }
+        }
+
+        export interface UnionMember1 {
+          child: UnionMember1.UnionMember0 | UnionMember1.UnionMember1 | UnionMember1.UnionMember2;
+
+          kind: 'not';
+        }
+
+        export namespace UnionMember1 {
+          export interface UnionMember0 {
+            children: Array<unknown>;
+
+            kind: 'and' | 'or';
+          }
+
+          export interface UnionMember1 {
+            child: unknown;
+
+            kind: 'not';
+          }
+
+          export interface UnionMember2 {
+            kind: 'predicate';
+
+            operator:
+              | 'eq'
+              | 'neq'
+              | 'gt'
+              | 'gte'
+              | 'lt'
+              | 'lte'
+              | 'contains'
+              | 'not_contains'
+              | 'contains_ci'
+              | 'not_contains_ci'
+              | 'starts_with'
+              | 'ends_with'
+              | 'in'
+              | 'not_in'
+              | 'exists'
+              | 'missing'
+              | 'is_null';
+
+            property: string;
+
+            path?: Array<string>;
+
+            type?: 'string' | 'number' | 'boolean';
+
+            value?: string | number | boolean | Array<string | number | boolean>;
+          }
+        }
+
+        export interface UnionMember2 {
+          kind: 'predicate';
+
+          operator:
+            | 'eq'
+            | 'neq'
+            | 'gt'
+            | 'gte'
+            | 'lt'
+            | 'lte'
+            | 'contains'
+            | 'not_contains'
+            | 'contains_ci'
+            | 'not_contains_ci'
+            | 'starts_with'
+            | 'ends_with'
+            | 'in'
+            | 'not_in'
+            | 'exists'
+            | 'missing'
+            | 'is_null';
+
+          property: string;
+
+          path?: Array<string>;
+
+          type?: 'string' | 'number' | 'boolean';
+
+          value?: string | number | boolean | Array<string | number | boolean>;
+        }
+      }
+    }
+  }
+
+  /**
+   * Configured success metrics. The read shape mirrors the write shape — `metrics`
+   * from a GET response can be PATCHed back without modification.
+   */
+  export interface Metrics {
+    /**
+     * Primary success metric used in the results report.
+     */
+    primary?: Metrics.Primary | null;
+
+    /**
+     * Optional secondary metrics tracked alongside the primary goal.
+     */
+    secondary?: Array<Metrics.Secondary> | null;
+  }
+
+  export namespace Metrics {
+    /**
+     * Primary success metric used in the results report.
+     */
+    export interface Primary {
+      /**
+       * Stable identifier for selecting this saved goal in experiment results queries.
+       */
+      goalId: string;
+
+      /**
+       * Complete OR-list of event matchers. Each matcher is an event name plus an
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
+       */
+      eventMatchers?: Array<Primary.EventMatcher> | null;
+
+      /**
+       * Name of the event used to measure success for this metric.
+       */
+      eventName?: string | null;
+
+      /**
+       * Optional funnel identifier when the metric is derived from an existing funnel
+       * definition.
+       */
+      funnelId?: string | null;
+
+      valueMode?: boolean | null;
+
+      winsorize?: boolean | null;
+
+      winsorizePercentile?: number | null;
+    }
+
+    export namespace Primary {
+      export interface EventMatcher {
+        /**
+         * Event name required by this OR branch.
+         */
+        eventName: string;
+
+        /**
+         * Versioned analytics filter using catalog property IDs and operators.
+         */
+        filter?: EventMatcher.Filter | null;
+      }
+
+      export namespace EventMatcher {
+        /**
+         * Versioned analytics filter using catalog property IDs and operators.
+         */
+        export interface Filter {
+          filter: Filter.UnionMember0 | Filter.UnionMember1 | Filter.UnionMember2;
+
+          version: 1;
+        }
+
+        export namespace Filter {
+          export interface UnionMember0 {
+            children: Array<
+              UnionMember0.UnionMember0 | UnionMember0.UnionMember1 | UnionMember0.UnionMember2
+            >;
+
+            kind: 'and' | 'or';
+          }
+
+          export namespace UnionMember0 {
+            export interface UnionMember0 {
+              children: Array<unknown>;
+
+              kind: 'and' | 'or';
+            }
+
+            export interface UnionMember1 {
+              child: unknown;
+
+              kind: 'not';
+            }
+
+            export interface UnionMember2 {
+              kind: 'predicate';
+
+              operator:
+                | 'eq'
+                | 'neq'
+                | 'gt'
+                | 'gte'
+                | 'lt'
+                | 'lte'
+                | 'contains'
+                | 'not_contains'
+                | 'contains_ci'
+                | 'not_contains_ci'
+                | 'starts_with'
+                | 'ends_with'
+                | 'in'
+                | 'not_in'
+                | 'exists'
+                | 'missing'
+                | 'is_null';
+
+              property: string;
+
+              path?: Array<string>;
+
+              type?: 'string' | 'number' | 'boolean';
+
+              value?: string | number | boolean | Array<string | number | boolean>;
+            }
+          }
+
+          export interface UnionMember1 {
+            child: UnionMember1.UnionMember0 | UnionMember1.UnionMember1 | UnionMember1.UnionMember2;
+
+            kind: 'not';
+          }
+
+          export namespace UnionMember1 {
+            export interface UnionMember0 {
+              children: Array<unknown>;
+
+              kind: 'and' | 'or';
+            }
+
+            export interface UnionMember1 {
+              child: unknown;
+
+              kind: 'not';
+            }
+
+            export interface UnionMember2 {
+              kind: 'predicate';
+
+              operator:
+                | 'eq'
+                | 'neq'
+                | 'gt'
+                | 'gte'
+                | 'lt'
+                | 'lte'
+                | 'contains'
+                | 'not_contains'
+                | 'contains_ci'
+                | 'not_contains_ci'
+                | 'starts_with'
+                | 'ends_with'
+                | 'in'
+                | 'not_in'
+                | 'exists'
+                | 'missing'
+                | 'is_null';
+
+              property: string;
+
+              path?: Array<string>;
+
+              type?: 'string' | 'number' | 'boolean';
+
+              value?: string | number | boolean | Array<string | number | boolean>;
+            }
+          }
+
+          export interface UnionMember2 {
+            kind: 'predicate';
+
+            operator:
+              | 'eq'
+              | 'neq'
+              | 'gt'
+              | 'gte'
+              | 'lt'
+              | 'lte'
+              | 'contains'
+              | 'not_contains'
+              | 'contains_ci'
+              | 'not_contains_ci'
+              | 'starts_with'
+              | 'ends_with'
+              | 'in'
+              | 'not_in'
+              | 'exists'
+              | 'missing'
+              | 'is_null';
+
+            property: string;
+
+            path?: Array<string>;
+
+            type?: 'string' | 'number' | 'boolean';
+
+            value?: string | number | boolean | Array<string | number | boolean>;
+          }
+        }
+      }
+    }
+
+    export interface Secondary {
+      /**
+       * Stable identifier for selecting this saved goal in experiment results queries.
+       */
+      goalId: string;
+
+      /**
+       * Complete OR-list of event matchers. Each matcher is an event name plus an
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
+       */
+      eventMatchers?: Array<Secondary.EventMatcher> | null;
+
+      /**
+       * Name of the event used to measure success for this metric.
+       */
+      eventName?: string | null;
+
+      /**
+       * Optional funnel identifier when the metric is derived from an existing funnel
+       * definition.
+       */
+      funnelId?: string | null;
+
+      valueMode?: boolean | null;
+
+      winsorize?: boolean | null;
+
+      winsorizePercentile?: number | null;
+    }
+
+    export namespace Secondary {
+      export interface EventMatcher {
+        /**
+         * Event name required by this OR branch.
+         */
+        eventName: string;
+
+        /**
+         * Versioned analytics filter using catalog property IDs and operators.
+         */
+        filter?: EventMatcher.Filter | null;
+      }
+
+      export namespace EventMatcher {
+        /**
+         * Versioned analytics filter using catalog property IDs and operators.
+         */
+        export interface Filter {
+          filter: Filter.UnionMember0 | Filter.UnionMember1 | Filter.UnionMember2;
+
+          version: 1;
+        }
+
+        export namespace Filter {
+          export interface UnionMember0 {
+            children: Array<
+              UnionMember0.UnionMember0 | UnionMember0.UnionMember1 | UnionMember0.UnionMember2
+            >;
+
+            kind: 'and' | 'or';
+          }
+
+          export namespace UnionMember0 {
+            export interface UnionMember0 {
+              children: Array<unknown>;
+
+              kind: 'and' | 'or';
+            }
+
+            export interface UnionMember1 {
+              child: unknown;
+
+              kind: 'not';
+            }
+
+            export interface UnionMember2 {
+              kind: 'predicate';
+
+              operator:
+                | 'eq'
+                | 'neq'
+                | 'gt'
+                | 'gte'
+                | 'lt'
+                | 'lte'
+                | 'contains'
+                | 'not_contains'
+                | 'contains_ci'
+                | 'not_contains_ci'
+                | 'starts_with'
+                | 'ends_with'
+                | 'in'
+                | 'not_in'
+                | 'exists'
+                | 'missing'
+                | 'is_null';
+
+              property: string;
+
+              path?: Array<string>;
+
+              type?: 'string' | 'number' | 'boolean';
+
+              value?: string | number | boolean | Array<string | number | boolean>;
+            }
+          }
+
+          export interface UnionMember1 {
+            child: UnionMember1.UnionMember0 | UnionMember1.UnionMember1 | UnionMember1.UnionMember2;
+
+            kind: 'not';
+          }
+
+          export namespace UnionMember1 {
+            export interface UnionMember0 {
+              children: Array<unknown>;
+
+              kind: 'and' | 'or';
+            }
+
+            export interface UnionMember1 {
+              child: unknown;
+
+              kind: 'not';
+            }
+
+            export interface UnionMember2 {
+              kind: 'predicate';
+
+              operator:
+                | 'eq'
+                | 'neq'
+                | 'gt'
+                | 'gte'
+                | 'lt'
+                | 'lte'
+                | 'contains'
+                | 'not_contains'
+                | 'contains_ci'
+                | 'not_contains_ci'
+                | 'starts_with'
+                | 'ends_with'
+                | 'in'
+                | 'not_in'
+                | 'exists'
+                | 'missing'
+                | 'is_null';
+
+              property: string;
+
+              path?: Array<string>;
+
+              type?: 'string' | 'number' | 'boolean';
+
+              value?: string | number | boolean | Array<string | number | boolean>;
+            }
+          }
+
+          export interface UnionMember2 {
+            kind: 'predicate';
+
+            operator:
+              | 'eq'
+              | 'neq'
+              | 'gt'
+              | 'gte'
+              | 'lt'
+              | 'lte'
+              | 'contains'
+              | 'not_contains'
+              | 'contains_ci'
+              | 'not_contains_ci'
+              | 'starts_with'
+              | 'ends_with'
+              | 'in'
+              | 'not_in'
+              | 'exists'
+              | 'missing'
+              | 'is_null';
+
+            property: string;
+
+            path?: Array<string>;
+
+            type?: 'string' | 'number' | 'boolean';
+
+            value?: string | number | boolean | Array<string | number | boolean>;
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Eligibility rules: URL-pattern globs, query-param conditions, visitor status,
+   * and runtime visitor-context or accumulated-property rules. Same shape as the
+   * create/patch input.
+   */
+  export interface TargetingRules {
+    /**
+     * Glob-style URL patterns that must match for the experiment to be eligible. Each
+     * pattern is either a path (`/pricing`, matched on any domain) or a host-qualified
+     * pattern (`get.example.com/pricing` or `https://get.example.com/pricing`, matched
+     * against the full URL so a single domain or subdomain can be targeted). Use `*`
+     * to match within a path segment and `**` to match across segments. Up to 200
+     * patterns; each pattern up to 2000 characters. An empty array (or omitting the
+     * field) matches all URLs — equivalent to `['**']`. The host(s) targeted here must
+     * also appear in the parent experiment settings' `whitelistDomains` — that
+     * allowlist is what limits which domains can load your experiments (see
+     * `GET /experiment-settings`). If the host is missing, the SDK refuses to load
+     * there and the experiment never runs, even after `POST /experiments/{id}/start`
+     * succeeds.
+     */
+    urlPatterns: Array<string>;
+
+    /**
+     * Reserved audience identifier. It is stored with the experiment but is not
+     * evaluated by the browser or server-side experiment runtime. Use
+     * `visitorProperties`, URL patterns, query parameters, or visitor status for
+     * runtime eligibility.
+     */
+    audienceId?: string | null;
+
+    /**
+     * Additional query-string conditions that must all match for the visitor to
+     * qualify.
+     */
+    queryParams?: Array<TargetingRules.QueryParam> | null;
+
+    /**
+     * Optional runtime targeting rules. Recognized namespaced keys read visitor
+     * context (`geo.*`, `utm.*`, `initial_utm.*`, `device.*`, `time.*`,
+     * `query_params.*`, `visitor_status`, and `referrer`); any other bare key reads an
+     * accumulated personalization property.
+     */
+    visitorProperties?: unknown | null;
+
+    /**
+     * Whether the experiment should target new visitors, returning visitors, or any
+     * visitor.
+     */
+    visitorStatus?: 'any' | 'new' | 'returning' | null;
+  }
+
+  export namespace TargetingRules {
+    export interface QueryParam {
+      /**
+       * Query string key to inspect on the current page URL.
+       */
+      key: string;
+
+      /**
+       * Comparison operator applied to the query string value.
+       */
+      operator: 'contains' | 'equals' | 'exists' | 'not_equals' | 'not_exists' | 'regex';
+
+      /**
+       * Comparison value used by operators that require one. Omit for `exists` and
+       * `not_exists`.
+       */
+      value?: string | null;
+    }
+  }
+}
+
+export interface ExperimentUnarchiveResponse {
+  /**
+   * Unique identifier for the experiment.
+   */
+  id: string;
+
+  /**
+   * ISO-8601 timestamp when the experiment was created.
+   */
+  createdAt: string;
+
+  /**
+   * Stable code-facing key for the experiment. Use this with the headless SDK
+   * `getExperimentByKey()` API instead of hard-coding opaque experiment IDs into
+   * application code.
+   */
+  key: string;
+
+  /**
+   * Short, human-readable experiment name.
+   */
+  name: string;
+
+  /**
+   * Lifecycle state. `draft` is editable, `running` is active, `paused` is
+   * temporarily inactive, and `completed` is permanently stopped.
+   */
+  status: 'completed' | 'draft' | 'paused' | 'running';
+
+  /**
+   * Percent of eligible traffic assigned into the experiment. Use 0 to fully disable
+   * enrollment without deleting the experiment.
+   */
+  trafficAllocation: number;
+
+  /**
+   * All persisted variants for this experiment, including the control variant. A
+   * non-personalization experiment needs at least two variants before it can be
+   * started. Reading variants is gated by the `experiment:find` permission: a key
+   * holding the `experiment:find` scope always receives them, and a key created by
+   * an org admin/member receives them too (that role satisfies the check). A key
+   * that holds neither the scope nor a qualifying creator role receives an empty
+   * array here.
+   */
+  variants: Array<ExperimentUnarchiveResponse.Variant>;
+
+  /**
+   * Normalized statistical analysis plan. Missing legacy rows resolve to Bayesian
+   * analysis in GraphQL.
+   */
+  analysisConfig?: ExperimentUnarchiveResponse.AnalysisConfig | null;
+
+  /**
+   * Primary metric definition frozen with the analysis plan at start time.
+   */
+  analysisMetricSnapshot?: ExperimentUnarchiveResponse.AnalysisMetricSnapshot | null;
+
+  /**
+   * ISO-8601 timestamp when the analysis plan was locked at experiment start.
+   */
+  analysisStartedAt?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+   * left out of the list unless `archived=true`, and cannot start, resume, or roll
+   * out until unarchived.
+   */
+  archivedAt?: string | null;
+
+  /**
+   * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
+   * experiment hypothesis field.
+   */
+  description?: string | null;
+
+  /**
+   * Organization folder this experiment is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
+
+  /**
+   * For redirect variants, whether the original page query string should be
+   * forwarded onto the redirect URL.
+   */
+  includeQueryString?: boolean | null;
+
+  /**
+   * Configured success metrics. The read shape mirrors the write shape — `metrics`
+   * from a GET response can be PATCHed back without modification.
+   */
+  metrics?: ExperimentUnarchiveResponse.Metrics | null;
+
+  /**
+   * Variant currently rolled out to 100% of targeted traffic on a completed
+   * experiment. When set (and not the control), the runtime keeps serving it to
+   * every matching visitor — a winning redirect becomes an ongoing redirect.
+   * Independent of `winnerVariantId`. Set via `POST /experiments/{id}/rollout`;
+   * cleared via `POST /experiments/{id}/end-rollout`.
+   */
+  rolloutVariantId?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment most recently entered a running state.
+   */
+  startedAt?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment was completed, if it has been stopped.
+   */
+  stoppedAt?: string | null;
+
+  /**
+   * Eligibility rules: URL-pattern globs, query-param conditions, visitor status,
+   * and runtime visitor-context or accumulated-property rules. Same shape as the
+   * create/patch input.
+   */
+  targetingRules?: ExperimentUnarchiveResponse.TargetingRules | null;
+
+  /**
+   * Experiment mode. `ab` and `multivariate` use traffic allocation and results;
+   * `personalization` is always-on targeting.
+   */
+  type?: 'ab' | 'multivariate' | 'personalization' | null;
+
+  /**
+   * ISO-8601 timestamp for the last persisted update, if any.
+   */
+  updatedAt?: string | null;
+
+  /**
+   * Declared winning variant — reporting metadata only. Records which variant won;
+   * does NOT change what visitors are served. Set at stop time or later via
+   * `POST /experiments/{id}/winner`.
+   */
+  winnerVariantId?: string | null;
+}
+
+export namespace ExperimentUnarchiveResponse {
+  export interface Variant {
+    /**
+     * Unique identifier for this experiment variant.
+     */
+    id: string;
+
+    /**
+     * Parent experiment ID this variant belongs to.
+     */
+    experimentId: string;
+
+    /**
+     * Whether this is the baseline control variant.
+     */
+    isControl: boolean;
+
+    /**
+     * Human-readable variant name shown in the dashboard and results.
+     */
+    name: string;
+
+    /**
+     * Share of the experiment's traffic as a percentage (0–100). Weights across all
+     * variants total 100; the control's weight is the remainder after the treatments.
+     */
+    weight: number;
+
+    /**
+     * Ordered list of declarative DOM mutations applied when this variant is assigned.
+     */
+    domModifications?: Array<Variant.DomModification> | null;
+
+    /**
+     * Target URL for redirect variants. Use either a site-relative path such as
+     * `/pricing-v2` or an absolute `https://` URL. Cross-origin `http://` URLs are
+     * rejected. Omit for DOM modification variants.
+     */
+    redirectUrl?: string | null;
+
+    /**
+     * How this variant changes the user experience. `dom_modifications` for on-page
+     * changes or `redirect` for redirect tests.
+     */
+    variantType?: 'dom_modifications' | 'redirect' | null;
+  }
+
+  export namespace Variant {
+    export interface DomModification {
+      /**
+       * Mutation to apply when the selector matches. Use `redirectUrl` instead of DOM
+       * modifications for redirect variants.
+       */
+      action:
+        | 'customCss'
+        | 'customJs'
+        | 'insertAfter'
+        | 'insertBefore'
+        | 'remove'
+        | 'setAttribute'
+        | 'setHtml'
+        | 'setImage'
+        | 'setStyle'
+        | 'setText';
+
+      /**
+       * CSS selector used to find the element to modify on the page at runtime.
+       */
+      selector: string;
+
+      /**
+       * Canonical action payload. For `setText` / `setHtml` / `customCss` / `customJs` /
+       * `setImage` / `insertBefore` / `insertAfter` this is the literal
+       * text/HTML/CSS/JS/URL. For `setStyle` and `setAttribute` it is a JSON-stringified
+       * `{key: value}` object; the structured `styles` / `attribute` fields carry the
+       * same data.
+       */
+      value: string;
+
+      /**
+       * Populated on read for `setAttribute` modifications, parsed from `value`. May
+       * also be sent instead of a JSON-stringified `value` on write.
+       */
+      attribute?: DomModification.Attribute | null;
+
+      /**
+       * Populated on read for `setStyle` modifications, parsed from `value`. May also be
+       * sent instead of a JSON-stringified `value` on write.
+       */
+      styles?: Array<DomModification.Style> | null;
+    }
+
+    export namespace DomModification {
+      /**
+       * Populated on read for `setAttribute` modifications, parsed from `value`. May
+       * also be sent instead of a JSON-stringified `value` on write.
+       */
+      export interface Attribute {
+        /**
+         * HTML attribute name.
+         */
+        name: string;
+
+        /**
+         * Attribute value to assign.
+         */
+        value: string;
+      }
+
+      export interface Style {
+        /**
+         * CSS property name in camelCase or kebab-case.
+         */
+        property: string;
+
+        /**
+         * CSS value to assign to the property.
+         */
+        value: string;
+      }
+    }
+  }
+
+  /**
+   * Normalized statistical analysis plan. Missing legacy rows resolve to Bayesian
+   * analysis in GraphQL.
+   */
+  export interface AnalysisConfig {
+    confidenceLevel: number;
+
+    method: 'BAYESIAN' | 'FREQUENTIST' | 'SEQUENTIAL';
+
+    version: number;
+
+    boundary?: string | null;
+
+    cuped?: AnalysisConfig.Cuped | null;
+
+    outcomeWindowDays?: number | null;
+
+    planning?: AnalysisConfig.Planning | null;
+
+    sidedness?: 'GREATER_THAN_CONTROL' | 'TWO_SIDED' | null;
+  }
+
+  export namespace AnalysisConfig {
+    export interface Cuped {
+      covariate: string;
+
+      enabled: boolean;
+
+      prePeriodDays: number;
+    }
+
+    export interface Planning {
+      mode: 'MANUAL_TARGET' | 'POWER';
+
+      targetVisitorsByVariant: Array<Planning.TargetVisitorsByVariant>;
+
+      baseline?: number | null;
+
+      minimumDetectableEffect?: number | null;
+
+      power?: number | null;
+    }
+
+    export namespace Planning {
+      export interface TargetVisitorsByVariant {
+        /**
+         * Variant identifier covered by this fixed-horizon target.
+         */
+        variantId: string;
+
+        /**
+         * Unique exposed visitors required for this variant.
+         */
+        visitors: number;
+      }
+    }
+  }
+
+  /**
+   * Primary metric definition frozen with the analysis plan at start time.
+   */
+  export interface AnalysisMetricSnapshot {
+    eventMatchers: Array<AnalysisMetricSnapshot.EventMatcher>;
+
+    eventName: string;
+
+    goalId: string;
+
+    metricType: 'CONVERSION' | 'VALUE';
+
+    winsorize: boolean;
+
+    winsorizePercentile: number;
+  }
+
+  export namespace AnalysisMetricSnapshot {
+    export interface EventMatcher {
+      /**
+       * Event name required by this OR branch.
+       */
+      eventName: string;
+
+      /**
+       * Versioned analytics filter using catalog property IDs and operators.
+       */
+      filter?: EventMatcher.Filter | null;
+    }
+
+    export namespace EventMatcher {
+      /**
+       * Versioned analytics filter using catalog property IDs and operators.
+       */
+      export interface Filter {
+        filter: Filter.UnionMember0 | Filter.UnionMember1 | Filter.UnionMember2;
+
+        version: 1;
+      }
+
+      export namespace Filter {
+        export interface UnionMember0 {
+          children: Array<UnionMember0.UnionMember0 | UnionMember0.UnionMember1 | UnionMember0.UnionMember2>;
+
+          kind: 'and' | 'or';
+        }
+
+        export namespace UnionMember0 {
+          export interface UnionMember0 {
+            children: Array<unknown>;
+
+            kind: 'and' | 'or';
+          }
+
+          export interface UnionMember1 {
+            child: unknown;
+
+            kind: 'not';
+          }
+
+          export interface UnionMember2 {
+            kind: 'predicate';
+
+            operator:
+              | 'eq'
+              | 'neq'
+              | 'gt'
+              | 'gte'
+              | 'lt'
+              | 'lte'
+              | 'contains'
+              | 'not_contains'
+              | 'contains_ci'
+              | 'not_contains_ci'
+              | 'starts_with'
+              | 'ends_with'
+              | 'in'
+              | 'not_in'
+              | 'exists'
+              | 'missing'
+              | 'is_null';
+
+            property: string;
+
+            path?: Array<string>;
+
+            type?: 'string' | 'number' | 'boolean';
+
+            value?: string | number | boolean | Array<string | number | boolean>;
+          }
+        }
+
+        export interface UnionMember1 {
+          child: UnionMember1.UnionMember0 | UnionMember1.UnionMember1 | UnionMember1.UnionMember2;
+
+          kind: 'not';
+        }
+
+        export namespace UnionMember1 {
+          export interface UnionMember0 {
+            children: Array<unknown>;
+
+            kind: 'and' | 'or';
+          }
+
+          export interface UnionMember1 {
+            child: unknown;
+
+            kind: 'not';
+          }
+
+          export interface UnionMember2 {
+            kind: 'predicate';
+
+            operator:
+              | 'eq'
+              | 'neq'
+              | 'gt'
+              | 'gte'
+              | 'lt'
+              | 'lte'
+              | 'contains'
+              | 'not_contains'
+              | 'contains_ci'
+              | 'not_contains_ci'
+              | 'starts_with'
+              | 'ends_with'
+              | 'in'
+              | 'not_in'
+              | 'exists'
+              | 'missing'
+              | 'is_null';
+
+            property: string;
+
+            path?: Array<string>;
+
+            type?: 'string' | 'number' | 'boolean';
+
+            value?: string | number | boolean | Array<string | number | boolean>;
+          }
+        }
+
+        export interface UnionMember2 {
+          kind: 'predicate';
+
+          operator:
+            | 'eq'
+            | 'neq'
+            | 'gt'
+            | 'gte'
+            | 'lt'
+            | 'lte'
+            | 'contains'
+            | 'not_contains'
+            | 'contains_ci'
+            | 'not_contains_ci'
+            | 'starts_with'
+            | 'ends_with'
+            | 'in'
+            | 'not_in'
+            | 'exists'
+            | 'missing'
+            | 'is_null';
+
+          property: string;
+
+          path?: Array<string>;
+
+          type?: 'string' | 'number' | 'boolean';
+
+          value?: string | number | boolean | Array<string | number | boolean>;
+        }
+      }
+    }
+  }
+
+  /**
+   * Configured success metrics. The read shape mirrors the write shape — `metrics`
+   * from a GET response can be PATCHed back without modification.
+   */
+  export interface Metrics {
+    /**
+     * Primary success metric used in the results report.
+     */
+    primary?: Metrics.Primary | null;
+
+    /**
+     * Optional secondary metrics tracked alongside the primary goal.
+     */
+    secondary?: Array<Metrics.Secondary> | null;
+  }
+
+  export namespace Metrics {
+    /**
+     * Primary success metric used in the results report.
+     */
+    export interface Primary {
+      /**
+       * Stable identifier for selecting this saved goal in experiment results queries.
+       */
+      goalId: string;
+
+      /**
+       * Complete OR-list of event matchers. Each matcher is an event name plus an
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
+       */
+      eventMatchers?: Array<Primary.EventMatcher> | null;
+
+      /**
+       * Name of the event used to measure success for this metric.
+       */
+      eventName?: string | null;
+
+      /**
+       * Optional funnel identifier when the metric is derived from an existing funnel
+       * definition.
+       */
+      funnelId?: string | null;
+
+      valueMode?: boolean | null;
+
+      winsorize?: boolean | null;
+
+      winsorizePercentile?: number | null;
+    }
+
+    export namespace Primary {
+      export interface EventMatcher {
+        /**
+         * Event name required by this OR branch.
+         */
+        eventName: string;
+
+        /**
+         * Versioned analytics filter using catalog property IDs and operators.
+         */
+        filter?: EventMatcher.Filter | null;
+      }
+
+      export namespace EventMatcher {
+        /**
+         * Versioned analytics filter using catalog property IDs and operators.
+         */
+        export interface Filter {
+          filter: Filter.UnionMember0 | Filter.UnionMember1 | Filter.UnionMember2;
+
+          version: 1;
+        }
+
+        export namespace Filter {
+          export interface UnionMember0 {
+            children: Array<
+              UnionMember0.UnionMember0 | UnionMember0.UnionMember1 | UnionMember0.UnionMember2
+            >;
+
+            kind: 'and' | 'or';
+          }
+
+          export namespace UnionMember0 {
+            export interface UnionMember0 {
+              children: Array<unknown>;
+
+              kind: 'and' | 'or';
+            }
+
+            export interface UnionMember1 {
+              child: unknown;
+
+              kind: 'not';
+            }
+
+            export interface UnionMember2 {
+              kind: 'predicate';
+
+              operator:
+                | 'eq'
+                | 'neq'
+                | 'gt'
+                | 'gte'
+                | 'lt'
+                | 'lte'
+                | 'contains'
+                | 'not_contains'
+                | 'contains_ci'
+                | 'not_contains_ci'
+                | 'starts_with'
+                | 'ends_with'
+                | 'in'
+                | 'not_in'
+                | 'exists'
+                | 'missing'
+                | 'is_null';
+
+              property: string;
+
+              path?: Array<string>;
+
+              type?: 'string' | 'number' | 'boolean';
+
+              value?: string | number | boolean | Array<string | number | boolean>;
+            }
+          }
+
+          export interface UnionMember1 {
+            child: UnionMember1.UnionMember0 | UnionMember1.UnionMember1 | UnionMember1.UnionMember2;
+
+            kind: 'not';
+          }
+
+          export namespace UnionMember1 {
+            export interface UnionMember0 {
+              children: Array<unknown>;
+
+              kind: 'and' | 'or';
+            }
+
+            export interface UnionMember1 {
+              child: unknown;
+
+              kind: 'not';
+            }
+
+            export interface UnionMember2 {
+              kind: 'predicate';
+
+              operator:
+                | 'eq'
+                | 'neq'
+                | 'gt'
+                | 'gte'
+                | 'lt'
+                | 'lte'
+                | 'contains'
+                | 'not_contains'
+                | 'contains_ci'
+                | 'not_contains_ci'
+                | 'starts_with'
+                | 'ends_with'
+                | 'in'
+                | 'not_in'
+                | 'exists'
+                | 'missing'
+                | 'is_null';
+
+              property: string;
+
+              path?: Array<string>;
+
+              type?: 'string' | 'number' | 'boolean';
+
+              value?: string | number | boolean | Array<string | number | boolean>;
+            }
+          }
+
+          export interface UnionMember2 {
+            kind: 'predicate';
+
+            operator:
+              | 'eq'
+              | 'neq'
+              | 'gt'
+              | 'gte'
+              | 'lt'
+              | 'lte'
+              | 'contains'
+              | 'not_contains'
+              | 'contains_ci'
+              | 'not_contains_ci'
+              | 'starts_with'
+              | 'ends_with'
+              | 'in'
+              | 'not_in'
+              | 'exists'
+              | 'missing'
+              | 'is_null';
+
+            property: string;
+
+            path?: Array<string>;
+
+            type?: 'string' | 'number' | 'boolean';
+
+            value?: string | number | boolean | Array<string | number | boolean>;
+          }
+        }
+      }
+    }
+
+    export interface Secondary {
+      /**
+       * Stable identifier for selecting this saved goal in experiment results queries.
+       */
+      goalId: string;
+
+      /**
+       * Complete OR-list of event matchers. Each matcher is an event name plus an
+       * optional analytics filter. When set, also send `eventName`, matching one of the
+       * matcher event names.
+       */
+      eventMatchers?: Array<Secondary.EventMatcher> | null;
+
+      /**
+       * Name of the event used to measure success for this metric.
+       */
+      eventName?: string | null;
+
+      /**
+       * Optional funnel identifier when the metric is derived from an existing funnel
+       * definition.
+       */
+      funnelId?: string | null;
+
+      valueMode?: boolean | null;
+
+      winsorize?: boolean | null;
+
+      winsorizePercentile?: number | null;
+    }
+
+    export namespace Secondary {
+      export interface EventMatcher {
+        /**
+         * Event name required by this OR branch.
+         */
+        eventName: string;
+
+        /**
+         * Versioned analytics filter using catalog property IDs and operators.
+         */
+        filter?: EventMatcher.Filter | null;
+      }
+
+      export namespace EventMatcher {
+        /**
+         * Versioned analytics filter using catalog property IDs and operators.
+         */
+        export interface Filter {
+          filter: Filter.UnionMember0 | Filter.UnionMember1 | Filter.UnionMember2;
+
+          version: 1;
+        }
+
+        export namespace Filter {
+          export interface UnionMember0 {
+            children: Array<
+              UnionMember0.UnionMember0 | UnionMember0.UnionMember1 | UnionMember0.UnionMember2
+            >;
+
+            kind: 'and' | 'or';
+          }
+
+          export namespace UnionMember0 {
+            export interface UnionMember0 {
+              children: Array<unknown>;
+
+              kind: 'and' | 'or';
+            }
+
+            export interface UnionMember1 {
+              child: unknown;
+
+              kind: 'not';
+            }
+
+            export interface UnionMember2 {
+              kind: 'predicate';
+
+              operator:
+                | 'eq'
+                | 'neq'
+                | 'gt'
+                | 'gte'
+                | 'lt'
+                | 'lte'
+                | 'contains'
+                | 'not_contains'
+                | 'contains_ci'
+                | 'not_contains_ci'
+                | 'starts_with'
+                | 'ends_with'
+                | 'in'
+                | 'not_in'
+                | 'exists'
+                | 'missing'
+                | 'is_null';
+
+              property: string;
+
+              path?: Array<string>;
+
+              type?: 'string' | 'number' | 'boolean';
+
+              value?: string | number | boolean | Array<string | number | boolean>;
+            }
+          }
+
+          export interface UnionMember1 {
+            child: UnionMember1.UnionMember0 | UnionMember1.UnionMember1 | UnionMember1.UnionMember2;
+
+            kind: 'not';
+          }
+
+          export namespace UnionMember1 {
+            export interface UnionMember0 {
+              children: Array<unknown>;
+
+              kind: 'and' | 'or';
+            }
+
+            export interface UnionMember1 {
+              child: unknown;
+
+              kind: 'not';
+            }
+
+            export interface UnionMember2 {
+              kind: 'predicate';
+
+              operator:
+                | 'eq'
+                | 'neq'
+                | 'gt'
+                | 'gte'
+                | 'lt'
+                | 'lte'
+                | 'contains'
+                | 'not_contains'
+                | 'contains_ci'
+                | 'not_contains_ci'
+                | 'starts_with'
+                | 'ends_with'
+                | 'in'
+                | 'not_in'
+                | 'exists'
+                | 'missing'
+                | 'is_null';
+
+              property: string;
+
+              path?: Array<string>;
+
+              type?: 'string' | 'number' | 'boolean';
+
+              value?: string | number | boolean | Array<string | number | boolean>;
+            }
+          }
+
+          export interface UnionMember2 {
+            kind: 'predicate';
+
+            operator:
+              | 'eq'
+              | 'neq'
+              | 'gt'
+              | 'gte'
+              | 'lt'
+              | 'lte'
+              | 'contains'
+              | 'not_contains'
+              | 'contains_ci'
+              | 'not_contains_ci'
+              | 'starts_with'
+              | 'ends_with'
+              | 'in'
+              | 'not_in'
+              | 'exists'
+              | 'missing'
+              | 'is_null';
+
+            property: string;
+
+            path?: Array<string>;
+
+            type?: 'string' | 'number' | 'boolean';
+
+            value?: string | number | boolean | Array<string | number | boolean>;
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Eligibility rules: URL-pattern globs, query-param conditions, visitor status,
+   * and runtime visitor-context or accumulated-property rules. Same shape as the
+   * create/patch input.
+   */
+  export interface TargetingRules {
+    /**
+     * Glob-style URL patterns that must match for the experiment to be eligible. Each
+     * pattern is either a path (`/pricing`, matched on any domain) or a host-qualified
+     * pattern (`get.example.com/pricing` or `https://get.example.com/pricing`, matched
+     * against the full URL so a single domain or subdomain can be targeted). Use `*`
+     * to match within a path segment and `**` to match across segments. Up to 200
+     * patterns; each pattern up to 2000 characters. An empty array (or omitting the
+     * field) matches all URLs — equivalent to `['**']`. The host(s) targeted here must
+     * also appear in the parent experiment settings' `whitelistDomains` — that
+     * allowlist is what limits which domains can load your experiments (see
+     * `GET /experiment-settings`). If the host is missing, the SDK refuses to load
+     * there and the experiment never runs, even after `POST /experiments/{id}/start`
+     * succeeds.
+     */
+    urlPatterns: Array<string>;
+
+    /**
+     * Reserved audience identifier. It is stored with the experiment but is not
+     * evaluated by the browser or server-side experiment runtime. Use
+     * `visitorProperties`, URL patterns, query parameters, or visitor status for
+     * runtime eligibility.
+     */
+    audienceId?: string | null;
+
+    /**
+     * Additional query-string conditions that must all match for the visitor to
+     * qualify.
+     */
+    queryParams?: Array<TargetingRules.QueryParam> | null;
+
+    /**
+     * Optional runtime targeting rules. Recognized namespaced keys read visitor
+     * context (`geo.*`, `utm.*`, `initial_utm.*`, `device.*`, `time.*`,
+     * `query_params.*`, `visitor_status`, and `referrer`); any other bare key reads an
+     * accumulated personalization property.
+     */
+    visitorProperties?: unknown | null;
+
+    /**
+     * Whether the experiment should target new visitors, returning visitors, or any
+     * visitor.
+     */
+    visitorStatus?: 'any' | 'new' | 'returning' | null;
+  }
+
+  export namespace TargetingRules {
+    export interface QueryParam {
+      /**
+       * Query string key to inspect on the current page URL.
+       */
+      key: string;
+
+      /**
+       * Comparison operator applied to the query string value.
+       */
+      operator: 'contains' | 'equals' | 'exists' | 'not_equals' | 'not_exists' | 'regex';
+
+      /**
+       * Comparison value used by operators that require one. Omit for `exists` and
+       * `not_exists`.
+       */
+      value?: string | null;
+    }
+  }
+}
+
 export interface ExperimentStopResponse {
   experiment: ExperimentStopResponse.Experiment;
 
@@ -6122,6 +8145,13 @@ export namespace ExperimentStopResponse {
      * ISO-8601 timestamp when the analysis plan was locked at experiment start.
      */
     analysisStartedAt?: string | null;
+
+    /**
+     * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+     * left out of the list unless `archived=true`, and cannot start, resume, or roll
+     * out until unarchived.
+     */
+    archivedAt?: string | null;
 
     /**
      * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
@@ -6981,6 +9011,13 @@ export namespace ExperimentRolloutResponse {
     analysisStartedAt?: string | null;
 
     /**
+     * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+     * left out of the list unless `archived=true`, and cannot start, resume, or roll
+     * out until unarchived.
+     */
+    archivedAt?: string | null;
+
+    /**
      * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
      * experiment hypothesis field.
      */
@@ -7838,6 +9875,13 @@ export namespace ExperimentEndRolloutResponse {
     analysisStartedAt?: string | null;
 
     /**
+     * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+     * left out of the list unless `archived=true`, and cannot start, resume, or roll
+     * out until unarchived.
+     */
+    archivedAt?: string | null;
+
+    /**
      * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
      * experiment hypothesis field.
      */
@@ -8674,6 +10718,13 @@ export interface ExperimentWinnerResponse {
    * ISO-8601 timestamp when the analysis plan was locked at experiment start.
    */
   analysisStartedAt?: string | null;
+
+  /**
+   * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+   * left out of the list unless `archived=true`, and cannot start, resume, or roll
+   * out until unarchived.
+   */
+  archivedAt?: string | null;
 
   /**
    * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
@@ -9528,6 +11579,13 @@ export namespace ExperimentPauseResponse {
      * ISO-8601 timestamp when the analysis plan was locked at experiment start.
      */
     analysisStartedAt?: string | null;
+
+    /**
+     * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+     * left out of the list unless `archived=true`, and cannot start, resume, or roll
+     * out until unarchived.
+     */
+    archivedAt?: string | null;
 
     /**
      * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
@@ -10385,6 +12443,13 @@ export namespace ExperimentResumeResponse {
      * ISO-8601 timestamp when the analysis plan was locked at experiment start.
      */
     analysisStartedAt?: string | null;
+
+    /**
+     * ISO-8601 timestamp when the experiment was archived. Archived experiments are
+     * left out of the list unless `archived=true`, and cannot start, resume, or roll
+     * out until unarchived.
+     */
+    archivedAt?: string | null;
 
     /**
      * Optional human-readable hypothesis or summary. In GraphQL this is backed by the
@@ -11494,6 +13559,12 @@ export namespace ExperimentSessionReplaysResponse {
 }
 
 export interface ExperimentListParams extends CursorParams {
+  /**
+   * Omit or send `false` to list unarchived experiments; send `true` to list only
+   * archived ones.
+   */
+  archived?: boolean;
+
   /**
    * Optional folder filter: a folder ID lists only the experiments in that folder,
    * and `__unassigned` lists the experiments in no folder. Empty values apply no
@@ -12837,6 +14908,8 @@ export declare namespace Experiments {
     type ExperimentDeleteResponse as ExperimentDeleteResponse,
     type ExperimentDuplicateResponse as ExperimentDuplicateResponse,
     type ExperimentStartResponse as ExperimentStartResponse,
+    type ExperimentArchiveResponse as ExperimentArchiveResponse,
+    type ExperimentUnarchiveResponse as ExperimentUnarchiveResponse,
     type ExperimentStopResponse as ExperimentStopResponse,
     type ExperimentRolloutResponse as ExperimentRolloutResponse,
     type ExperimentEndRolloutResponse as ExperimentEndRolloutResponse,

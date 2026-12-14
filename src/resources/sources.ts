@@ -59,15 +59,21 @@ export class Sources extends APIResource {
   /**
    * Returns the install or ingest tokens for a source. The response is a
    * discriminated union on `sourceType`: pixel sources return
-   * `{ sourceType: "pixel", token, testToken, installScript, testInstallScript }`,
+   * `{ sourceType: "pixel", token, testToken, installScript, testInstallScript, customDomain }`,
    * and webhook sources return
    * `{ sourceType: "webhook", token, testToken, ingestUrl, testIngestUrl, sampleCurl }`.
    * Inspect the source's `type` field (`GET /rest/v1/sources/{id}`) to know which
-   * variant to expect. Requires API-key scope or current OAuth user permission:
-   * source:view
+   * variant to expect. Pixel install scripts load from the first ready custom domain
+   * unless `customDomain` names another ready domain or is empty for the Ours CDN;
+   * `customDomain` in the response says which was used. Requires API-key scope or
+   * current OAuth user permission: source:view
    */
-  tokens(id: string, options?: RequestOptions): APIPromise<SourceTokensResponse> {
-    return this._client.get(path`/rest/v1/sources/${id}/tokens`, options);
+  tokens(
+    id: string,
+    query: SourceTokensParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<SourceTokensResponse> {
+    return this._client.get(path`/rest/v1/sources/${id}/tokens`, { query, ...options });
   }
 }
 
@@ -562,6 +568,12 @@ export namespace SourceTokensResponse {
     token: string;
 
     /**
+     * Custom domain the install scripts load from, or null when they load from the
+     * Ours CDN.
+     */
+    customDomain: string | null;
+
+    /**
      * Ready-to-paste install snippet for the production token, including linked
      * runtime tokens for supported modules.
      */
@@ -784,6 +796,16 @@ export namespace SourceUpdateParams {
   }
 }
 
+export interface SourceTokensParams {
+  /**
+   * Custom domain a pixel source's install scripts load from. Omit it to use the
+   * account's first ready custom domain, or the Ours CDN when none is ready. Send an
+   * empty string to use the Ours CDN, or a ready domain from the custom domain setup
+   * to use that one; any other domain is a 400. Webhook sources ignore it.
+   */
+  customDomain?: string;
+}
+
 export declare namespace Sources {
   export {
     type SourceListResponse as SourceListResponse,
@@ -796,5 +818,6 @@ export declare namespace Sources {
     type SourceListParams as SourceListParams,
     type SourceCreateParams as SourceCreateParams,
     type SourceUpdateParams as SourceUpdateParams,
+    type SourceTokensParams as SourceTokensParams,
   };
 }

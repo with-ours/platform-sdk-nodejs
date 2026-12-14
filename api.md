@@ -221,6 +221,8 @@ Types:
 - <code><a href="./src/resources/experiments.ts">ExperimentDeleteResponse</a></code>
 - <code><a href="./src/resources/experiments.ts">ExperimentDuplicateResponse</a></code>
 - <code><a href="./src/resources/experiments.ts">ExperimentStartResponse</a></code>
+- <code><a href="./src/resources/experiments.ts">ExperimentArchiveResponse</a></code>
+- <code><a href="./src/resources/experiments.ts">ExperimentUnarchiveResponse</a></code>
 - <code><a href="./src/resources/experiments.ts">ExperimentStopResponse</a></code>
 - <code><a href="./src/resources/experiments.ts">ExperimentRolloutResponse</a></code>
 - <code><a href="./src/resources/experiments.ts">ExperimentEndRolloutResponse</a></code>
@@ -241,6 +243,8 @@ Methods:
 - <code title="delete /rest/v1/experiments/{id}">client.experiments.<a href="./src/resources/experiments.ts">delete</a>(id) -> ExperimentDeleteResponse</code>
 - <code title="post /rest/v1/experiments/{id}/duplicate">client.experiments.<a href="./src/resources/experiments.ts">duplicate</a>(id) -> ExperimentDuplicateResponse</code>
 - <code title="post /rest/v1/experiments/{id}/start">client.experiments.<a href="./src/resources/experiments.ts">start</a>(id, { ...params }) -> ExperimentStartResponse</code>
+- <code title="post /rest/v1/experiments/{id}/archive">client.experiments.<a href="./src/resources/experiments.ts">archive</a>(id) -> ExperimentArchiveResponse</code>
+- <code title="post /rest/v1/experiments/{id}/unarchive">client.experiments.<a href="./src/resources/experiments.ts">unarchive</a>(id) -> ExperimentUnarchiveResponse</code>
 - <code title="post /rest/v1/experiments/{id}/stop">client.experiments.<a href="./src/resources/experiments.ts">stop</a>(id, { ...params }) -> ExperimentStopResponse</code>
 - <code title="post /rest/v1/experiments/{id}/rollout">client.experiments.<a href="./src/resources/experiments.ts">rollout</a>(id, { ...params }) -> ExperimentRolloutResponse</code>
 - <code title="post /rest/v1/experiments/{id}/end-rollout">client.experiments.<a href="./src/resources/experiments.ts">endRollout</a>(id) -> ExperimentEndRolloutResponse</code>
@@ -406,7 +410,7 @@ Methods:
 - <code title="get /rest/v1/sources/{id}">client.sources.<a href="./src/resources/sources.ts">retrieve</a>(id) -> SourceRetrieveResponse</code>
 - <code title="patch /rest/v1/sources/{id}">client.sources.<a href="./src/resources/sources.ts">update</a>(id, { ...params }) -> SourceUpdateResponse</code>
 - <code title="delete /rest/v1/sources/{id}">client.sources.<a href="./src/resources/sources.ts">delete</a>(id) -> SourceDeleteResponse</code>
-- <code title="get /rest/v1/sources/{id}/tokens">client.sources.<a href="./src/resources/sources.ts">tokens</a>(id) -> SourceTokensResponse</code>
+- <code title="get /rest/v1/sources/{id}/tokens">client.sources.<a href="./src/resources/sources.ts">tokens</a>(id, { ...params }) -> SourceTokensResponse</code>
 
 # TagManagers
 
@@ -752,6 +756,7 @@ Types:
 
 - <code><a href="./src/resources/analytics.ts">AnalyticsQueryCatalogResponse</a></code>
 - <code><a href="./src/resources/analytics.ts">AnalyticsPropertySuggestionsResponse</a></code>
+- <code><a href="./src/resources/analytics.ts">AnalyticsReportingTimeZoneResponse</a></code>
 - <code><a href="./src/resources/analytics.ts">AnalyticsEventNamesResponse</a></code>
 - <code><a href="./src/resources/analytics.ts">AnalyticsEventPropertyStatsResponse</a></code>
 
@@ -759,6 +764,7 @@ Methods:
 
 - <code title="get /rest/v1/analytics/query-catalog">client.analytics.<a href="./src/resources/analytics.ts">queryCatalog</a>() -> AnalyticsQueryCatalogResponse</code>
 - <code title="get /rest/v1/analytics/property-suggestions">client.analytics.<a href="./src/resources/analytics.ts">propertySuggestions</a>({ ...params }) -> AnalyticsPropertySuggestionsResponse</code>
+- <code title="get /rest/v1/analytics/reporting-time-zone">client.analytics.<a href="./src/resources/analytics.ts">reportingTimeZone</a>() -> AnalyticsReportingTimeZoneResponse</code>
 - <code title="get /rest/v1/analytics/event-names">client.analytics.<a href="./src/resources/analytics.ts">eventNames</a>() -> AnalyticsEventNamesResponse</code>
 - <code title="get /rest/v1/analytics/event-property-stats">client.analytics.<a href="./src/resources/analytics.ts">eventPropertyStats</a>({ ...params }) -> AnalyticsEventPropertyStatsResponse</code>
 
@@ -971,30 +977,6 @@ Methods:
 - <code title="post /rest/v1/surveys/{id}/close">client.surveys.<a href="./src/resources/surveys.ts">close</a>(id, { ...params }) -> SurveyCloseResponse</code>
 - <code title="get /rest/v1/surveys/{id}/summary">client.surveys.<a href="./src/resources/surveys.ts">summary</a>(id, { ...params }) -> SurveySummaryResponse</code>
 - <code title="get /rest/v1/surveys/{id}/results">client.surveys.<a href="./src/resources/surveys.ts">results</a>(id, { ...params }) -> SurveyResultsResponse</code>
-
-# Workflows
-
-Types:
-
-- <code><a href="./src/resources/workflows.ts">WorkflowListResponse</a></code>
-- <code><a href="./src/resources/workflows.ts">WorkflowCreateResponse</a></code>
-- <code><a href="./src/resources/workflows.ts">WorkflowRetrieveResponse</a></code>
-- <code><a href="./src/resources/workflows.ts">WorkflowUpdateResponse</a></code>
-- <code><a href="./src/resources/workflows.ts">WorkflowDeleteResponse</a></code>
-- <code><a href="./src/resources/workflows.ts">WorkflowPublishResponse</a></code>
-- <code><a href="./src/resources/workflows.ts">WorkflowPauseResponse</a></code>
-- <code><a href="./src/resources/workflows.ts">WorkflowResumeResponse</a></code>
-
-Methods:
-
-- <code title="get /rest/v1/workflows">client.workflows.<a href="./src/resources/workflows.ts">list</a>({ ...params }) -> WorkflowListResponsesCursor</code>
-- <code title="post /rest/v1/workflows">client.workflows.<a href="./src/resources/workflows.ts">create</a>({ ...params }) -> WorkflowCreateResponse</code>
-- <code title="get /rest/v1/workflows/{id}">client.workflows.<a href="./src/resources/workflows.ts">retrieve</a>(id) -> WorkflowRetrieveResponse</code>
-- <code title="patch /rest/v1/workflows/{id}">client.workflows.<a href="./src/resources/workflows.ts">update</a>(id, { ...params }) -> WorkflowUpdateResponse</code>
-- <code title="delete /rest/v1/workflows/{id}">client.workflows.<a href="./src/resources/workflows.ts">delete</a>(id) -> WorkflowDeleteResponse</code>
-- <code title="post /rest/v1/workflows/{id}/publish">client.workflows.<a href="./src/resources/workflows.ts">publish</a>(id, { ...params }) -> WorkflowPublishResponse</code>
-- <code title="post /rest/v1/workflows/{id}/pause">client.workflows.<a href="./src/resources/workflows.ts">pause</a>(id, { ...params }) -> WorkflowPauseResponse</code>
-- <code title="post /rest/v1/workflows/{id}/resume">client.workflows.<a href="./src/resources/workflows.ts">resume</a>(id, { ...params }) -> WorkflowResumeResponse</code>
 
 # TestEvents
 
