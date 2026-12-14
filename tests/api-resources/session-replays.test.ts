@@ -9,7 +9,7 @@ const client = new OursPrivacyPlatform({
 
 describe('resource sessionReplays', () => {
   test('list: only required params', async () => {
-    const responsePromise = client.sessionReplays.list({ from: '2019-12-27', to: '2019-12-27' });
+    const responsePromise = client.sessionReplays.list({ from: '2026-07-01', to: '2026-07-31' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -21,13 +21,13 @@ describe('resource sessionReplays', () => {
 
   test('list: required and optional params', async () => {
     const response = await client.sessionReplays.list({
-      from: '2019-12-27',
-      to: '2019-12-27',
+      from: '2026-07-01',
+      to: '2026-07-31',
       cursor: 'x',
       eventName: 'x',
       filter:
         '{"version":1,"filter":{"kind":"predicate","property":"event.source_id","operator":"eq","value":"source-1"}}',
-      limit: 1,
+      limit: 0,
       pathname: 'x',
       sessionIds: 'sessionIds',
       utmCampaign: 'x',
@@ -41,7 +41,7 @@ describe('resource sessionReplays', () => {
   });
 
   test('overview: only required params', async () => {
-    const responsePromise = client.sessionReplays.overview({ from: '2019-12-27', to: '2019-12-27' });
+    const responsePromise = client.sessionReplays.overview({ from: '2026-07-01', to: '2026-07-31' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -52,6 +52,6 @@ describe('resource sessionReplays', () => {
   });
 
   test('overview: required and optional params', async () => {
-    const response = await client.sessionReplays.overview({ from: '2019-12-27', to: '2019-12-27' });
+    const response = await client.sessionReplays.overview({ from: '2026-07-01', to: '2026-07-31' });
   });
 });
