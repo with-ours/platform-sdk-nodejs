@@ -15,9 +15,8 @@ export class DataDeletions extends APIResource {
    * deletion, and the same key with a different body returns 409. Set `dryRun` to
    * see what would be deleted without deleting anything. Poll
    * `GET /rest/v1/data-deletions/{id}` for progress. Requires the
-   * privacy:delete-subject-data scope, which only admins hold by default, and is
-   * available to internal accounts only. Requires API-key scope or current OAuth
-   * user permission: privacy:delete-subject-data
+   * privacy:delete-subject-data scope, which only admins hold by default. Requires
+   * API-key scope or current OAuth user permission: privacy:delete-subject-data
    */
   create(body: DataDeletionCreateParams, options?: RequestOptions): APIPromise<DataDeletionCreateResponse> {
     return this._client.post('/rest/v1/data-deletions', { body, ...options });

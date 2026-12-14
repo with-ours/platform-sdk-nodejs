@@ -1032,10 +1032,10 @@ export interface SurveyCreateParams {
   name: string;
 
   /**
-   * Start from a ready-made template: `nps`, `csat`, `patient-experience`. Omit for
-   * a blank survey with one open question.
+   * Start from a ready-made template: `nps`, `csat`, `patient-experience`,
+   * `appointment-request`. Omit for a blank survey with one open question.
    */
-  templateId?: 'nps' | 'csat' | 'patient-experience';
+  templateId?: 'nps' | 'csat' | 'patient-experience' | 'appointment-request';
 }
 
 export interface SurveyUpdateParams {

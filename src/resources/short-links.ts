@@ -1174,7 +1174,8 @@ export interface ShortLinkListParams extends CursorParams {
   nameContains?: string;
 
   /**
-   * Case-insensitive search across name, destination URL, and public code.
+   * Case-insensitive search across name, destination URL, and public code. Use it to
+   * find the link behind a code or URL.
    */
   search?: string;
 

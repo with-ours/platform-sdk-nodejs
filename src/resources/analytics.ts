@@ -29,6 +29,17 @@ export class Analytics extends APIResource {
   }
 
   /**
+   * Read the time zone this organization counts analytics days in. Insight, funnel,
+   * journey and dashboard dates, presets and daily buckets use it, and Insight
+   * results echo it as `scope.timeZone`. Returns `UTC` with `isSet: false` until an
+   * admin sets a zone. Requires API-key scope or current OAuth user permission:
+   * web-analytics:view
+   */
+  reportingTimeZone(options?: RequestOptions): APIPromise<AnalyticsReportingTimeZoneResponse> {
+    return this._client.get('/rest/v1/analytics/reporting-time-zone', options);
+  }
+
+  /**
    * Discover the event names this account has collected in the last 30 days, for
    * Insight metric `eventNames`, the `eventName` of funnel steps and journey flows,
    * or the `eventName` filter of `GET /rest/v1/analytics/property-suggestions`.
@@ -183,6 +194,25 @@ export namespace AnalyticsPropertySuggestionsResponse {
      */
     type: 'string' | 'number' | 'boolean';
   }
+}
+
+export interface AnalyticsReportingTimeZoneResponse {
+  /**
+   * False while no admin has chosen a zone, so `timeZone` is the `UTC` default.
+   */
+  isSet: boolean;
+
+  /**
+   * IANA time zone the organization counts analytics days in: date ranges, presets,
+   * daily buckets and "today" on Insights, Funnels, Journeys and dashboards. `UTC`
+   * until an admin sets one.
+   */
+  timeZone: string;
+
+  /**
+   * Changes when the zone changes. `default` while no zone is set.
+   */
+  version: string;
 }
 
 export interface AnalyticsEventNamesResponse {
@@ -379,6 +409,7 @@ export declare namespace Analytics {
   export {
     type AnalyticsQueryCatalogResponse as AnalyticsQueryCatalogResponse,
     type AnalyticsPropertySuggestionsResponse as AnalyticsPropertySuggestionsResponse,
+    type AnalyticsReportingTimeZoneResponse as AnalyticsReportingTimeZoneResponse,
     type AnalyticsEventNamesResponse as AnalyticsEventNamesResponse,
     type AnalyticsEventPropertyStatsResponse as AnalyticsEventPropertyStatsResponse,
     type AnalyticsPropertySuggestionsParams as AnalyticsPropertySuggestionsParams,

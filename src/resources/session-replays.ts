@@ -29,6 +29,9 @@ export class SessionReplays extends APIResource {
 }
 
 export interface SessionReplayListResponse {
+  /**
+   * Recorded sessions, newest first.
+   */
   items: Array<SessionReplayListResponse.Item>;
 
   pagination: SessionReplayListResponse.Pagination;
@@ -59,8 +62,14 @@ export namespace SessionReplayListResponse {
 }
 
 export interface SessionReplayOverviewResponse {
+  /**
+   * Recorded sessions per day. Days with no recordings are omitted.
+   */
   timeseries: Array<SessionReplayOverviewResponse.Timesery>;
 
+  /**
+   * Distinct recorded sessions in the window, summed across days.
+   */
   totalReplays: number;
 }
 
@@ -74,12 +83,14 @@ export namespace SessionReplayOverviewResponse {
 
 export interface SessionReplayListParams {
   /**
-   * Inclusive lower bound of the replay window as `YYYY-MM-DD`.
+   * Inclusive lower bound of the replay window as a UTC calendar day in `YYYY-MM-DD`
+   * format. The window must be 60 days or fewer.
    */
   from: string;
 
   /**
-   * Inclusive upper bound of the replay window as `YYYY-MM-DD`.
+   * Inclusive upper bound of the replay window as a UTC calendar day in `YYYY-MM-DD`
+   * format. The window must be 60 days or fewer.
    */
   to: string;
 
@@ -89,49 +100,81 @@ export interface SessionReplayListParams {
    */
   cursor?: string;
 
+  /**
+   * Keep sessions in which this event fired, such as `form_submit`.
+   */
   eventName?: string;
 
   /**
-   * JSON-encoded versioned analytics filter. Uses the shared analytics catalog
-   * property IDs and operators, including event, session, and custom properties.
+   * JSON-encoded versioned analytics filter in an HTTP query string, or an object in
+   * MCP. Uses the shared analytics catalog property IDs and operators, including
+   * event, session, and custom properties.
    */
   filter?: string;
 
   /**
-   * Maximum replay sessions to return. Defaults to the report default.
+   * Maximum sessions to return, from 1 to 100. Defaults to 25.
    */
   limit?: number;
 
+  /**
+   * Keep sessions that viewed this page path, such as `/pricing`.
+   */
   pathname?: string;
 
   /**
-   * Optional JSON-encoded session ID array. Maximum 100 session IDs.
+   * Return only these sessions: a JSON-encoded array in an HTTP query string, or an
+   * array in MCP. Maximum 100 session IDs. With this filter, `from` and `to` may be
+   * up to 362 days apart instead of 60.
    */
   sessionIds?: string;
 
+  /**
+   * Keep sessions whose UTM campaign matches this value exactly.
+   */
   utmCampaign?: string;
 
+  /**
+   * Keep sessions whose UTM content matches this value exactly.
+   */
   utmContent?: string;
 
+  /**
+   * Keep sessions whose UTM medium matches this value exactly.
+   */
   utmMedium?: string;
 
+  /**
+   * Keep sessions whose UTM name matches this value exactly.
+   */
   utmName?: string;
 
+  /**
+   * Keep sessions whose UTM source matches this value exactly.
+   */
   utmSource?: string;
 
+  /**
+   * Keep sessions whose UTM term matches this value exactly.
+   */
   utmTerm?: string;
 
+  /**
+   * Keep only one visitor's sessions. Use a `visitorId` from a list row or profile.
+   */
   visitorId?: string;
 }
 
 export interface SessionReplayOverviewParams {
   /**
-   * Inclusive lower bound of the replay window as `YYYY-MM-DD`.
+   * Inclusive lower bound of the replay window as a UTC calendar day in `YYYY-MM-DD`
+   * format. The window must be 60 days or fewer.
    */
   from: string;
 
   /**
-   * Inclusive upper bound of the replay window as `YYYY-MM-DD`.
+   * Inclusive upper bound of the replay window as a UTC calendar day in `YYYY-MM-DD`
+   * format. The window must be 60 days or fewer.
    */
   to: string;
 }
