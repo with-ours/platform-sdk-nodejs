@@ -233,11 +233,51 @@ export interface DestinationListResponse {
 
   name?: string | null;
 
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  resolvedValues?: DestinationListResponse.ResolvedValues | null;
+
   settings?: {
     [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
   } | null;
 
   updatedAt?: string | null;
+}
+
+export namespace DestinationListResponse {
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  export interface ResolvedValues {
+    /**
+     * Secret setting keys that hold a stored value. Their values in `settings` are
+     * masked; send the mask back unchanged to keep a secret, a new value to replace
+     * it, or `null` to clear it.
+     */
+    configuredSecretKeys: Array<string>;
+
+    /**
+     * Last-four previews for configured secrets with at least 12 printable ASCII
+     * characters. Encrypted values and values with whitespace have no hint; use
+     * `configuredSecretKeys` for state.
+     */
+    secretHints: Array<ResolvedValues.SecretHint>;
+  }
+
+  export namespace ResolvedValues {
+    export interface SecretHint {
+      /**
+       * The last four characters of the stored value, after a mask.
+       */
+      hint: string;
+
+      /**
+       * Secret setting key, as in `settings`.
+       */
+      key: string;
+    }
+  }
 }
 
 export interface DestinationCreateResponse {
@@ -371,11 +411,51 @@ export interface DestinationCreateResponse {
 
   name?: string | null;
 
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  resolvedValues?: DestinationCreateResponse.ResolvedValues | null;
+
   settings?: {
     [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
   } | null;
 
   updatedAt?: string | null;
+}
+
+export namespace DestinationCreateResponse {
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  export interface ResolvedValues {
+    /**
+     * Secret setting keys that hold a stored value. Their values in `settings` are
+     * masked; send the mask back unchanged to keep a secret, a new value to replace
+     * it, or `null` to clear it.
+     */
+    configuredSecretKeys: Array<string>;
+
+    /**
+     * Last-four previews for configured secrets with at least 12 printable ASCII
+     * characters. Encrypted values and values with whitespace have no hint; use
+     * `configuredSecretKeys` for state.
+     */
+    secretHints: Array<ResolvedValues.SecretHint>;
+  }
+
+  export namespace ResolvedValues {
+    export interface SecretHint {
+      /**
+       * The last four characters of the stored value, after a mask.
+       */
+      hint: string;
+
+      /**
+       * Secret setting key, as in `settings`.
+       */
+      key: string;
+    }
+  }
 }
 
 export interface DestinationRetrieveResponse {
@@ -509,11 +589,51 @@ export interface DestinationRetrieveResponse {
 
   name?: string | null;
 
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  resolvedValues?: DestinationRetrieveResponse.ResolvedValues | null;
+
   settings?: {
     [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
   } | null;
 
   updatedAt?: string | null;
+}
+
+export namespace DestinationRetrieveResponse {
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  export interface ResolvedValues {
+    /**
+     * Secret setting keys that hold a stored value. Their values in `settings` are
+     * masked; send the mask back unchanged to keep a secret, a new value to replace
+     * it, or `null` to clear it.
+     */
+    configuredSecretKeys: Array<string>;
+
+    /**
+     * Last-four previews for configured secrets with at least 12 printable ASCII
+     * characters. Encrypted values and values with whitespace have no hint; use
+     * `configuredSecretKeys` for state.
+     */
+    secretHints: Array<ResolvedValues.SecretHint>;
+  }
+
+  export namespace ResolvedValues {
+    export interface SecretHint {
+      /**
+       * The last four characters of the stored value, after a mask.
+       */
+      hint: string;
+
+      /**
+       * Secret setting key, as in `settings`.
+       */
+      key: string;
+    }
+  }
 }
 
 export interface DestinationUpdateResponse {
@@ -647,11 +767,51 @@ export interface DestinationUpdateResponse {
 
   name?: string | null;
 
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  resolvedValues?: DestinationUpdateResponse.ResolvedValues | null;
+
   settings?: {
     [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
   } | null;
 
   updatedAt?: string | null;
+}
+
+export namespace DestinationUpdateResponse {
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  export interface ResolvedValues {
+    /**
+     * Secret setting keys that hold a stored value. Their values in `settings` are
+     * masked; send the mask back unchanged to keep a secret, a new value to replace
+     * it, or `null` to clear it.
+     */
+    configuredSecretKeys: Array<string>;
+
+    /**
+     * Last-four previews for configured secrets with at least 12 printable ASCII
+     * characters. Encrypted values and values with whitespace have no hint; use
+     * `configuredSecretKeys` for state.
+     */
+    secretHints: Array<ResolvedValues.SecretHint>;
+  }
+
+  export namespace ResolvedValues {
+    export interface SecretHint {
+      /**
+       * The last four characters of the stored value, after a mask.
+       */
+      hint: string;
+
+      /**
+       * Secret setting key, as in `settings`.
+       */
+      key: string;
+    }
+  }
 }
 
 export type DestinationDeleteResponse = boolean;
@@ -787,11 +947,51 @@ export interface DestinationCloneResponse {
 
   name?: string | null;
 
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  resolvedValues?: DestinationCloneResponse.ResolvedValues | null;
+
   settings?: {
     [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
   } | null;
 
   updatedAt?: string | null;
+}
+
+export namespace DestinationCloneResponse {
+  /**
+   * Derived, read-only credential state. PATCH ignores it.
+   */
+  export interface ResolvedValues {
+    /**
+     * Secret setting keys that hold a stored value. Their values in `settings` are
+     * masked; send the mask back unchanged to keep a secret, a new value to replace
+     * it, or `null` to clear it.
+     */
+    configuredSecretKeys: Array<string>;
+
+    /**
+     * Last-four previews for configured secrets with at least 12 printable ASCII
+     * characters. Encrypted values and values with whitespace have no hint; use
+     * `configuredSecretKeys` for state.
+     */
+    secretHints: Array<ResolvedValues.SecretHint>;
+  }
+
+  export namespace ResolvedValues {
+    export interface SecretHint {
+      /**
+       * The last four characters of the stored value, after a mask.
+       */
+      hint: string;
+
+      /**
+       * Secret setting key, as in `settings`.
+       */
+      key: string;
+    }
+  }
 }
 
 export interface DestinationTypesResponse {
