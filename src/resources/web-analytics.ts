@@ -414,7 +414,8 @@ export interface WebAnalyticsOverviewInsightParams {
 
 export interface WebAnalyticsOverviewParams {
   /**
-   * Inclusive lower bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive first day of the analysis window as `YYYY-MM-DD`, in the
+   * organization's reporting time zone (UTC unless set).
    */
   from: string;
 
@@ -428,7 +429,8 @@ export interface WebAnalyticsOverviewParams {
     'unique_visitors' | 'total_visits' | 'pageviews' | 'views_per_visit' | 'bounce_rate' | 'visit_duration';
 
   /**
-   * Inclusive upper bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive last day of the analysis window as `YYYY-MM-DD`, in the organization's
+   * reporting time zone (UTC unless set).
    */
   to: string;
 
@@ -457,12 +459,14 @@ export interface WebAnalyticsSourcesParams {
   dimension: 'referrer' | 'campaign' | 'source' | 'medium' | 'content' | 'term';
 
   /**
-   * Inclusive lower bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive first day of the analysis window as `YYYY-MM-DD`, in the
+   * organization's reporting time zone (UTC unless set).
    */
   from: string;
 
   /**
-   * Inclusive upper bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive last day of the analysis window as `YYYY-MM-DD`, in the organization's
+   * reporting time zone (UTC unless set).
    */
   to: string;
 
@@ -484,12 +488,14 @@ export interface WebAnalyticsSourcesParams {
 
 export interface WebAnalyticsPagesParams {
   /**
-   * Inclusive lower bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive first day of the analysis window as `YYYY-MM-DD`, in the
+   * organization's reporting time zone (UTC unless set).
    */
   from: string;
 
   /**
-   * Inclusive upper bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive last day of the analysis window as `YYYY-MM-DD`, in the organization's
+   * reporting time zone (UTC unless set).
    */
   to: string;
 
@@ -515,12 +521,14 @@ export interface WebAnalyticsLocationsParams {
   dimension: 'country' | 'region' | 'city';
 
   /**
-   * Inclusive lower bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive first day of the analysis window as `YYYY-MM-DD`, in the
+   * organization's reporting time zone (UTC unless set).
    */
   from: string;
 
   /**
-   * Inclusive upper bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive last day of the analysis window as `YYYY-MM-DD`, in the organization's
+   * reporting time zone (UTC unless set).
    */
   to: string;
 
@@ -544,12 +552,14 @@ export interface WebAnalyticsDevicesParams {
   dimension: 'device' | 'browser' | 'os';
 
   /**
-   * Inclusive lower bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive first day of the analysis window as `YYYY-MM-DD`, in the
+   * organization's reporting time zone (UTC unless set).
    */
   from: string;
 
   /**
-   * Inclusive upper bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive last day of the analysis window as `YYYY-MM-DD`, in the organization's
+   * reporting time zone (UTC unless set).
    */
   to: string;
 
@@ -578,7 +588,7 @@ export interface WebAnalyticsCurrentVisitorsParams {
 
 export interface WebAnalyticsPathExplorerParams {
   /**
-   * Inclusive lower bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive first day of the analysis window as `YYYY-MM-DD`, in UTC.
    */
   from: string;
 
@@ -588,7 +598,7 @@ export interface WebAnalyticsPathExplorerParams {
   path: string;
 
   /**
-   * Inclusive upper bound of the analysis window as `YYYY-MM-DD`.
+   * Inclusive last day of the analysis window as `YYYY-MM-DD`, in UTC.
    */
   to: string;
 

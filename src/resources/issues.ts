@@ -11,14 +11,14 @@ export class Issues extends APIResource {
    * List the problems found across the account, in one state, most severe and most
    * recently changed first. Each issue says what is wrong, why it matters, and what
    * was checked. Only issues in areas the caller can read are returned: consent
-   * needs `consentSettings:list`, web scanner `webScanner:list`, destinations
-   * `destination:list`, sources `source:list`, and data governance
-   * `globalDispatch:list`; setup issues need no more. API keys cannot hold the
-   * analytics and account read scopes, so those issues are not returned to an API
-   * key. Use `GET /rest/v1/issues/{id}` for how to fix one, then
-   * `POST /rest/v1/issues/{id}/snooze`, `/ignore`, `/resolve`, or `/reopen` to
-   * triage it. Requires the Issues feature. Requires API-key scope or current OAuth
-   * user permission: issue:list
+   * needs `consentSettings:list`, `webScanner:list`, and `webScanner:find`, web
+   * scanner `webScanner:list`, destinations `destination:list`, sources
+   * `source:list`, and data governance `globalDispatch:list`; setup issues need no
+   * more. API keys cannot hold the analytics and account read scopes, so those
+   * issues are not returned to an API key. Use `GET /rest/v1/issues/{id}` for how to
+   * fix one, then `POST /rest/v1/issues/{id}/snooze`, `/ignore`, `/resolve`, or
+   * `/reopen` to triage it. Requires the Issues feature. Requires API-key scope or
+   * current OAuth user permission: issue:list
    */
   list(
     query: IssueListParams,

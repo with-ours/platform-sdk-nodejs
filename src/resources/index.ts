@@ -145,6 +145,7 @@ export {
   DataDeletions,
   type DataDeletionCreateResponse,
   type DataDeletionRetrieveResponse,
+  type DataDeletionCancelResponse,
   type DataDeletionCreateParams,
 } from './data-deletions';
 export {
@@ -240,6 +241,24 @@ export {
   type ExperimentSessionReplaysParams,
   type ExperimentListResponsesCursor,
 } from './experiments';
+export {
+  Flags,
+  type FlagListResponse,
+  type FlagCreateResponse,
+  type FlagRetrieveResponse,
+  type FlagUpdateResponse,
+  type FlagDeleteResponse,
+  type FlagStartResponse,
+  type FlagStopResponse,
+  type FlagArchiveResponse,
+  type FlagRolloutResponse,
+  type FlagEndRolloutResponse,
+  type FlagListParams,
+  type FlagCreateParams,
+  type FlagUpdateParams,
+  type FlagRolloutParams,
+  type FlagListResponsesCursor,
+} from './flags';
 export {
   Funnels,
   type FunnelListResponse,

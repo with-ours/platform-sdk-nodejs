@@ -10,7 +10,8 @@ const client = new OursPrivacyPlatform({
 describe('resource queryEvents', () => {
   test('list: only required params', async () => {
     const responsePromise = client.queryEvents.list({
-      input: '{"version":1,"from":"2026-11-01","to":"2026-11-17","include":[{"eventNames":["Purchase"]}]}',
+      input:
+        '{"version":1,"from":"2026-11-01","to":"2026-11-01","timeWindow":{"start":"2026-11-01T14:00:00.000Z","end":"2026-11-01T15:00:00.000Z"},"include":[{"eventNames":["Purchase"]}]}',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -23,7 +24,8 @@ describe('resource queryEvents', () => {
 
   test('list: required and optional params', async () => {
     const response = await client.queryEvents.list({
-      input: '{"version":1,"from":"2026-11-01","to":"2026-11-17","include":[{"eventNames":["Purchase"]}]}',
+      input:
+        '{"version":1,"from":"2026-11-01","to":"2026-11-01","timeWindow":{"start":"2026-11-01T14:00:00.000Z","end":"2026-11-01T15:00:00.000Z"},"include":[{"eventNames":["Purchase"]}]}',
       cursor: 'x',
       includeCount: true,
       limit: 0,
@@ -87,7 +89,8 @@ describe('resource queryEvents', () => {
   test('occurrence: only required params', async () => {
     const responsePromise = client.queryEvents.occurrence({
       cursor: 'x',
-      input: '{"version":1,"from":"2026-11-01","to":"2026-11-17","include":[{"eventNames":["Purchase"]}]}',
+      input:
+        '{"version":1,"from":"2026-11-01","to":"2026-11-01","timeWindow":{"start":"2026-11-01T14:00:00.000Z","end":"2026-11-01T15:00:00.000Z"},"include":[{"eventNames":["Purchase"]}]}',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -101,14 +104,16 @@ describe('resource queryEvents', () => {
   test('occurrence: required and optional params', async () => {
     const response = await client.queryEvents.occurrence({
       cursor: 'x',
-      input: '{"version":1,"from":"2026-11-01","to":"2026-11-17","include":[{"eventNames":["Purchase"]}]}',
+      input:
+        '{"version":1,"from":"2026-11-01","to":"2026-11-01","timeWindow":{"start":"2026-11-01T14:00:00.000Z","end":"2026-11-01T15:00:00.000Z"},"include":[{"eventNames":["Purchase"]}]}',
     });
   });
 
   test('export: only required params', async () => {
     const responsePromise = client.queryEvents.export({
       format: 'CSV',
-      input: '{"version":1,"from":"2026-11-01","to":"2026-11-17","include":[{"eventNames":["Purchase"]}]}',
+      input:
+        '{"version":1,"from":"2026-11-01","to":"2026-11-01","timeWindow":{"start":"2026-11-01T14:00:00.000Z","end":"2026-11-01T15:00:00.000Z"},"include":[{"eventNames":["Purchase"]}]}',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -122,7 +127,8 @@ describe('resource queryEvents', () => {
   test('export: required and optional params', async () => {
     const response = await client.queryEvents.export({
       format: 'CSV',
-      input: '{"version":1,"from":"2026-11-01","to":"2026-11-17","include":[{"eventNames":["Purchase"]}]}',
+      input:
+        '{"version":1,"from":"2026-11-01","to":"2026-11-01","timeWindow":{"start":"2026-11-01T14:00:00.000Z","end":"2026-11-01T15:00:00.000Z"},"include":[{"eventNames":["Purchase"]}]}',
       cursor: 'x',
       limit: 0,
     });
