@@ -799,8 +799,9 @@ export interface FlagUpdateResponse {
   flag: FlagUpdateResponse.Flag;
 
   /**
-   * Unpublished changes found when publishing, this one included. Above 1 means
-   * other pending changes went live too. Null when nothing was published.
+   * Unpublished changes found when publishing, this one included. Only this flag
+   * goes live, so above 1 means other changes are still waiting to be published.
+   * Null when nothing was published.
    */
   concurrentVersionChanges?: number | null;
 
@@ -1032,8 +1033,9 @@ export interface FlagStartResponse {
   flag: FlagStartResponse.Flag;
 
   /**
-   * Unpublished changes found when publishing, this one included. Above 1 means
-   * other pending changes went live too. Null when nothing was published.
+   * Unpublished changes found when publishing, this one included. Only this flag
+   * goes live, so above 1 means other changes are still waiting to be published.
+   * Null when nothing was published.
    */
   concurrentVersionChanges?: number | null;
 
@@ -1260,8 +1262,9 @@ export interface FlagStopResponse {
   flag: FlagStopResponse.Flag;
 
   /**
-   * Unpublished changes found when publishing, this one included. Above 1 means
-   * other pending changes went live too. Null when nothing was published.
+   * Unpublished changes found when publishing, this one included. Only this flag
+   * goes live, so above 1 means other changes are still waiting to be published.
+   * Null when nothing was published.
    */
   concurrentVersionChanges?: number | null;
 
@@ -1488,8 +1491,9 @@ export interface FlagArchiveResponse {
   flag: FlagArchiveResponse.Flag;
 
   /**
-   * Unpublished changes found when publishing, this one included. Above 1 means
-   * other pending changes went live too. Null when nothing was published.
+   * Unpublished changes found when publishing, this one included. Only this flag
+   * goes live, so above 1 means other changes are still waiting to be published.
+   * Null when nothing was published.
    */
   concurrentVersionChanges?: number | null;
 
@@ -1716,8 +1720,9 @@ export interface FlagRolloutResponse {
   flag: FlagRolloutResponse.Flag;
 
   /**
-   * Unpublished changes found when publishing, this one included. Above 1 means
-   * other pending changes went live too. Null when nothing was published.
+   * Unpublished changes found when publishing, this one included. Only this flag
+   * goes live, so above 1 means other changes are still waiting to be published.
+   * Null when nothing was published.
    */
   concurrentVersionChanges?: number | null;
 
@@ -1944,8 +1949,9 @@ export interface FlagEndRolloutResponse {
   flag: FlagEndRolloutResponse.Flag;
 
   /**
-   * Unpublished changes found when publishing, this one included. Above 1 means
-   * other pending changes went live too. Null when nothing was published.
+   * Unpublished changes found when publishing, this one included. Only this flag
+   * goes live, so above 1 means other changes are still waiting to be published.
+   * Null when nothing was published.
    */
   concurrentVersionChanges?: number | null;
 

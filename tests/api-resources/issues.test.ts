@@ -148,4 +148,25 @@ describe('resource issues', () => {
     expect(dataAndResponse.data).toBe(response);
     expect(dataAndResponse.response).toBe(rawResponse);
   });
+
+  test('addVendorToCmp: only required params', async () => {
+    const responsePromise = client.issues.addVendorToCmp(
+      'ecc2efdd09bd231a9ad9bd2aada37aa7ccc3d38a03cc25beb6c28aa0aaa316be',
+      { category: 'x', vendor: 'x' },
+    );
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('addVendorToCmp: required and optional params', async () => {
+    const response = await client.issues.addVendorToCmp(
+      'ecc2efdd09bd231a9ad9bd2aada37aa7ccc3d38a03cc25beb6c28aa0aaa316be',
+      { category: 'x', vendor: 'x' },
+    );
+  });
 });

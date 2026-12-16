@@ -480,7 +480,8 @@ export interface TagManagerTagCreateParams {
   type: string;
 
   /**
-   * Optional trigger ids that block this tag when they match.
+   * Exception triggers: the tag does not fire on an event one of these matches, like
+   * GTM exceptions.
    */
   blockTriggerIds?: Array<string> | null;
 
@@ -497,7 +498,8 @@ export interface TagManagerTagCreateParams {
 
 export interface TagManagerTagUpdateParams {
   /**
-   * Replaces the block trigger list wholesale. Send `null` to clear.
+   * Replaces the exception trigger list wholesale: the tag does not fire on an event
+   * one of these matches. Send `null` to clear.
    */
   blockTriggerIds?: Array<string> | null;
 
