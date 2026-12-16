@@ -97,6 +97,27 @@ export class Issues extends APIResource {
   reopen(id: string, options?: RequestOptions): APIPromise<IssueReopenResponse> {
     return this._client.post(path`/rest/v1/issues/${id}/reopen`, options);
   }
+
+  /**
+   * Fix one vendor on a `consent.cmp-uncategorized-vendors` issue: add it to the
+   * issue's consent banner, in a consent category you choose, covering every host
+   * the latest scans found for it. `vendor` is one of the issue's
+   * `affectedMemberKeys`; `category` is the `value` of one of the banner's
+   * categories, from `GET /rest/v1/consent-settings/{id}` with the issue's
+   * `subjectId`. This changes the saved banner, not the live one: the vendor stays
+   * on the issue, counted in `facts.unpublishedVendorCount`, until you publish with
+   * `POST /rest/v1/versions` (list the banner in `includeConsentSettings` to publish
+   * only it) and the next daily check runs. Requires API-key scope or current OAuth
+   * user permission: issue:triage, consentSettings:list, consentSettings:update,
+   * webScanner:list, webScanner:find, webScanner:update
+   */
+  addVendorToCmp(
+    id: string,
+    body: IssueAddVendorToCmpParams,
+    options?: RequestOptions,
+  ): APIPromise<IssueAddVendorToCmpResponse> {
+    return this._client.post(path`/rest/v1/issues/${id}/add-vendor-to-cmp`, { body, ...options });
+  }
 }
 
 export type IssueListResponsesCursor = Cursor<IssueListResponse>;
@@ -874,6 +895,114 @@ export namespace IssueReopenResponse {
   }
 }
 
+export interface IssueAddVendorToCmpResponse {
+  id: string;
+
+  /**
+   * The grouped findings under this issue, such as hosts, vendors, or event names.
+   */
+  affectedMemberKeys: Array<string>;
+
+  /**
+   * The product area the issue belongs to.
+   */
+  area:
+    | 'CONSENT'
+    | 'WEB_SCANNER'
+    | 'DESTINATIONS'
+    | 'SOURCES'
+    | 'DATA_GOVERNANCE'
+    | 'ANALYTICS'
+    | 'SETUP'
+    | 'ACCOUNT';
+
+  /**
+   * The check missed its expected run, so the issue may be out of date.
+   */
+  checkDelayed: boolean;
+
+  /**
+   * A newer check has started and not finished.
+   */
+  checkPending: boolean;
+
+  /**
+   * The issue type: the check that found it.
+   */
+  detector: string;
+
+  /**
+   * Counts, flags, and categories the check recorded. Never event payloads.
+   */
+  facts: { [key: string]: string | null | number | boolean | Array<unknown> | { [key: string]: unknown } };
+
+  firstSeenAt: string;
+
+  /**
+   * Why the issue matters.
+   */
+  impact: string;
+
+  /**
+   * When the issue last opened, changed severity, or gained affected members.
+   */
+  lastMaterialChangeAt: string;
+
+  /**
+   * Starts at 1 and goes up each time the problem returns after a verified fix.
+   */
+  occurrence: number;
+
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'INFO';
+
+  state: 'OPEN' | 'SNOOZED' | 'RESOLVED' | 'IGNORED';
+
+  /**
+   * The id of the checked item.
+   */
+  subjectId: string;
+
+  /**
+   * What was checked, such as a web scanner or a destination.
+   */
+  subjectKind: string;
+
+  title: string;
+
+  lastCheckedAt?: string | null;
+
+  /**
+   * How a resolved issue was resolved: `AUTO` when a later check proved the problem
+   * gone, `PERSON` when someone marked it fixed, `NO_LONGER_APPLICABLE` when the
+   * checked item was disabled or deleted.
+   */
+  resolution?: 'AUTO' | 'PERSON' | 'NO_LONGER_APPLICABLE' | null;
+
+  /**
+   * What a person recorded when they snoozed, ignored, or resolved the issue.
+   */
+  triage?: IssueAddVendorToCmpResponse.Triage | null;
+}
+
+export namespace IssueAddVendorToCmpResponse {
+  /**
+   * What a person recorded when they snoozed, ignored, or resolved the issue.
+   */
+  export interface Triage {
+    at: string;
+
+    userId: string;
+
+    ignoreReason?: 'ACCEPTED_RISK' | 'FALSE_POSITIVE' | 'NOT_RELEVANT' | 'OTHER' | null;
+
+    note?: string | null;
+
+    snoozedUntil?: string | null;
+
+    snoozeReason?: 'FIX_IN_PROGRESS' | 'PLANNED' | 'WAITING_ON_SOMEONE' | 'OTHER' | null;
+  }
+}
+
 export interface IssueListParams extends CursorParams {
   /**
    * Which queue to list. `OPEN` is the work to do; a snooze that has ended reopens
@@ -938,6 +1067,19 @@ export interface IssueResolveParams {
   note?: string;
 }
 
+export interface IssueAddVendorToCmpParams {
+  /**
+   * The `value` of one of the banner's consent categories. The banner is the consent
+   * settings whose id is the issue's `subjectId`.
+   */
+  category: string;
+
+  /**
+   * The vendor to add, exactly as it appears in the issue's `affectedMemberKeys`.
+   */
+  vendor: string;
+}
+
 export declare namespace Issues {
   export {
     type IssueListResponse as IssueListResponse,
@@ -947,11 +1089,13 @@ export declare namespace Issues {
     type IssueIgnoreResponse as IssueIgnoreResponse,
     type IssueResolveResponse as IssueResolveResponse,
     type IssueReopenResponse as IssueReopenResponse,
+    type IssueAddVendorToCmpResponse as IssueAddVendorToCmpResponse,
     type IssueListResponsesCursor as IssueListResponsesCursor,
     type IssueListParams as IssueListParams,
     type IssueHistoryParams as IssueHistoryParams,
     type IssueSnoozeParams as IssueSnoozeParams,
     type IssueIgnoreParams as IssueIgnoreParams,
     type IssueResolveParams as IssueResolveParams,
+    type IssueAddVendorToCmpParams as IssueAddVendorToCmpParams,
   };
 }
