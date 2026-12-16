@@ -31,6 +31,19 @@ export class DataDeletions extends APIResource {
   retrieve(id: string, options?: RequestOptions): APIPromise<DataDeletionRetrieveResponse> {
     return this._client.get(path`/rest/v1/data-deletions/${id}`, options);
   }
+
+  /**
+   * Stop a deletion before anything is deleted. A pending deletion becomes
+   * `canceled` at once. One a run has picked up but not started deleting keeps its
+   * state with `cancelRequested: true` until the run stops, then becomes `canceled`.
+   * Canceling a canceled deletion returns it again. Poll
+   * `GET /rest/v1/data-deletions/{id}` to see it end. Another account's deletion
+   * returns 404. Requires API-key scope or current OAuth user permission:
+   * privacy:delete-subject-data
+   */
+  cancel(id: string, options?: RequestOptions): APIPromise<DataDeletionCancelResponse> {
+    return this._client.post(path`/rest/v1/data-deletions/${id}/cancel`, options);
+  }
 }
 
 export interface DataDeletionCreateResponse {
@@ -223,6 +236,101 @@ export namespace DataDeletionRetrieveResponse {
   }
 }
 
+export interface DataDeletionCancelResponse {
+  /**
+   * Data deletion ID.
+   */
+  id: string;
+
+  /**
+   * Whether a cancel can still stop it before anything is deleted.
+   */
+  cancelable: boolean;
+
+  /**
+   * Whether a cancel was requested.
+   */
+  cancelRequested: boolean;
+
+  /**
+   * The regulation the request was made under.
+   */
+  complianceType: 'GDPR' | 'CCPA';
+
+  /**
+   * ISO 8601 timestamp when the request was created.
+   */
+  createdAt: string;
+
+  /**
+   * Whether this request only reports what it would delete.
+   */
+  dryRun: boolean;
+
+  /**
+   * A fixed message when the deletion failed or is retrying, or null.
+   */
+  error: string | null;
+
+  /**
+   * ISO 8601 timestamp when it reached a final state, or null.
+   */
+  finishedAt: string | null;
+
+  /**
+   * Distinct visitors the identifiers resolved to. A request that matched no
+   * visitors completes at once.
+   */
+  matchedVisitorCount: number;
+
+  /**
+   * Whether a failed attempt will be retried automatically.
+   */
+  retrying: boolean;
+
+  /**
+   * ISO 8601 timestamp when a run started on it, or null.
+   */
+  startedAt: string | null;
+
+  /**
+   * pending until a run picks it up, planning while it finds the rows, running while
+   * it deletes, verifying while it re-reads every store, then completed, failed, or
+   * canceled.
+   */
+  state: 'pending' | 'planning' | 'running' | 'verifying' | 'completed' | 'failed' | 'canceled';
+
+  /**
+   * The same state as a Mixpanel GDPR API task status.
+   */
+  status: 'PENDING' | 'STAGING' | 'STARTED' | 'SUCCESS' | 'FAILURE' | 'REVOKED';
+
+  /**
+   * Progress in each store. Empty until the deletion is planned.
+   */
+  stores: Array<DataDeletionCancelResponse.Store>;
+
+  /**
+   * ISO 8601 timestamp of the last change.
+   */
+  updatedAt: string;
+}
+
+export namespace DataDeletionCancelResponse {
+  export interface Store {
+    /**
+     * planned before deletion, deleted once removed, verified once a re-read found
+     * nothing left, skipped when the store held nothing, failed on error.
+     */
+    status: 'planned' | 'skipped' | 'deleted' | 'verified' | 'failed';
+
+    /**
+     * Where Ours keeps this copy of the data.
+     */
+    store: 'events' | 'dispatches' | 'visitorProfiles' | 'sessions' | 'sessionReplays' | 'caches';
+  }
+}
+
 export interface DataDeletionCreateParams {
   /**
    * Your unique key for this request, such as a UUID. Retrying with the same key and
@@ -267,6 +375,7 @@ export declare namespace DataDeletions {
   export {
     type DataDeletionCreateResponse as DataDeletionCreateResponse,
     type DataDeletionRetrieveResponse as DataDeletionRetrieveResponse,
+    type DataDeletionCancelResponse as DataDeletionCancelResponse,
     type DataDeletionCreateParams as DataDeletionCreateParams,
   };
 }

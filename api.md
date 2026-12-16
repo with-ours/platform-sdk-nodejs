@@ -734,6 +734,34 @@ Methods:
 - <code title="patch /rest/v1/personalization-properties/{id}">client.personalizationProperties.<a href="./src/resources/personalization-properties.ts">update</a>(id, { ...params }) -> PersonalizationPropertyUpdateResponse</code>
 - <code title="delete /rest/v1/personalization-properties/{id}">client.personalizationProperties.<a href="./src/resources/personalization-properties.ts">delete</a>(id) -> PersonalizationPropertyDeleteResponse</code>
 
+# Flags
+
+Types:
+
+- <code><a href="./src/resources/flags.ts">FlagListResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagCreateResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagRetrieveResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagUpdateResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagDeleteResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagStartResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagStopResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagArchiveResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagRolloutResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagEndRolloutResponse</a></code>
+
+Methods:
+
+- <code title="get /rest/v1/flags">client.flags.<a href="./src/resources/flags.ts">list</a>({ ...params }) -> FlagListResponsesCursor</code>
+- <code title="post /rest/v1/flags">client.flags.<a href="./src/resources/flags.ts">create</a>({ ...params }) -> FlagCreateResponse</code>
+- <code title="get /rest/v1/flags/{id}">client.flags.<a href="./src/resources/flags.ts">retrieve</a>(id) -> FlagRetrieveResponse</code>
+- <code title="patch /rest/v1/flags/{id}">client.flags.<a href="./src/resources/flags.ts">update</a>(id, { ...params }) -> FlagUpdateResponse</code>
+- <code title="delete /rest/v1/flags/{id}">client.flags.<a href="./src/resources/flags.ts">delete</a>(id) -> FlagDeleteResponse</code>
+- <code title="post /rest/v1/flags/{id}/start">client.flags.<a href="./src/resources/flags.ts">start</a>(id) -> FlagStartResponse</code>
+- <code title="post /rest/v1/flags/{id}/stop">client.flags.<a href="./src/resources/flags.ts">stop</a>(id) -> FlagStopResponse</code>
+- <code title="post /rest/v1/flags/{id}/archive">client.flags.<a href="./src/resources/flags.ts">archive</a>(id) -> FlagArchiveResponse</code>
+- <code title="post /rest/v1/flags/{id}/rollout">client.flags.<a href="./src/resources/flags.ts">rollout</a>(id, { ...params }) -> FlagRolloutResponse</code>
+- <code title="post /rest/v1/flags/{id}/end-rollout">client.flags.<a href="./src/resources/flags.ts">endRollout</a>(id) -> FlagEndRolloutResponse</code>
+
 # CustomDomains
 
 Types:
@@ -1022,8 +1050,10 @@ Types:
 
 - <code><a href="./src/resources/data-deletions.ts">DataDeletionCreateResponse</a></code>
 - <code><a href="./src/resources/data-deletions.ts">DataDeletionRetrieveResponse</a></code>
+- <code><a href="./src/resources/data-deletions.ts">DataDeletionCancelResponse</a></code>
 
 Methods:
 
 - <code title="post /rest/v1/data-deletions">client.dataDeletions.<a href="./src/resources/data-deletions.ts">create</a>({ ...params }) -> DataDeletionCreateResponse</code>
 - <code title="get /rest/v1/data-deletions/{id}">client.dataDeletions.<a href="./src/resources/data-deletions.ts">retrieve</a>(id) -> DataDeletionRetrieveResponse</code>
+- <code title="post /rest/v1/data-deletions/{id}/cancel">client.dataDeletions.<a href="./src/resources/data-deletions.ts">cancel</a>(id) -> DataDeletionCancelResponse</code>

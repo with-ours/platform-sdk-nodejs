@@ -161,6 +161,7 @@ import {
   Dashboards,
 } from './resources/dashboards';
 import {
+  DataDeletionCancelResponse,
   DataDeletionCreateParams,
   DataDeletionCreateResponse,
   DataDeletionRetrieveResponse,
@@ -259,6 +260,24 @@ import {
   ExperimentWinnerResponse,
   Experiments,
 } from './resources/experiments';
+import {
+  FlagArchiveResponse,
+  FlagCreateParams,
+  FlagCreateResponse,
+  FlagDeleteResponse,
+  FlagEndRolloutResponse,
+  FlagListParams,
+  FlagListResponse,
+  FlagListResponsesCursor,
+  FlagRetrieveResponse,
+  FlagRolloutParams,
+  FlagRolloutResponse,
+  FlagStartResponse,
+  FlagStopResponse,
+  FlagUpdateParams,
+  FlagUpdateResponse,
+  Flags,
+} from './resources/flags';
 import {
   FunnelCreateParams,
   FunnelCreateResponse,
@@ -1494,6 +1513,7 @@ export class OursPrivacyPlatform {
   webScanners: API.WebScanners = new API.WebScanners(this);
   me: API.Me = new API.Me(this);
   personalizationProperties: API.PersonalizationProperties = new API.PersonalizationProperties(this);
+  flags: API.Flags = new API.Flags(this);
   customDomains: API.CustomDomains = new API.CustomDomains(this);
   analytics: API.Analytics = new API.Analytics(this);
   dashboards: API.Dashboards = new API.Dashboards(this);
@@ -1546,6 +1566,7 @@ OursPrivacyPlatform.WebScannerRules = WebScannerRules;
 OursPrivacyPlatform.WebScanners = WebScanners;
 OursPrivacyPlatform.Me = Me;
 OursPrivacyPlatform.PersonalizationProperties = PersonalizationProperties;
+OursPrivacyPlatform.Flags = Flags;
 OursPrivacyPlatform.CustomDomains = CustomDomains;
 OursPrivacyPlatform.Analytics = Analytics;
 OursPrivacyPlatform.Dashboards = Dashboards;
@@ -2096,6 +2117,25 @@ export declare namespace OursPrivacyPlatform {
   };
 
   export {
+    Flags as Flags,
+    type FlagListResponse as FlagListResponse,
+    type FlagCreateResponse as FlagCreateResponse,
+    type FlagRetrieveResponse as FlagRetrieveResponse,
+    type FlagUpdateResponse as FlagUpdateResponse,
+    type FlagDeleteResponse as FlagDeleteResponse,
+    type FlagStartResponse as FlagStartResponse,
+    type FlagStopResponse as FlagStopResponse,
+    type FlagArchiveResponse as FlagArchiveResponse,
+    type FlagRolloutResponse as FlagRolloutResponse,
+    type FlagEndRolloutResponse as FlagEndRolloutResponse,
+    type FlagListResponsesCursor as FlagListResponsesCursor,
+    type FlagListParams as FlagListParams,
+    type FlagCreateParams as FlagCreateParams,
+    type FlagUpdateParams as FlagUpdateParams,
+    type FlagRolloutParams as FlagRolloutParams,
+  };
+
+  export {
     CustomDomains as CustomDomains,
     type CustomDomainStatusResponse as CustomDomainStatusResponse,
     type CustomDomainCreateResponse as CustomDomainCreateResponse,
@@ -2306,6 +2346,7 @@ export declare namespace OursPrivacyPlatform {
     DataDeletions as DataDeletions,
     type DataDeletionCreateResponse as DataDeletionCreateResponse,
     type DataDeletionRetrieveResponse as DataDeletionRetrieveResponse,
+    type DataDeletionCancelResponse as DataDeletionCancelResponse,
     type DataDeletionCreateParams as DataDeletionCreateParams,
   };
 }
