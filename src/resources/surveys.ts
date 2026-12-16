@@ -1112,8 +1112,8 @@ export interface SurveySummaryParams {
   to: string;
 
   /**
-   * Limit answer analysis to completed responses. Shown and started counts always
-   * include every response.
+   * Limit answer analysis, including the NPS score, to completed responses. Shown
+   * and started counts always include every response.
    */
   completedOnly?: boolean;
 
@@ -1143,8 +1143,8 @@ export interface SurveyResultsParams {
   to: string;
 
   /**
-   * Limit answer analysis to completed responses. Shown and started counts always
-   * include every response.
+   * Limit answer analysis, including the NPS score, to completed responses. Shown
+   * and started counts always include every response.
    */
   completedOnly?: boolean;
 
