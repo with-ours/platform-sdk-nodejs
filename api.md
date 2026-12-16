@@ -231,6 +231,7 @@ Types:
 - <code><a href="./src/resources/experiments.ts">ExperimentResumeResponse</a></code>
 - <code><a href="./src/resources/experiments.ts">ExperimentResultsResponse</a></code>
 - <code><a href="./src/resources/experiments.ts">ExperimentAnalysisResponse</a></code>
+- <code><a href="./src/resources/experiments.ts">ExperimentHealthResponse</a></code>
 - <code><a href="./src/resources/experiments.ts">ExperimentResultsTimeSeriesResponse</a></code>
 - <code><a href="./src/resources/experiments.ts">ExperimentSessionReplaysResponse</a></code>
 
@@ -253,6 +254,7 @@ Methods:
 - <code title="post /rest/v1/experiments/{id}/resume">client.experiments.<a href="./src/resources/experiments.ts">resume</a>(id, { ...params }) -> ExperimentResumeResponse</code>
 - <code title="get /rest/v1/experiments/{id}/results">client.experiments.<a href="./src/resources/experiments.ts">results</a>(id, { ...params }) -> ExperimentResultsResponse</code>
 - <code title="get /rest/v1/experiments/{id}/analysis">client.experiments.<a href="./src/resources/experiments.ts">analysis</a>(id, { ...params }) -> ExperimentAnalysisResponse</code>
+- <code title="get /rest/v1/experiments/{id}/health">client.experiments.<a href="./src/resources/experiments.ts">health</a>(id) -> ExperimentHealthResponse</code>
 - <code title="get /rest/v1/experiments/{id}/results-time-series">client.experiments.<a href="./src/resources/experiments.ts">resultsTimeSeries</a>(id, { ...params }) -> ExperimentResultsTimeSeriesResponse</code>
 - <code title="get /rest/v1/experiments/{id}/session-replays">client.experiments.<a href="./src/resources/experiments.ts">sessionReplays</a>(id, { ...params }) -> ExperimentSessionReplaysResponse</code>
 
@@ -267,6 +269,7 @@ Types:
 - <code><a href="./src/resources/funnels.ts">FunnelDeleteResponse</a></code>
 - <code><a href="./src/resources/funnels.ts">FunnelDuplicateResponse</a></code>
 - <code><a href="./src/resources/funnels.ts">FunnelResultsResponse</a></code>
+- <code><a href="./src/resources/funnels.ts">FunnelPreviewResponse</a></code>
 
 Methods:
 
@@ -277,6 +280,7 @@ Methods:
 - <code title="delete /rest/v1/funnels/{id}">client.funnels.<a href="./src/resources/funnels.ts">delete</a>(id) -> FunnelDeleteResponse</code>
 - <code title="post /rest/v1/funnels/{id}/duplicate">client.funnels.<a href="./src/resources/funnels.ts">duplicate</a>(id) -> FunnelDuplicateResponse</code>
 - <code title="get /rest/v1/funnels/{id}/results">client.funnels.<a href="./src/resources/funnels.ts">results</a>(id, { ...params }) -> FunnelResultsResponse</code>
+- <code title="get /rest/v1/funnels/preview">client.funnels.<a href="./src/resources/funnels.ts">preview</a>({ ...params }) -> FunnelPreviewResponse</code>
 
 # HeatmapPages
 
@@ -1033,6 +1037,7 @@ Types:
 - <code><a href="./src/resources/issues.ts">IssueIgnoreResponse</a></code>
 - <code><a href="./src/resources/issues.ts">IssueResolveResponse</a></code>
 - <code><a href="./src/resources/issues.ts">IssueReopenResponse</a></code>
+- <code><a href="./src/resources/issues.ts">IssueAddVendorToCmpResponse</a></code>
 
 Methods:
 
@@ -1043,6 +1048,7 @@ Methods:
 - <code title="post /rest/v1/issues/{id}/ignore">client.issues.<a href="./src/resources/issues.ts">ignore</a>(id, { ...params }) -> IssueIgnoreResponse</code>
 - <code title="post /rest/v1/issues/{id}/resolve">client.issues.<a href="./src/resources/issues.ts">resolve</a>(id, { ...params }) -> IssueResolveResponse</code>
 - <code title="post /rest/v1/issues/{id}/reopen">client.issues.<a href="./src/resources/issues.ts">reopen</a>(id) -> IssueReopenResponse</code>
+- <code title="post /rest/v1/issues/{id}/add-vendor-to-cmp">client.issues.<a href="./src/resources/issues.ts">addVendorToCmp</a>(id, { ...params }) -> IssueAddVendorToCmpResponse</code>
 
 # DataDeletions
 
