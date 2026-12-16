@@ -233,6 +233,7 @@ import {
   ExperimentDeleteResponse,
   ExperimentDuplicateResponse,
   ExperimentEndRolloutResponse,
+  ExperimentHealthResponse,
   ExperimentListParams,
   ExperimentListResponse,
   ExperimentListResponsesCursor,
@@ -284,6 +285,8 @@ import {
   FunnelDeleteResponse,
   FunnelDuplicateResponse,
   FunnelListResponse,
+  FunnelPreviewParams,
+  FunnelPreviewResponse,
   FunnelResultsParams,
   FunnelResultsResponse,
   FunnelRetrieveResponse,
@@ -318,6 +321,8 @@ import {
   Insights,
 } from './resources/insights';
 import {
+  IssueAddVendorToCmpParams,
+  IssueAddVendorToCmpResponse,
   IssueHistoryParams,
   IssueHistoryResponse,
   IssueIgnoreParams,
@@ -1755,6 +1760,7 @@ export declare namespace OursPrivacyPlatform {
     type ExperimentResumeResponse as ExperimentResumeResponse,
     type ExperimentResultsResponse as ExperimentResultsResponse,
     type ExperimentAnalysisResponse as ExperimentAnalysisResponse,
+    type ExperimentHealthResponse as ExperimentHealthResponse,
     type ExperimentResultsTimeSeriesResponse as ExperimentResultsTimeSeriesResponse,
     type ExperimentSessionReplaysResponse as ExperimentSessionReplaysResponse,
     type ExperimentListResponsesCursor as ExperimentListResponsesCursor,
@@ -1782,9 +1788,11 @@ export declare namespace OursPrivacyPlatform {
     type FunnelDeleteResponse as FunnelDeleteResponse,
     type FunnelDuplicateResponse as FunnelDuplicateResponse,
     type FunnelResultsResponse as FunnelResultsResponse,
+    type FunnelPreviewResponse as FunnelPreviewResponse,
     type FunnelCreateParams as FunnelCreateParams,
     type FunnelUpdateParams as FunnelUpdateParams,
     type FunnelResultsParams as FunnelResultsParams,
+    type FunnelPreviewParams as FunnelPreviewParams,
   };
 
   export {
@@ -2334,12 +2342,14 @@ export declare namespace OursPrivacyPlatform {
     type IssueIgnoreResponse as IssueIgnoreResponse,
     type IssueResolveResponse as IssueResolveResponse,
     type IssueReopenResponse as IssueReopenResponse,
+    type IssueAddVendorToCmpResponse as IssueAddVendorToCmpResponse,
     type IssueListResponsesCursor as IssueListResponsesCursor,
     type IssueListParams as IssueListParams,
     type IssueHistoryParams as IssueHistoryParams,
     type IssueSnoozeParams as IssueSnoozeParams,
     type IssueIgnoreParams as IssueIgnoreParams,
     type IssueResolveParams as IssueResolveParams,
+    type IssueAddVendorToCmpParams as IssueAddVendorToCmpParams,
   };
 
   export {

@@ -104,10 +104,10 @@ export class Experiments extends APIResource {
   }
 
   /**
-   * Create a draft copy of an experiment. The copy keeps its configuration and
-   * variants, receives a new key, and does not retain lifecycle, rollout, or result
-   * state. Requires API-key scope or current OAuth user permission:
-   * experiment:create
+   * Create a draft copy of an experiment. The copy keeps its configuration,
+   * variants, and folder, receives a new key, and does not retain lifecycle,
+   * rollout, or result state. Requires API-key scope or current OAuth user
+   * permission: experiment:create
    *
    * @example
    * ```ts
@@ -327,6 +327,27 @@ export class Experiments extends APIResource {
     options?: RequestOptions,
   ): APIPromise<ExperimentAnalysisResponse> {
     return this._client.get(path`/rest/v1/experiments/${id}/analysis`, { query, ...options });
+  }
+
+  /**
+   * Check whether an experiment is reaching visitors as configured, without reading
+   * its results. `status` is `NO_RECENT_VISITORS` when a running experiment has had
+   * no visitor in the last 7 days, `WAITING_FOR_VISITORS` when it started or resumed
+   * within 7 days and nobody has seen it since, `UNEVEN_SPLIT` when visitors are
+   * split unlike the configured weights (sample ratio mismatch, p < 0.001),
+   * `NOT_MEASURED` for a running personalization, which records no visitors,
+   * `NOT_RUNNING` when it is a draft, paused, or completed, and `HEALTHY` otherwise.
+   * The split is not checked until every variant expects at least 5 visitors, or
+   * once weights change mid-test. Requires API-key scope or current OAuth user
+   * permission: experiment:find
+   *
+   * @example
+   * ```ts
+   * const response = await client.experiments.health('id');
+   * ```
+   */
+  health(id: string, options?: RequestOptions): APIPromise<ExperimentHealthResponse> {
+    return this._client.get(path`/rest/v1/experiments/${id}/health`, options);
   }
 
   /**
@@ -13464,6 +13485,32 @@ export namespace ExperimentAnalysisResponse {
   }
 }
 
+export interface ExperimentHealthResponse {
+  experimentId: string;
+
+  /**
+   * Whether the experiment reaches visitors as configured.
+   */
+  status:
+    | 'HEALTHY'
+    | 'NOT_MEASURED'
+    | 'NOT_RUNNING'
+    | 'NO_RECENT_VISITORS'
+    | 'UNEVEN_SPLIT'
+    | 'WAITING_FOR_VISITORS';
+
+  /**
+   * Distinct visitors exposed since the test started. 0 when it is not running.
+   */
+  visitors: number;
+
+  /**
+   * ISO-8601 timestamp of the last visitor exposed to a variant since the test
+   * started. Null when none has been, or when the experiment is not running.
+   */
+  lastExposureAt?: string | null;
+}
+
 export interface ExperimentResultsTimeSeriesResponse {
   /**
    * Per-day metrics for each variant. Days with no impression rows are omitted from
@@ -14918,6 +14965,7 @@ export declare namespace Experiments {
     type ExperimentResumeResponse as ExperimentResumeResponse,
     type ExperimentResultsResponse as ExperimentResultsResponse,
     type ExperimentAnalysisResponse as ExperimentAnalysisResponse,
+    type ExperimentHealthResponse as ExperimentHealthResponse,
     type ExperimentResultsTimeSeriesResponse as ExperimentResultsTimeSeriesResponse,
     type ExperimentSessionReplaysResponse as ExperimentSessionReplaysResponse,
     type ExperimentListResponsesCursor as ExperimentListResponsesCursor,
