@@ -1,10 +1,10 @@
-#!/usr/bin/env -S pnpm tsn -T
+#!/usr/bin/env -S pnpm tsn
 // Read-only: export web analytics for a warehouse or BI tool.
 // webAnalytics.* reports have no cursor and return everything in one response, so the part that
 // pages is heatmapPages.list, a per-page click report under the same web-analytics:view scope.
 //
 // Run from the repo root (OURS_PRIVACY_PLATFORM_BASE_URL optionally overrides the host):
-//   OURS_PRIVACY_API_KEY=<api key> pnpm tsn -T examples/export-web-analytics.ts
+//   OURS_PRIVACY_API_KEY=<api key> pnpm tsn examples/export-web-analytics.ts
 import OursPrivacyPlatform from '@oursprivacy/platform-sdk';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
