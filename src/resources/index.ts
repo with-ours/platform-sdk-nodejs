@@ -224,6 +224,7 @@ export {
   type ExperimentResumeResponse,
   type ExperimentResultsResponse,
   type ExperimentAnalysisResponse,
+  type ExperimentHealthResponse,
   type ExperimentResultsTimeSeriesResponse,
   type ExperimentSessionReplaysResponse,
   type ExperimentListParams,
@@ -268,9 +269,11 @@ export {
   type FunnelDeleteResponse,
   type FunnelDuplicateResponse,
   type FunnelResultsResponse,
+  type FunnelPreviewResponse,
   type FunnelCreateParams,
   type FunnelUpdateParams,
   type FunnelResultsParams,
+  type FunnelPreviewParams,
 } from './funnels';
 export {
   HeatmapPages,
@@ -307,11 +310,13 @@ export {
   type IssueIgnoreResponse,
   type IssueResolveResponse,
   type IssueReopenResponse,
+  type IssueAddVendorToCmpResponse,
   type IssueListParams,
   type IssueHistoryParams,
   type IssueSnoozeParams,
   type IssueIgnoreParams,
   type IssueResolveParams,
+  type IssueAddVendorToCmpParams,
   type IssueListResponsesCursor,
 } from './issues';
 export {

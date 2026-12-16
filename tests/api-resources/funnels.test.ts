@@ -164,4 +164,31 @@ describe('resource funnels', () => {
       refresh: true,
     });
   });
+
+  test('preview: only required params', async () => {
+    const responsePromise = client.funnels.preview({
+      from: '2026-06-01',
+      queryDefinition: 'queryDefinition',
+      to: '2026-06-30',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('preview: required and optional params', async () => {
+    const response = await client.funnels.preview({
+      from: '2026-06-01',
+      queryDefinition: 'queryDefinition',
+      to: '2026-06-30',
+      breakdown: 'breakdown',
+      comparison: 'comparison',
+      includeSamples: true,
+      refresh: true,
+    });
+  });
 });
