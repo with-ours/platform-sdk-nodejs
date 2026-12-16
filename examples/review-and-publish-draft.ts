@@ -1,10 +1,10 @@
-#!/usr/bin/env -S pnpm tsn -T
+#!/usr/bin/env -S pnpm tsn
 // Review pending config changes. Edits go to a draft and reach live traffic only on publish.
 // By default this only reads the draft and prints what it would do; it publishes only when
 // OURS_PRIVACY_EXAMPLE_PUBLISH=1. Draft experiments aren't in the diff and ship separately.
 //
 // Run from the repo root (OURS_PRIVACY_PLATFORM_BASE_URL optionally overrides the host):
-//   OURS_PRIVACY_API_KEY=<api key> pnpm tsn -T examples/review-and-publish-draft.ts
+//   OURS_PRIVACY_API_KEY=<api key> pnpm tsn examples/review-and-publish-draft.ts
 import OursPrivacyPlatform from '@oursprivacy/platform-sdk';
 
 const VERSION_NAME = 'Example release';
