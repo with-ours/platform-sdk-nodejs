@@ -366,6 +366,17 @@ describe('resource experiments', () => {
     ).rejects.toThrow(OursPrivacyPlatform.NotFoundError);
   });
 
+  test('health', async () => {
+    const responsePromise = client.experiments.health('id');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
   test('resultsTimeSeries', async () => {
     const responsePromise = client.experiments.resultsTimeSeries('id');
     const rawResponse = await responsePromise.asResponse();
