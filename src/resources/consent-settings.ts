@@ -750,6 +750,11 @@ export namespace ConsentSettingListResponse {
           buttonBorderRadius?: string | null;
 
           /**
+           * CSS length for button borders.
+           */
+          buttonBorderWidth?: string | null;
+
+          /**
            * CSS color for the per-category block background in the preferences modal.
            */
           cookieCategoryBlockBg?: string | null;
@@ -795,6 +800,11 @@ export namespace ConsentSettingListResponse {
           primaryButtonBg?: string | null;
 
           /**
+           * CSS color for the primary button border.
+           */
+          primaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for primary button text.
            */
           primaryButtonColor?: string | null;
@@ -803,6 +813,11 @@ export namespace ConsentSettingListResponse {
            * CSS color for the primary button background on hover.
            */
           primaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the primary button border on hover.
+           */
+          primaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for primary button text on hover.
@@ -820,6 +835,11 @@ export namespace ConsentSettingListResponse {
           secondaryButtonBg?: string | null;
 
           /**
+           * CSS color for the secondary button border.
+           */
+          secondaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for secondary button text.
            */
           secondaryButtonColor?: string | null;
@@ -828,6 +848,11 @@ export namespace ConsentSettingListResponse {
            * CSS color for secondary button background on hover.
            */
           secondaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the secondary button border on hover.
+           */
+          secondaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for secondary button text on hover.
@@ -1338,6 +1363,11 @@ export namespace ConsentSettingListResponse {
             buttonBorderRadius?: string | null;
 
             /**
+             * CSS length for button borders.
+             */
+            buttonBorderWidth?: string | null;
+
+            /**
              * CSS color for the per-category block background in the preferences modal.
              */
             cookieCategoryBlockBg?: string | null;
@@ -1383,6 +1413,11 @@ export namespace ConsentSettingListResponse {
             primaryButtonBg?: string | null;
 
             /**
+             * CSS color for the primary button border.
+             */
+            primaryButtonBorderColor?: string | null;
+
+            /**
              * CSS color for primary button text.
              */
             primaryButtonColor?: string | null;
@@ -1391,6 +1426,11 @@ export namespace ConsentSettingListResponse {
              * CSS color for the primary button background on hover.
              */
             primaryButtonHoverBg?: string | null;
+
+            /**
+             * CSS color for the primary button border on hover.
+             */
+            primaryButtonHoverBorderColor?: string | null;
 
             /**
              * CSS color for primary button text on hover.
@@ -1408,6 +1448,11 @@ export namespace ConsentSettingListResponse {
             secondaryButtonBg?: string | null;
 
             /**
+             * CSS color for the secondary button border.
+             */
+            secondaryButtonBorderColor?: string | null;
+
+            /**
              * CSS color for secondary button text.
              */
             secondaryButtonColor?: string | null;
@@ -1416,6 +1461,11 @@ export namespace ConsentSettingListResponse {
              * CSS color for secondary button background on hover.
              */
             secondaryButtonHoverBg?: string | null;
+
+            /**
+             * CSS color for the secondary button border on hover.
+             */
+            secondaryButtonHoverBorderColor?: string | null;
 
             /**
              * CSS color for secondary button text on hover.
@@ -2056,6 +2106,11 @@ export namespace ConsentSettingCreateResponse {
         buttonBorderRadius?: string | null;
 
         /**
+         * CSS length for button borders.
+         */
+        buttonBorderWidth?: string | null;
+
+        /**
          * CSS color for the per-category block background in the preferences modal.
          */
         cookieCategoryBlockBg?: string | null;
@@ -2101,6 +2156,11 @@ export namespace ConsentSettingCreateResponse {
         primaryButtonBg?: string | null;
 
         /**
+         * CSS color for the primary button border.
+         */
+        primaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for primary button text.
          */
         primaryButtonColor?: string | null;
@@ -2109,6 +2169,11 @@ export namespace ConsentSettingCreateResponse {
          * CSS color for the primary button background on hover.
          */
         primaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the primary button border on hover.
+         */
+        primaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for primary button text on hover.
@@ -2126,6 +2191,11 @@ export namespace ConsentSettingCreateResponse {
         secondaryButtonBg?: string | null;
 
         /**
+         * CSS color for the secondary button border.
+         */
+        secondaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for secondary button text.
          */
         secondaryButtonColor?: string | null;
@@ -2134,6 +2204,11 @@ export namespace ConsentSettingCreateResponse {
          * CSS color for secondary button background on hover.
          */
         secondaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the secondary button border on hover.
+         */
+        secondaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for secondary button text on hover.
@@ -2643,6 +2718,11 @@ export namespace ConsentSettingCreateResponse {
           buttonBorderRadius?: string | null;
 
           /**
+           * CSS length for button borders.
+           */
+          buttonBorderWidth?: string | null;
+
+          /**
            * CSS color for the per-category block background in the preferences modal.
            */
           cookieCategoryBlockBg?: string | null;
@@ -2688,6 +2768,11 @@ export namespace ConsentSettingCreateResponse {
           primaryButtonBg?: string | null;
 
           /**
+           * CSS color for the primary button border.
+           */
+          primaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for primary button text.
            */
           primaryButtonColor?: string | null;
@@ -2696,6 +2781,11 @@ export namespace ConsentSettingCreateResponse {
            * CSS color for the primary button background on hover.
            */
           primaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the primary button border on hover.
+           */
+          primaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for primary button text on hover.
@@ -2713,6 +2803,11 @@ export namespace ConsentSettingCreateResponse {
           secondaryButtonBg?: string | null;
 
           /**
+           * CSS color for the secondary button border.
+           */
+          secondaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for secondary button text.
            */
           secondaryButtonColor?: string | null;
@@ -2721,6 +2816,11 @@ export namespace ConsentSettingCreateResponse {
            * CSS color for secondary button background on hover.
            */
           secondaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the secondary button border on hover.
+           */
+          secondaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for secondary button text on hover.
@@ -3360,6 +3460,11 @@ export namespace ConsentSettingRetrieveResponse {
         buttonBorderRadius?: string | null;
 
         /**
+         * CSS length for button borders.
+         */
+        buttonBorderWidth?: string | null;
+
+        /**
          * CSS color for the per-category block background in the preferences modal.
          */
         cookieCategoryBlockBg?: string | null;
@@ -3405,6 +3510,11 @@ export namespace ConsentSettingRetrieveResponse {
         primaryButtonBg?: string | null;
 
         /**
+         * CSS color for the primary button border.
+         */
+        primaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for primary button text.
          */
         primaryButtonColor?: string | null;
@@ -3413,6 +3523,11 @@ export namespace ConsentSettingRetrieveResponse {
          * CSS color for the primary button background on hover.
          */
         primaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the primary button border on hover.
+         */
+        primaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for primary button text on hover.
@@ -3430,6 +3545,11 @@ export namespace ConsentSettingRetrieveResponse {
         secondaryButtonBg?: string | null;
 
         /**
+         * CSS color for the secondary button border.
+         */
+        secondaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for secondary button text.
          */
         secondaryButtonColor?: string | null;
@@ -3438,6 +3558,11 @@ export namespace ConsentSettingRetrieveResponse {
          * CSS color for secondary button background on hover.
          */
         secondaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the secondary button border on hover.
+         */
+        secondaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for secondary button text on hover.
@@ -3947,6 +4072,11 @@ export namespace ConsentSettingRetrieveResponse {
           buttonBorderRadius?: string | null;
 
           /**
+           * CSS length for button borders.
+           */
+          buttonBorderWidth?: string | null;
+
+          /**
            * CSS color for the per-category block background in the preferences modal.
            */
           cookieCategoryBlockBg?: string | null;
@@ -3992,6 +4122,11 @@ export namespace ConsentSettingRetrieveResponse {
           primaryButtonBg?: string | null;
 
           /**
+           * CSS color for the primary button border.
+           */
+          primaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for primary button text.
            */
           primaryButtonColor?: string | null;
@@ -4000,6 +4135,11 @@ export namespace ConsentSettingRetrieveResponse {
            * CSS color for the primary button background on hover.
            */
           primaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the primary button border on hover.
+           */
+          primaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for primary button text on hover.
@@ -4017,6 +4157,11 @@ export namespace ConsentSettingRetrieveResponse {
           secondaryButtonBg?: string | null;
 
           /**
+           * CSS color for the secondary button border.
+           */
+          secondaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for secondary button text.
            */
           secondaryButtonColor?: string | null;
@@ -4025,6 +4170,11 @@ export namespace ConsentSettingRetrieveResponse {
            * CSS color for secondary button background on hover.
            */
           secondaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the secondary button border on hover.
+           */
+          secondaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for secondary button text on hover.
@@ -4664,6 +4814,11 @@ export namespace ConsentSettingReplaceResponse {
         buttonBorderRadius?: string | null;
 
         /**
+         * CSS length for button borders.
+         */
+        buttonBorderWidth?: string | null;
+
+        /**
          * CSS color for the per-category block background in the preferences modal.
          */
         cookieCategoryBlockBg?: string | null;
@@ -4709,6 +4864,11 @@ export namespace ConsentSettingReplaceResponse {
         primaryButtonBg?: string | null;
 
         /**
+         * CSS color for the primary button border.
+         */
+        primaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for primary button text.
          */
         primaryButtonColor?: string | null;
@@ -4717,6 +4877,11 @@ export namespace ConsentSettingReplaceResponse {
          * CSS color for the primary button background on hover.
          */
         primaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the primary button border on hover.
+         */
+        primaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for primary button text on hover.
@@ -4734,6 +4899,11 @@ export namespace ConsentSettingReplaceResponse {
         secondaryButtonBg?: string | null;
 
         /**
+         * CSS color for the secondary button border.
+         */
+        secondaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for secondary button text.
          */
         secondaryButtonColor?: string | null;
@@ -4742,6 +4912,11 @@ export namespace ConsentSettingReplaceResponse {
          * CSS color for secondary button background on hover.
          */
         secondaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the secondary button border on hover.
+         */
+        secondaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for secondary button text on hover.
@@ -5251,6 +5426,11 @@ export namespace ConsentSettingReplaceResponse {
           buttonBorderRadius?: string | null;
 
           /**
+           * CSS length for button borders.
+           */
+          buttonBorderWidth?: string | null;
+
+          /**
            * CSS color for the per-category block background in the preferences modal.
            */
           cookieCategoryBlockBg?: string | null;
@@ -5296,6 +5476,11 @@ export namespace ConsentSettingReplaceResponse {
           primaryButtonBg?: string | null;
 
           /**
+           * CSS color for the primary button border.
+           */
+          primaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for primary button text.
            */
           primaryButtonColor?: string | null;
@@ -5304,6 +5489,11 @@ export namespace ConsentSettingReplaceResponse {
            * CSS color for the primary button background on hover.
            */
           primaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the primary button border on hover.
+           */
+          primaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for primary button text on hover.
@@ -5321,6 +5511,11 @@ export namespace ConsentSettingReplaceResponse {
           secondaryButtonBg?: string | null;
 
           /**
+           * CSS color for the secondary button border.
+           */
+          secondaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for secondary button text.
            */
           secondaryButtonColor?: string | null;
@@ -5329,6 +5524,11 @@ export namespace ConsentSettingReplaceResponse {
            * CSS color for secondary button background on hover.
            */
           secondaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the secondary button border on hover.
+           */
+          secondaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for secondary button text on hover.
@@ -5968,6 +6168,11 @@ export namespace ConsentSettingUpdateResponse {
         buttonBorderRadius?: string | null;
 
         /**
+         * CSS length for button borders.
+         */
+        buttonBorderWidth?: string | null;
+
+        /**
          * CSS color for the per-category block background in the preferences modal.
          */
         cookieCategoryBlockBg?: string | null;
@@ -6013,6 +6218,11 @@ export namespace ConsentSettingUpdateResponse {
         primaryButtonBg?: string | null;
 
         /**
+         * CSS color for the primary button border.
+         */
+        primaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for primary button text.
          */
         primaryButtonColor?: string | null;
@@ -6021,6 +6231,11 @@ export namespace ConsentSettingUpdateResponse {
          * CSS color for the primary button background on hover.
          */
         primaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the primary button border on hover.
+         */
+        primaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for primary button text on hover.
@@ -6038,6 +6253,11 @@ export namespace ConsentSettingUpdateResponse {
         secondaryButtonBg?: string | null;
 
         /**
+         * CSS color for the secondary button border.
+         */
+        secondaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for secondary button text.
          */
         secondaryButtonColor?: string | null;
@@ -6046,6 +6266,11 @@ export namespace ConsentSettingUpdateResponse {
          * CSS color for secondary button background on hover.
          */
         secondaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the secondary button border on hover.
+         */
+        secondaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for secondary button text on hover.
@@ -6555,6 +6780,11 @@ export namespace ConsentSettingUpdateResponse {
           buttonBorderRadius?: string | null;
 
           /**
+           * CSS length for button borders.
+           */
+          buttonBorderWidth?: string | null;
+
+          /**
            * CSS color for the per-category block background in the preferences modal.
            */
           cookieCategoryBlockBg?: string | null;
@@ -6600,6 +6830,11 @@ export namespace ConsentSettingUpdateResponse {
           primaryButtonBg?: string | null;
 
           /**
+           * CSS color for the primary button border.
+           */
+          primaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for primary button text.
            */
           primaryButtonColor?: string | null;
@@ -6608,6 +6843,11 @@ export namespace ConsentSettingUpdateResponse {
            * CSS color for the primary button background on hover.
            */
           primaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the primary button border on hover.
+           */
+          primaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for primary button text on hover.
@@ -6625,6 +6865,11 @@ export namespace ConsentSettingUpdateResponse {
           secondaryButtonBg?: string | null;
 
           /**
+           * CSS color for the secondary button border.
+           */
+          secondaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for secondary button text.
            */
           secondaryButtonColor?: string | null;
@@ -6633,6 +6878,11 @@ export namespace ConsentSettingUpdateResponse {
            * CSS color for secondary button background on hover.
            */
           secondaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the secondary button border on hover.
+           */
+          secondaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for secondary button text on hover.
@@ -7272,6 +7522,11 @@ export namespace ConsentSettingDeleteResponse {
         buttonBorderRadius?: string | null;
 
         /**
+         * CSS length for button borders.
+         */
+        buttonBorderWidth?: string | null;
+
+        /**
          * CSS color for the per-category block background in the preferences modal.
          */
         cookieCategoryBlockBg?: string | null;
@@ -7317,6 +7572,11 @@ export namespace ConsentSettingDeleteResponse {
         primaryButtonBg?: string | null;
 
         /**
+         * CSS color for the primary button border.
+         */
+        primaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for primary button text.
          */
         primaryButtonColor?: string | null;
@@ -7325,6 +7585,11 @@ export namespace ConsentSettingDeleteResponse {
          * CSS color for the primary button background on hover.
          */
         primaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the primary button border on hover.
+         */
+        primaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for primary button text on hover.
@@ -7342,6 +7607,11 @@ export namespace ConsentSettingDeleteResponse {
         secondaryButtonBg?: string | null;
 
         /**
+         * CSS color for the secondary button border.
+         */
+        secondaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for secondary button text.
          */
         secondaryButtonColor?: string | null;
@@ -7350,6 +7620,11 @@ export namespace ConsentSettingDeleteResponse {
          * CSS color for secondary button background on hover.
          */
         secondaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the secondary button border on hover.
+         */
+        secondaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for secondary button text on hover.
@@ -7859,6 +8134,11 @@ export namespace ConsentSettingDeleteResponse {
           buttonBorderRadius?: string | null;
 
           /**
+           * CSS length for button borders.
+           */
+          buttonBorderWidth?: string | null;
+
+          /**
            * CSS color for the per-category block background in the preferences modal.
            */
           cookieCategoryBlockBg?: string | null;
@@ -7904,6 +8184,11 @@ export namespace ConsentSettingDeleteResponse {
           primaryButtonBg?: string | null;
 
           /**
+           * CSS color for the primary button border.
+           */
+          primaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for primary button text.
            */
           primaryButtonColor?: string | null;
@@ -7912,6 +8197,11 @@ export namespace ConsentSettingDeleteResponse {
            * CSS color for the primary button background on hover.
            */
           primaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the primary button border on hover.
+           */
+          primaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for primary button text on hover.
@@ -7929,6 +8219,11 @@ export namespace ConsentSettingDeleteResponse {
           secondaryButtonBg?: string | null;
 
           /**
+           * CSS color for the secondary button border.
+           */
+          secondaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for secondary button text.
            */
           secondaryButtonColor?: string | null;
@@ -7937,6 +8232,11 @@ export namespace ConsentSettingDeleteResponse {
            * CSS color for secondary button background on hover.
            */
           secondaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the secondary button border on hover.
+           */
+          secondaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for secondary button text on hover.
@@ -8809,6 +9109,11 @@ export namespace ConsentSettingReplaceParams {
         buttonBorderRadius?: string | null;
 
         /**
+         * CSS length for button borders.
+         */
+        buttonBorderWidth?: string | null;
+
+        /**
          * CSS color for the per-category block background in the preferences modal.
          */
         cookieCategoryBlockBg?: string | null;
@@ -8854,6 +9159,11 @@ export namespace ConsentSettingReplaceParams {
         primaryButtonBg?: string | null;
 
         /**
+         * CSS color for the primary button border.
+         */
+        primaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for primary button text.
          */
         primaryButtonColor?: string | null;
@@ -8862,6 +9172,11 @@ export namespace ConsentSettingReplaceParams {
          * CSS color for the primary button background on hover.
          */
         primaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the primary button border on hover.
+         */
+        primaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for primary button text on hover.
@@ -8879,6 +9194,11 @@ export namespace ConsentSettingReplaceParams {
         secondaryButtonBg?: string | null;
 
         /**
+         * CSS color for the secondary button border.
+         */
+        secondaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for secondary button text.
          */
         secondaryButtonColor?: string | null;
@@ -8887,6 +9207,11 @@ export namespace ConsentSettingReplaceParams {
          * CSS color for secondary button background on hover.
          */
         secondaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the secondary button border on hover.
+         */
+        secondaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for secondary button text on hover.
@@ -9396,6 +9721,11 @@ export namespace ConsentSettingReplaceParams {
           buttonBorderRadius?: string | null;
 
           /**
+           * CSS length for button borders.
+           */
+          buttonBorderWidth?: string | null;
+
+          /**
            * CSS color for the per-category block background in the preferences modal.
            */
           cookieCategoryBlockBg?: string | null;
@@ -9441,6 +9771,11 @@ export namespace ConsentSettingReplaceParams {
           primaryButtonBg?: string | null;
 
           /**
+           * CSS color for the primary button border.
+           */
+          primaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for primary button text.
            */
           primaryButtonColor?: string | null;
@@ -9449,6 +9784,11 @@ export namespace ConsentSettingReplaceParams {
            * CSS color for the primary button background on hover.
            */
           primaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the primary button border on hover.
+           */
+          primaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for primary button text on hover.
@@ -9466,6 +9806,11 @@ export namespace ConsentSettingReplaceParams {
           secondaryButtonBg?: string | null;
 
           /**
+           * CSS color for the secondary button border.
+           */
+          secondaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for secondary button text.
            */
           secondaryButtonColor?: string | null;
@@ -9474,6 +9819,11 @@ export namespace ConsentSettingReplaceParams {
            * CSS color for secondary button background on hover.
            */
           secondaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the secondary button border on hover.
+           */
+          secondaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for secondary button text on hover.
@@ -10086,6 +10436,11 @@ export namespace ConsentSettingUpdateParams {
         buttonBorderRadius?: string | null;
 
         /**
+         * CSS length for button borders.
+         */
+        buttonBorderWidth?: string | null;
+
+        /**
          * CSS color for the per-category block background in the preferences modal.
          */
         cookieCategoryBlockBg?: string | null;
@@ -10131,6 +10486,11 @@ export namespace ConsentSettingUpdateParams {
         primaryButtonBg?: string | null;
 
         /**
+         * CSS color for the primary button border.
+         */
+        primaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for primary button text.
          */
         primaryButtonColor?: string | null;
@@ -10139,6 +10499,11 @@ export namespace ConsentSettingUpdateParams {
          * CSS color for the primary button background on hover.
          */
         primaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the primary button border on hover.
+         */
+        primaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for primary button text on hover.
@@ -10156,6 +10521,11 @@ export namespace ConsentSettingUpdateParams {
         secondaryButtonBg?: string | null;
 
         /**
+         * CSS color for the secondary button border.
+         */
+        secondaryButtonBorderColor?: string | null;
+
+        /**
          * CSS color for secondary button text.
          */
         secondaryButtonColor?: string | null;
@@ -10164,6 +10534,11 @@ export namespace ConsentSettingUpdateParams {
          * CSS color for secondary button background on hover.
          */
         secondaryButtonHoverBg?: string | null;
+
+        /**
+         * CSS color for the secondary button border on hover.
+         */
+        secondaryButtonHoverBorderColor?: string | null;
 
         /**
          * CSS color for secondary button text on hover.
@@ -10673,6 +11048,11 @@ export namespace ConsentSettingUpdateParams {
           buttonBorderRadius?: string | null;
 
           /**
+           * CSS length for button borders.
+           */
+          buttonBorderWidth?: string | null;
+
+          /**
            * CSS color for the per-category block background in the preferences modal.
            */
           cookieCategoryBlockBg?: string | null;
@@ -10718,6 +11098,11 @@ export namespace ConsentSettingUpdateParams {
           primaryButtonBg?: string | null;
 
           /**
+           * CSS color for the primary button border.
+           */
+          primaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for primary button text.
            */
           primaryButtonColor?: string | null;
@@ -10726,6 +11111,11 @@ export namespace ConsentSettingUpdateParams {
            * CSS color for the primary button background on hover.
            */
           primaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the primary button border on hover.
+           */
+          primaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for primary button text on hover.
@@ -10743,6 +11133,11 @@ export namespace ConsentSettingUpdateParams {
           secondaryButtonBg?: string | null;
 
           /**
+           * CSS color for the secondary button border.
+           */
+          secondaryButtonBorderColor?: string | null;
+
+          /**
            * CSS color for secondary button text.
            */
           secondaryButtonColor?: string | null;
@@ -10751,6 +11146,11 @@ export namespace ConsentSettingUpdateParams {
            * CSS color for secondary button background on hover.
            */
           secondaryButtonHoverBg?: string | null;
+
+          /**
+           * CSS color for the secondary button border on hover.
+           */
+          secondaryButtonHoverBorderColor?: string | null;
 
           /**
            * CSS color for secondary button text on hover.

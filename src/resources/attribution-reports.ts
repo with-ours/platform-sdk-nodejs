@@ -176,7 +176,7 @@ export interface AttributionReportListResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   reportContext: AttributionReportListResponse.ReportContext;
 
@@ -348,7 +348,7 @@ export namespace AttributionReportListResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -405,7 +405,7 @@ export interface AttributionReportCreateResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   reportContext: AttributionReportCreateResponse.ReportContext;
 
@@ -577,7 +577,7 @@ export namespace AttributionReportCreateResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -634,7 +634,7 @@ export interface AttributionReportRetrieveResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   reportContext: AttributionReportRetrieveResponse.ReportContext;
 
@@ -806,7 +806,7 @@ export namespace AttributionReportRetrieveResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -863,7 +863,7 @@ export interface AttributionReportUpdateResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   reportContext: AttributionReportUpdateResponse.ReportContext;
 
@@ -1035,7 +1035,7 @@ export namespace AttributionReportUpdateResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -1100,7 +1100,7 @@ export interface AttributionReportDuplicateResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   reportContext: AttributionReportDuplicateResponse.ReportContext;
 
@@ -1272,7 +1272,7 @@ export namespace AttributionReportDuplicateResponse {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -1317,9 +1317,16 @@ export interface AttributionReportPreviewResponse {
 
   counting: 'unique' | 'totals' | 'sessions';
 
+  /**
+   * First day with any recorded event, looking back to 31 days before the earliest
+   * requested date. Points and comparison numbers before it mean no data, not zero;
+   * null when no events were recorded.
+   */
+  dataFrom: string | null;
+
   from: string;
 
-  interval: 'day' | 'week';
+  interval: 'day' | 'week' | 'month';
 
   /**
    * True when more breakdown rows matched than the response returns; the total row
@@ -1862,7 +1869,7 @@ export interface AttributionReportCreateParams {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   reportContext: AttributionReportCreateParams.ReportContext;
 
@@ -2028,7 +2035,7 @@ export namespace AttributionReportCreateParams {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
@@ -2090,7 +2097,7 @@ export interface AttributionReportUpdateParams {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   reportContext?: AttributionReportUpdateParams.ReportContext;
 }
@@ -2251,7 +2258,7 @@ export namespace AttributionReportUpdateParams {
 
   /**
    * Default UTC date range: a preset or inclusive from/to calendar dates. Replaces
-   * the saved context on PATCH. Results cover at most 92 inclusive days.
+   * the saved context on PATCH. Results cover at most 366 inclusive days.
    */
   export interface ReportContext {
     dateRange: ReportContext.UnionMember0 | ReportContext.UnionMember1;
