@@ -28,6 +28,7 @@ describe('resource flags', () => {
           folder: '11111111-1111-4111-8111-111111111111',
           limit: 25,
           search: 'checkout',
+          sort: 'NAME_ASC',
           status: 'archived',
         },
         { path: '/_stainless_unknown_path' },
