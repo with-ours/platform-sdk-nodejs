@@ -259,8 +259,8 @@ export namespace DestinationListResponse {
 
     /**
      * Last-four previews for configured secrets with at least 12 printable ASCII
-     * characters. Encrypted values and values with whitespace have no hint; use
-     * `configuredSecretKeys` for state.
+     * characters. An encrypted secret saved before hints were recorded has none, nor
+     * does a value with whitespace; use `configuredSecretKeys` for state.
      */
     secretHints: Array<ResolvedValues.SecretHint>;
   }
@@ -437,8 +437,8 @@ export namespace DestinationCreateResponse {
 
     /**
      * Last-four previews for configured secrets with at least 12 printable ASCII
-     * characters. Encrypted values and values with whitespace have no hint; use
-     * `configuredSecretKeys` for state.
+     * characters. An encrypted secret saved before hints were recorded has none, nor
+     * does a value with whitespace; use `configuredSecretKeys` for state.
      */
     secretHints: Array<ResolvedValues.SecretHint>;
   }
@@ -615,8 +615,8 @@ export namespace DestinationRetrieveResponse {
 
     /**
      * Last-four previews for configured secrets with at least 12 printable ASCII
-     * characters. Encrypted values and values with whitespace have no hint; use
-     * `configuredSecretKeys` for state.
+     * characters. An encrypted secret saved before hints were recorded has none, nor
+     * does a value with whitespace; use `configuredSecretKeys` for state.
      */
     secretHints: Array<ResolvedValues.SecretHint>;
   }
@@ -793,8 +793,8 @@ export namespace DestinationUpdateResponse {
 
     /**
      * Last-four previews for configured secrets with at least 12 printable ASCII
-     * characters. Encrypted values and values with whitespace have no hint; use
-     * `configuredSecretKeys` for state.
+     * characters. An encrypted secret saved before hints were recorded has none, nor
+     * does a value with whitespace; use `configuredSecretKeys` for state.
      */
     secretHints: Array<ResolvedValues.SecretHint>;
   }
@@ -973,8 +973,8 @@ export namespace DestinationCloneResponse {
 
     /**
      * Last-four previews for configured secrets with at least 12 printable ASCII
-     * characters. Encrypted values and values with whitespace have no hint; use
-     * `configuredSecretKeys` for state.
+     * characters. An encrypted secret saved before hints were recorded has none, nor
+     * does a value with whitespace; use `configuredSecretKeys` for state.
      */
     secretHints: Array<ResolvedValues.SecretHint>;
   }
