@@ -12,8 +12,8 @@ export class ShortLinks extends APIResource {
    * Redirect Tracking sources and legacy links without a saved short-link design are
    * excluded. Supports cursor pagination and optional `status`, `nameContains`, and
    * `search` filters. Search matches names, destinations, and codes. Each entity
-   * bundles the destination URL, immutable code, path format, and QR/campaign
-   * design. Requires API-key scope or current OAuth user permission: source:list
+   * bundles the destination URL, code, path format, and QR/campaign design. Requires
+   * API-key scope or current OAuth user permission: source:list
    *
    * @example
    * ```ts
@@ -35,12 +35,13 @@ export class ShortLinks extends APIResource {
 
   /**
    * Create a short link (QR code / redirect) with its destination, campaign tags,
-   * and QR styling in a single call. The server atomically reserves an immutable
-   * compact code; `shortUrl` resolves as `/r/{pixel}` without tracking query
-   * parameters. All body fields are optional: send `{}` to create an unconfigured
-   * link and fill it in later with PATCH. A newly created short link only resolves
-   * at the edge once a version is published. Requires API-key scope or current OAuth
-   * user permission: source:create
+   * and QR styling in a single call. Send `code` to choose the public code, or omit
+   * it to get a generated one. All body fields are optional: send `{}` to create an
+   * unconfigured link and fill it in later with PATCH. A new short link redirects
+   * once it is published: send its id in `includeSources` to
+   * `POST /rest/v1/versions`, which publishes only that link and leaves other drafts
+   * alone. To create many links, use `POST /rest/v1/short-links/batch`. Requires
+   * API-key scope or current OAuth user permission: source:create
    *
    * @example
    * ```ts
@@ -55,10 +56,10 @@ export class ShortLinks extends APIResource {
   }
 
   /**
-   * Fetch a single short link by id, including its destination, immutable code,
-   * composed `shortUrl`, and QR/campaign design. Returns 404 when no short link
-   * matches the id or it belongs to a different account. Requires API-key scope or
-   * current OAuth user permission: source:view
+   * Fetch a single short link by id, including its destination, code, composed
+   * `shortUrl`, and QR/campaign design. Returns 404 when no short link matches the
+   * id or it belongs to a different account. Requires API-key scope or current OAuth
+   * user permission: source:view
    *
    * @example
    * ```ts
@@ -71,10 +72,12 @@ export class ShortLinks extends APIResource {
 
   /**
    * Partially update a short link. Only the fields you send are changed; omitted
-   * fields are unchanged. Send explicit `null` to clear `redirectUrl`. The `utm` and
-   * `qr` objects are replaced wholesale when sent. Returns the full short link
-   * entity after the update. Requires API-key scope or current OAuth user
-   * permission: source:update
+   * fields are unchanged. Send explicit `null` to clear `redirectUrl` or
+   * `expiresAt`. The `utm` and `qr` objects are replaced wholesale when sent. `code`
+   * can change only until the link is first published. Changes take effect after
+   * publishing: send the link id in `includeSources` to `POST /rest/v1/versions`.
+   * Returns the full short link entity after the update. Requires API-key scope or
+   * current OAuth user permission: source:update
    *
    * @example
    * ```ts
@@ -104,9 +107,32 @@ export class ShortLinks extends APIResource {
   }
 
   /**
+   * Create up to 200 short links in one call. Each link succeeds or fails on its
+   * own, so a 200 response can include failures: check `failedCount`, then read
+   * `error` on each result. A malformed link returns 400 and creates nothing. Give
+   * each link its own `code` if you may retry: a link that already exists then fails
+   * with `SHORT_LINK_CODE_TAKEN` instead of being created twice. New links redirect
+   * once published: send the created ids in `includeSources` to
+   * `POST /rest/v1/versions`, which publishes only those links and leaves other
+   * drafts alone. Requires API-key scope or current OAuth user permission:
+   * source:create
+   *
+   * @example
+   * ```ts
+   * const response = await client.shortLinks.batch({
+   *   links: [{}],
+   * });
+   * ```
+   */
+  batch(body: ShortLinkBatchParams, options?: RequestOptions): APIPromise<ShortLinkBatchResponse> {
+    return this._client.post('/rest/v1/short-links/batch', { body, ...options });
+  }
+
+  /**
    * Duplicate a short link with its campaign tags and QR styling. The copy starts
    * disabled with a new code. Requires permission to view the original and create a
-   * source. Requires API-key scope or current OAuth user permission: source:create
+   * source. Requires API-key scope or current OAuth user permission: source:create,
+   * source:view
    *
    * @example
    * ```ts
@@ -115,6 +141,29 @@ export class ShortLinks extends APIResource {
    */
   clone(id: string, options?: RequestOptions): APIPromise<ShortLinkCloneResponse> {
     return this._client.post(path`/rest/v1/short-links/${id}/clone`, options);
+  }
+
+  /**
+   * Aggregate click analytics across every short link that shares a campaign tag
+   * (`utm.campaign`), in the same shape as `GET /rest/v1/short-links/{id}/results`.
+   * A campaign with no clicks in the window returns zeros. Requires the
+   * `shortlink:reporting` scope. Requires API-key scope or current OAuth user
+   * permission: shortlink:reporting
+   *
+   * @example
+   * ```ts
+   * const response = await client.shortLinks.campaignResults({
+   *   campaign: 'spring_sale',
+   *   from: '2026-06-01',
+   *   to: '2026-06-30',
+   * });
+   * ```
+   */
+  campaignResults(
+    query: ShortLinkCampaignResultsParams,
+    options?: RequestOptions,
+  ): APIPromise<ShortLinkCampaignResultsResponse> {
+    return this._client.get('/rest/v1/short-links/campaign-results', { query, ...options });
   }
 
   /**
@@ -162,30 +211,32 @@ export interface ShortLinkListResponse {
    */
   forwardUtmToDestination: boolean;
 
+  /**
+   * Short link status. A disabled link does not redirect.
+   */
   status: 'Disabled' | 'Enabled';
 
   /**
-   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
-   * published.
+   * When the link stops redirecting, as an RFC 3339 timestamp. Changes take effect
+   * after publishing.
    */
   expiresAt?: string | null;
 
   /**
-   * Whether a user selected this code instead of using a generated code.
+   * Whether the code was chosen by a caller instead of generated.
    */
   hasCustomShortLinkCode?: boolean | null;
 
   /**
    * Whether this short link exists in the currently published version. An
-   * unpublished short link does not resolve at the edge.
+   * unpublished short link does not redirect.
    */
   isPublished?: boolean | null;
 
   name?: string | null;
 
   /**
-   * The immutable short code embedded in the public URL (`/r/{pixel}` for new
-   * links). Server-assigned.
+   * The short code in the public URL (`/r/{pixel}` for new links).
    */
   pixel?: string | null;
 
@@ -200,23 +251,23 @@ export interface ShortLinkListResponse {
   shortLinkCode?: string | null;
 
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   shortLinkDesign?: ShortLinkListResponse.ShortLinkDesign | null;
 
   /**
    * The public short-link URL that the QR encodes and callers share. New links use
-   * `/r/{pixel}`; tracked event and campaign defaults are stored server-side. Also
-   * resolves on branded custom domains configured for the account.
+   * `/r/{pixel}`. Also resolves on branded custom domains configured for the
+   * account.
    */
   shortUrl?: string | null;
 }
 
 export namespace ShortLinkListResponse {
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   export interface ShortLinkDesign {
     qr?: ShortLinkDesign.Qr | null;
@@ -232,18 +283,17 @@ export namespace ShortLinkListResponse {
       bgColor?: string | null;
 
       /**
-       * Finder (corner) dot shape: `square` or `dot`.
+       * Finder (corner) dot shape.
        */
       cornerDotStyle?: string | null;
 
       /**
-       * Finder (corner) square shape: `square`, `dot`, or `extra-rounded`.
+       * Finder (corner) square shape.
        */
       cornerSquareStyle?: string | null;
 
       /**
-       * Module shape: `square`, `rounded`, `dots`, `classy`, `classy-rounded`, or
-       * `extra-rounded`.
+       * Module shape.
        */
       dotStyle?: string | null;
 
@@ -253,7 +303,7 @@ export namespace ShortLinkListResponse {
       fgColor?: string | null;
 
       /**
-       * Download frame: `square`, `rounded`, or `circle`.
+       * Download frame.
        */
       frameShape?: string | null;
 
@@ -268,12 +318,12 @@ export namespace ShortLinkListResponse {
       logo?: string | null;
 
       /**
-       * Logo size as a fraction of the QR (0–0.4).
+       * Logo size as a fraction of the QR (0 to 0.4).
        */
       logoSizeRatio?: number | null;
 
       /**
-       * The selected preset theme id, for re-highlighting it in a UI.
+       * The selected preset theme id.
        */
       theme?: string | null;
 
@@ -312,7 +362,7 @@ export namespace ShortLinkListResponse {
 
     export interface Utm {
       /**
-       * The `utm_campaign` value appended to the tracked short-link URL.
+       * The `utm_campaign` value recorded for the link.
        */
       campaign?: string | null;
 
@@ -356,30 +406,32 @@ export interface ShortLinkCreateResponse {
    */
   forwardUtmToDestination: boolean;
 
+  /**
+   * Short link status. A disabled link does not redirect.
+   */
   status: 'Disabled' | 'Enabled';
 
   /**
-   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
-   * published.
+   * When the link stops redirecting, as an RFC 3339 timestamp. Changes take effect
+   * after publishing.
    */
   expiresAt?: string | null;
 
   /**
-   * Whether a user selected this code instead of using a generated code.
+   * Whether the code was chosen by a caller instead of generated.
    */
   hasCustomShortLinkCode?: boolean | null;
 
   /**
    * Whether this short link exists in the currently published version. An
-   * unpublished short link does not resolve at the edge.
+   * unpublished short link does not redirect.
    */
   isPublished?: boolean | null;
 
   name?: string | null;
 
   /**
-   * The immutable short code embedded in the public URL (`/r/{pixel}` for new
-   * links). Server-assigned.
+   * The short code in the public URL (`/r/{pixel}` for new links).
    */
   pixel?: string | null;
 
@@ -394,23 +446,23 @@ export interface ShortLinkCreateResponse {
   shortLinkCode?: string | null;
 
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   shortLinkDesign?: ShortLinkCreateResponse.ShortLinkDesign | null;
 
   /**
    * The public short-link URL that the QR encodes and callers share. New links use
-   * `/r/{pixel}`; tracked event and campaign defaults are stored server-side. Also
-   * resolves on branded custom domains configured for the account.
+   * `/r/{pixel}`. Also resolves on branded custom domains configured for the
+   * account.
    */
   shortUrl?: string | null;
 }
 
 export namespace ShortLinkCreateResponse {
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   export interface ShortLinkDesign {
     qr?: ShortLinkDesign.Qr | null;
@@ -426,18 +478,17 @@ export namespace ShortLinkCreateResponse {
       bgColor?: string | null;
 
       /**
-       * Finder (corner) dot shape: `square` or `dot`.
+       * Finder (corner) dot shape.
        */
       cornerDotStyle?: string | null;
 
       /**
-       * Finder (corner) square shape: `square`, `dot`, or `extra-rounded`.
+       * Finder (corner) square shape.
        */
       cornerSquareStyle?: string | null;
 
       /**
-       * Module shape: `square`, `rounded`, `dots`, `classy`, `classy-rounded`, or
-       * `extra-rounded`.
+       * Module shape.
        */
       dotStyle?: string | null;
 
@@ -447,7 +498,7 @@ export namespace ShortLinkCreateResponse {
       fgColor?: string | null;
 
       /**
-       * Download frame: `square`, `rounded`, or `circle`.
+       * Download frame.
        */
       frameShape?: string | null;
 
@@ -462,12 +513,12 @@ export namespace ShortLinkCreateResponse {
       logo?: string | null;
 
       /**
-       * Logo size as a fraction of the QR (0–0.4).
+       * Logo size as a fraction of the QR (0 to 0.4).
        */
       logoSizeRatio?: number | null;
 
       /**
-       * The selected preset theme id, for re-highlighting it in a UI.
+       * The selected preset theme id.
        */
       theme?: string | null;
 
@@ -506,7 +557,7 @@ export namespace ShortLinkCreateResponse {
 
     export interface Utm {
       /**
-       * The `utm_campaign` value appended to the tracked short-link URL.
+       * The `utm_campaign` value recorded for the link.
        */
       campaign?: string | null;
 
@@ -550,30 +601,32 @@ export interface ShortLinkRetrieveResponse {
    */
   forwardUtmToDestination: boolean;
 
+  /**
+   * Short link status. A disabled link does not redirect.
+   */
   status: 'Disabled' | 'Enabled';
 
   /**
-   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
-   * published.
+   * When the link stops redirecting, as an RFC 3339 timestamp. Changes take effect
+   * after publishing.
    */
   expiresAt?: string | null;
 
   /**
-   * Whether a user selected this code instead of using a generated code.
+   * Whether the code was chosen by a caller instead of generated.
    */
   hasCustomShortLinkCode?: boolean | null;
 
   /**
    * Whether this short link exists in the currently published version. An
-   * unpublished short link does not resolve at the edge.
+   * unpublished short link does not redirect.
    */
   isPublished?: boolean | null;
 
   name?: string | null;
 
   /**
-   * The immutable short code embedded in the public URL (`/r/{pixel}` for new
-   * links). Server-assigned.
+   * The short code in the public URL (`/r/{pixel}` for new links).
    */
   pixel?: string | null;
 
@@ -588,23 +641,23 @@ export interface ShortLinkRetrieveResponse {
   shortLinkCode?: string | null;
 
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   shortLinkDesign?: ShortLinkRetrieveResponse.ShortLinkDesign | null;
 
   /**
    * The public short-link URL that the QR encodes and callers share. New links use
-   * `/r/{pixel}`; tracked event and campaign defaults are stored server-side. Also
-   * resolves on branded custom domains configured for the account.
+   * `/r/{pixel}`. Also resolves on branded custom domains configured for the
+   * account.
    */
   shortUrl?: string | null;
 }
 
 export namespace ShortLinkRetrieveResponse {
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   export interface ShortLinkDesign {
     qr?: ShortLinkDesign.Qr | null;
@@ -620,18 +673,17 @@ export namespace ShortLinkRetrieveResponse {
       bgColor?: string | null;
 
       /**
-       * Finder (corner) dot shape: `square` or `dot`.
+       * Finder (corner) dot shape.
        */
       cornerDotStyle?: string | null;
 
       /**
-       * Finder (corner) square shape: `square`, `dot`, or `extra-rounded`.
+       * Finder (corner) square shape.
        */
       cornerSquareStyle?: string | null;
 
       /**
-       * Module shape: `square`, `rounded`, `dots`, `classy`, `classy-rounded`, or
-       * `extra-rounded`.
+       * Module shape.
        */
       dotStyle?: string | null;
 
@@ -641,7 +693,7 @@ export namespace ShortLinkRetrieveResponse {
       fgColor?: string | null;
 
       /**
-       * Download frame: `square`, `rounded`, or `circle`.
+       * Download frame.
        */
       frameShape?: string | null;
 
@@ -656,12 +708,12 @@ export namespace ShortLinkRetrieveResponse {
       logo?: string | null;
 
       /**
-       * Logo size as a fraction of the QR (0–0.4).
+       * Logo size as a fraction of the QR (0 to 0.4).
        */
       logoSizeRatio?: number | null;
 
       /**
-       * The selected preset theme id, for re-highlighting it in a UI.
+       * The selected preset theme id.
        */
       theme?: string | null;
 
@@ -700,7 +752,7 @@ export namespace ShortLinkRetrieveResponse {
 
     export interface Utm {
       /**
-       * The `utm_campaign` value appended to the tracked short-link URL.
+       * The `utm_campaign` value recorded for the link.
        */
       campaign?: string | null;
 
@@ -744,30 +796,32 @@ export interface ShortLinkUpdateResponse {
    */
   forwardUtmToDestination: boolean;
 
+  /**
+   * Short link status. A disabled link does not redirect.
+   */
   status: 'Disabled' | 'Enabled';
 
   /**
-   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
-   * published.
+   * When the link stops redirecting, as an RFC 3339 timestamp. Changes take effect
+   * after publishing.
    */
   expiresAt?: string | null;
 
   /**
-   * Whether a user selected this code instead of using a generated code.
+   * Whether the code was chosen by a caller instead of generated.
    */
   hasCustomShortLinkCode?: boolean | null;
 
   /**
    * Whether this short link exists in the currently published version. An
-   * unpublished short link does not resolve at the edge.
+   * unpublished short link does not redirect.
    */
   isPublished?: boolean | null;
 
   name?: string | null;
 
   /**
-   * The immutable short code embedded in the public URL (`/r/{pixel}` for new
-   * links). Server-assigned.
+   * The short code in the public URL (`/r/{pixel}` for new links).
    */
   pixel?: string | null;
 
@@ -782,23 +836,23 @@ export interface ShortLinkUpdateResponse {
   shortLinkCode?: string | null;
 
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   shortLinkDesign?: ShortLinkUpdateResponse.ShortLinkDesign | null;
 
   /**
    * The public short-link URL that the QR encodes and callers share. New links use
-   * `/r/{pixel}`; tracked event and campaign defaults are stored server-side. Also
-   * resolves on branded custom domains configured for the account.
+   * `/r/{pixel}`. Also resolves on branded custom domains configured for the
+   * account.
    */
   shortUrl?: string | null;
 }
 
 export namespace ShortLinkUpdateResponse {
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   export interface ShortLinkDesign {
     qr?: ShortLinkDesign.Qr | null;
@@ -814,18 +868,17 @@ export namespace ShortLinkUpdateResponse {
       bgColor?: string | null;
 
       /**
-       * Finder (corner) dot shape: `square` or `dot`.
+       * Finder (corner) dot shape.
        */
       cornerDotStyle?: string | null;
 
       /**
-       * Finder (corner) square shape: `square`, `dot`, or `extra-rounded`.
+       * Finder (corner) square shape.
        */
       cornerSquareStyle?: string | null;
 
       /**
-       * Module shape: `square`, `rounded`, `dots`, `classy`, `classy-rounded`, or
-       * `extra-rounded`.
+       * Module shape.
        */
       dotStyle?: string | null;
 
@@ -835,7 +888,7 @@ export namespace ShortLinkUpdateResponse {
       fgColor?: string | null;
 
       /**
-       * Download frame: `square`, `rounded`, or `circle`.
+       * Download frame.
        */
       frameShape?: string | null;
 
@@ -850,12 +903,12 @@ export namespace ShortLinkUpdateResponse {
       logo?: string | null;
 
       /**
-       * Logo size as a fraction of the QR (0–0.4).
+       * Logo size as a fraction of the QR (0 to 0.4).
        */
       logoSizeRatio?: number | null;
 
       /**
-       * The selected preset theme id, for re-highlighting it in a UI.
+       * The selected preset theme id.
        */
       theme?: string | null;
 
@@ -894,7 +947,7 @@ export namespace ShortLinkUpdateResponse {
 
     export interface Utm {
       /**
-       * The `utm_campaign` value appended to the tracked short-link URL.
+       * The `utm_campaign` value recorded for the link.
        */
       campaign?: string | null;
 
@@ -925,6 +978,82 @@ export interface ShortLinkDeleteResponse {
   deleted: true;
 }
 
+export interface ShortLinkBatchResponse {
+  /**
+   * How many links were created.
+   */
+  createdCount: number;
+
+  /**
+   * How many links were not created.
+   */
+  failedCount: number;
+
+  /**
+   * One result per submitted link, in the order sent.
+   */
+  results: Array<ShortLinkBatchResponse.Result>;
+}
+
+export namespace ShortLinkBatchResponse {
+  export interface Result {
+    /**
+     * Why the link was not created, or null.
+     */
+    error: Result.Error | null;
+
+    /**
+     * Position of this link in the submitted `links`, from 0.
+     */
+    index: number;
+
+    /**
+     * The created link, or null when it was not created.
+     */
+    link: Result.Link | null;
+  }
+
+  export namespace Result {
+    /**
+     * Why the link was not created, or null.
+     */
+    export interface Error {
+      /**
+       * Stable reason such as `SHORT_LINK_CODE_TAKEN`, or null.
+       */
+      code: string | null;
+
+      message: string;
+    }
+
+    /**
+     * The created link, or null when it was not created.
+     */
+    export interface Link {
+      id: string;
+
+      name?: string | null;
+
+      /**
+       * The destination URL this short link redirects to.
+       */
+      redirectUrl?: string | null;
+
+      /**
+       * The public code embedded in the short-link URL.
+       */
+      shortLinkCode?: string | null;
+
+      /**
+       * The public short-link URL that the QR encodes and callers share. New links use
+       * `/r/{pixel}`. Also resolves on branded custom domains configured for the
+       * account.
+       */
+      shortUrl?: string | null;
+    }
+  }
+}
+
 export interface ShortLinkCloneResponse {
   id: string;
 
@@ -942,30 +1071,32 @@ export interface ShortLinkCloneResponse {
    */
   forwardUtmToDestination: boolean;
 
+  /**
+   * Short link status. A disabled link does not redirect.
+   */
   status: 'Disabled' | 'Enabled';
 
   /**
-   * Optional RFC-3339 expiry instant. Expiry changes take effect after the source is
-   * published.
+   * When the link stops redirecting, as an RFC 3339 timestamp. Changes take effect
+   * after publishing.
    */
   expiresAt?: string | null;
 
   /**
-   * Whether a user selected this code instead of using a generated code.
+   * Whether the code was chosen by a caller instead of generated.
    */
   hasCustomShortLinkCode?: boolean | null;
 
   /**
    * Whether this short link exists in the currently published version. An
-   * unpublished short link does not resolve at the edge.
+   * unpublished short link does not redirect.
    */
   isPublished?: boolean | null;
 
   name?: string | null;
 
   /**
-   * The immutable short code embedded in the public URL (`/r/{pixel}` for new
-   * links). Server-assigned.
+   * The short code in the public URL (`/r/{pixel}` for new links).
    */
   pixel?: string | null;
 
@@ -980,23 +1111,23 @@ export interface ShortLinkCloneResponse {
   shortLinkCode?: string | null;
 
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   shortLinkDesign?: ShortLinkCloneResponse.ShortLinkDesign | null;
 
   /**
    * The public short-link URL that the QR encodes and callers share. New links use
-   * `/r/{pixel}`; tracked event and campaign defaults are stored server-side. Also
-   * resolves on branded custom domains configured for the account.
+   * `/r/{pixel}`. Also resolves on branded custom domains configured for the
+   * account.
    */
   shortUrl?: string | null;
 }
 
 export namespace ShortLinkCloneResponse {
   /**
-   * QR styling + campaign tags. New links include an empty design; legacy redirects
-   * may return null.
+   * QR styling and campaign tags. New links include an empty design; legacy
+   * redirects may return null.
    */
   export interface ShortLinkDesign {
     qr?: ShortLinkDesign.Qr | null;
@@ -1012,18 +1143,17 @@ export namespace ShortLinkCloneResponse {
       bgColor?: string | null;
 
       /**
-       * Finder (corner) dot shape: `square` or `dot`.
+       * Finder (corner) dot shape.
        */
       cornerDotStyle?: string | null;
 
       /**
-       * Finder (corner) square shape: `square`, `dot`, or `extra-rounded`.
+       * Finder (corner) square shape.
        */
       cornerSquareStyle?: string | null;
 
       /**
-       * Module shape: `square`, `rounded`, `dots`, `classy`, `classy-rounded`, or
-       * `extra-rounded`.
+       * Module shape.
        */
       dotStyle?: string | null;
 
@@ -1033,7 +1163,7 @@ export namespace ShortLinkCloneResponse {
       fgColor?: string | null;
 
       /**
-       * Download frame: `square`, `rounded`, or `circle`.
+       * Download frame.
        */
       frameShape?: string | null;
 
@@ -1048,12 +1178,12 @@ export namespace ShortLinkCloneResponse {
       logo?: string | null;
 
       /**
-       * Logo size as a fraction of the QR (0–0.4).
+       * Logo size as a fraction of the QR (0 to 0.4).
        */
       logoSizeRatio?: number | null;
 
       /**
-       * The selected preset theme id, for re-highlighting it in a UI.
+       * The selected preset theme id.
        */
       theme?: string | null;
 
@@ -1092,7 +1222,7 @@ export namespace ShortLinkCloneResponse {
 
     export interface Utm {
       /**
-       * The `utm_campaign` value appended to the tracked short-link URL.
+       * The `utm_campaign` value recorded for the link.
        */
       campaign?: string | null;
 
@@ -1116,6 +1246,54 @@ export namespace ShortLinkCloneResponse {
        */
       term?: string | null;
     }
+  }
+}
+
+export interface ShortLinkCampaignResultsResponse {
+  devices: Array<ShortLinkCampaignResultsResponse.Device>;
+
+  geoByCity: Array<ShortLinkCampaignResultsResponse.GeoByCity>;
+
+  geoByCountry: Array<ShortLinkCampaignResultsResponse.GeoByCountry>;
+
+  timeSeries: Array<ShortLinkCampaignResultsResponse.TimeSeries>;
+
+  totalClicks: number;
+
+  uniqueClicks: number;
+}
+
+export namespace ShortLinkCampaignResultsResponse {
+  export interface Device {
+    clicks: number;
+
+    name: string;
+
+    uniqueClicks: number;
+  }
+
+  export interface GeoByCity {
+    clicks: number;
+
+    name: string;
+
+    uniqueClicks: number;
+  }
+
+  export interface GeoByCountry {
+    clicks: number;
+
+    name: string;
+
+    uniqueClicks: number;
+  }
+
+  export interface TimeSeries {
+    clicks: number;
+
+    period: string;
+
+    uniqueClicks: number;
   }
 }
 
@@ -1187,7 +1365,9 @@ export interface ShortLinkListParams extends CursorParams {
 
 export interface ShortLinkCreateParams {
   /**
-   * Optional custom code in the shared public short-link namespace.
+   * Custom code for the public URL: 3 to 50 lowercase letters, numbers, and single
+   * hyphens. Codes are shared by every account, so one may already be taken. Omit to
+   * get a generated code.
    */
   code?: string | null;
 
@@ -1198,7 +1378,7 @@ export interface ShortLinkCreateParams {
   forwardUtmToDestination?: boolean;
 
   /**
-   * Human-readable name. Also sent as the tracked event name on every click/scan.
+   * Human-readable name. Also sent as the tracked event name on every click or scan.
    */
   name?: string | null;
 
@@ -1208,12 +1388,12 @@ export interface ShortLinkCreateParams {
   qr?: ShortLinkCreateParams.Qr | null;
 
   /**
-   * Destination URL the short link redirects to. Must be a valid URL.
+   * Destination URL the short link redirects to. Must be an http or https URL.
    */
   redirectUrl?: string | null;
 
   /**
-   * Campaign / UTM tags appended to the tracked short-link URL.
+   * Campaign (UTM) tags recorded when the link is opened.
    */
   utm?: ShortLinkCreateParams.Utm | null;
 }
@@ -1269,7 +1449,7 @@ export namespace ShortLinkCreateParams {
     logoSizeRatio?: number | null;
 
     /**
-     * The selected preset theme id, for re-highlighting it in a UI.
+     * The selected preset theme id.
      */
     theme?: string | null;
 
@@ -1307,11 +1487,11 @@ export namespace ShortLinkCreateParams {
   }
 
   /**
-   * Campaign / UTM tags appended to the tracked short-link URL.
+   * Campaign (UTM) tags recorded when the link is opened.
    */
   export interface Utm {
     /**
-     * The `utm_campaign` value appended to the tracked short-link URL.
+     * The `utm_campaign` value recorded for the link.
      */
     campaign?: string | null;
 
@@ -1338,10 +1518,17 @@ export namespace ShortLinkCreateParams {
 }
 
 export interface ShortLinkUpdateParams {
+  /**
+   * Replace the code of a link that has never been published. Once published,
+   * changing it returns 409. Custom code for the public URL: 3 to 50 lowercase
+   * letters, numbers, and single hyphens. Codes are shared by every account, so one
+   * may already be taken. Omit to get a generated code.
+   */
   code?: string | null;
 
   /**
-   * Optional RFC-3339 expiry instant. Send `null` to clear it.
+   * When the link stops redirecting, as an RFC 3339 timestamp with an offset, for
+   * example `2027-06-01T12:00:00Z`. Send `null` to clear it.
    */
   expiresAt?: string | null;
 
@@ -1351,26 +1538,38 @@ export interface ShortLinkUpdateParams {
    */
   forwardUtmToDestination?: boolean;
 
+  /**
+   * Updated human-readable name.
+   */
   name?: string | null;
 
+  /**
+   * QR code visual styling. Replaced as a whole when sent; send `null` to clear.
+   */
   qr?: ShortLinkUpdateParams.Qr | null;
 
   /**
-   * Destination URL the short link redirects to. Must be a valid URL. Send `null` to
-   * clear it.
+   * Destination URL the short link redirects to. Must be an http or https URL. Send
+   * `null` to clear it.
    */
   redirectUrl?: string | null;
 
   /**
-   * Whether the short link resolves at the edge. Send `Enabled` or `Disabled`;
-   * `null` is rejected since storage cannot represent it.
+   * Whether the short link redirects. Omit to leave it unchanged; `null` is
+   * rejected.
    */
-  status?: 'Disabled' | 'Enabled' | null;
+  status?: 'Disabled' | 'Enabled';
 
+  /**
+   * Campaign (UTM) tags. Replaced as a whole when sent; send `null` to clear.
+   */
   utm?: ShortLinkUpdateParams.Utm | null;
 }
 
 export namespace ShortLinkUpdateParams {
+  /**
+   * QR code visual styling. Replaced as a whole when sent; send `null` to clear.
+   */
   export interface Qr {
     /**
      * Background color.
@@ -1418,7 +1617,7 @@ export namespace ShortLinkUpdateParams {
     logoSizeRatio?: number | null;
 
     /**
-     * The selected preset theme id, for re-highlighting it in a UI.
+     * The selected preset theme id.
      */
     theme?: string | null;
 
@@ -1455,9 +1654,12 @@ export namespace ShortLinkUpdateParams {
     }
   }
 
+  /**
+   * Campaign (UTM) tags. Replaced as a whole when sent; send `null` to clear.
+   */
   export interface Utm {
     /**
-     * The `utm_campaign` value appended to the tracked short-link URL.
+     * The `utm_campaign` value recorded for the link.
      */
     campaign?: string | null;
 
@@ -1483,14 +1685,207 @@ export namespace ShortLinkUpdateParams {
   }
 }
 
-export interface ShortLinkResultsParams {
+export interface ShortLinkBatchParams {
   /**
-   * Inclusive lower bound of the report window, a UTC calendar day in `YYYY-MM-DD`.
+   * The links to create, 1 to 200. Each takes the same fields as a single create.
+   */
+  links: Array<ShortLinkBatchParams.Link>;
+}
+
+export namespace ShortLinkBatchParams {
+  export interface Link {
+    /**
+     * Custom code for the public URL: 3 to 50 lowercase letters, numbers, and single
+     * hyphens. Codes are shared by every account, so one may already be taken. Omit to
+     * get a generated code.
+     */
+    code?: string | null;
+
+    /**
+     * When enabled, add saved published design campaign tags to the destination after
+     * publishing. Defaults to true when omitted; null is rejected.
+     */
+    forwardUtmToDestination?: boolean;
+
+    /**
+     * Human-readable name. Also sent as the tracked event name on every click or scan.
+     */
+    name?: string | null;
+
+    /**
+     * QR code visual styling.
+     */
+    qr?: Link.Qr | null;
+
+    /**
+     * Destination URL the short link redirects to. Must be an http or https URL.
+     */
+    redirectUrl?: string | null;
+
+    /**
+     * Campaign (UTM) tags recorded when the link is opened.
+     */
+    utm?: Link.Utm | null;
+  }
+
+  export namespace Link {
+    /**
+     * QR code visual styling.
+     */
+    export interface Qr {
+      /**
+       * Background color.
+       */
+      bgColor?: string | null;
+
+      /**
+       * Finder (corner) dot shape.
+       */
+      cornerDotStyle?: 'square' | 'dot' | null;
+
+      /**
+       * Finder (corner) square shape.
+       */
+      cornerSquareStyle?: 'square' | 'dot' | 'extra-rounded' | null;
+
+      /**
+       * Module shape.
+       */
+      dotStyle?: 'square' | 'rounded' | 'dots' | 'classy' | 'classy-rounded' | 'extra-rounded' | null;
+
+      /**
+       * Foreground (module) color.
+       */
+      fgColor?: string | null;
+
+      /**
+       * Download frame.
+       */
+      frameShape?: 'square' | 'rounded' | 'circle' | null;
+
+      /**
+       * A two-stop gradient fill for the QR modules.
+       */
+      gradient?: Qr.Gradient | null;
+
+      /**
+       * Base64 data URL of a centered logo overlay.
+       */
+      logo?: string | null;
+
+      /**
+       * Logo size as a fraction of the QR.
+       */
+      logoSizeRatio?: number | null;
+
+      /**
+       * The selected preset theme id.
+       */
+      theme?: string | null;
+
+      /**
+       * When true, the background is exported transparent.
+       */
+      transparentBackground?: boolean | null;
+    }
+
+    export namespace Qr {
+      /**
+       * A two-stop gradient fill for the QR modules.
+       */
+      export interface Gradient {
+        /**
+         * Gradient end color.
+         */
+        endColor: string;
+
+        /**
+         * Gradient start color.
+         */
+        startColor: string;
+
+        /**
+         * Gradient type.
+         */
+        type: 'linear' | 'radial';
+
+        /**
+         * Rotation in radians (linear gradients only).
+         */
+        rotation?: number | null;
+      }
+    }
+
+    /**
+     * Campaign (UTM) tags recorded when the link is opened.
+     */
+    export interface Utm {
+      /**
+       * The `utm_campaign` value recorded for the link.
+       */
+      campaign?: string | null;
+
+      /**
+       * The `utm_content` value.
+       */
+      content?: string | null;
+
+      /**
+       * The `utm_medium` value.
+       */
+      medium?: string | null;
+
+      /**
+       * The `utm_source` value.
+       */
+      source?: string | null;
+
+      /**
+       * The `utm_term` value.
+       */
+      term?: string | null;
+    }
+  }
+}
+
+export interface ShortLinkCampaignResultsParams {
+  /**
+   * The campaign tag (`utm.campaign`) the links share. Matches the whole value and
+   * is case-sensitive.
+   */
+  campaign: string;
+
+  /**
+   * First day of the report, a UTC calendar day in `YYYY-MM-DD`.
    */
   from: string;
 
   /**
-   * Inclusive upper bound of the report window, a UTC calendar day in `YYYY-MM-DD`.
+   * Last day of the report, a UTC calendar day in `YYYY-MM-DD`. The window can span
+   * up to 92 days, or 31 with hourly buckets.
+   */
+  to: string;
+
+  /**
+   * Exclude bot traffic from the counts. Defaults to `true`.
+   */
+  excludeBots?: boolean;
+
+  /**
+   * Time-series bucket size. Defaults to `DAILY`.
+   */
+  granularity?: 'DAILY' | 'HOURLY';
+}
+
+export interface ShortLinkResultsParams {
+  /**
+   * First day of the report, a UTC calendar day in `YYYY-MM-DD`.
+   */
+  from: string;
+
+  /**
+   * Last day of the report, a UTC calendar day in `YYYY-MM-DD`. The window can span
+   * up to 92 days, or 31 with hourly buckets.
    */
   to: string;
 
@@ -1512,12 +1907,16 @@ export declare namespace ShortLinks {
     type ShortLinkRetrieveResponse as ShortLinkRetrieveResponse,
     type ShortLinkUpdateResponse as ShortLinkUpdateResponse,
     type ShortLinkDeleteResponse as ShortLinkDeleteResponse,
+    type ShortLinkBatchResponse as ShortLinkBatchResponse,
     type ShortLinkCloneResponse as ShortLinkCloneResponse,
+    type ShortLinkCampaignResultsResponse as ShortLinkCampaignResultsResponse,
     type ShortLinkResultsResponse as ShortLinkResultsResponse,
     type ShortLinkListResponsesCursor as ShortLinkListResponsesCursor,
     type ShortLinkListParams as ShortLinkListParams,
     type ShortLinkCreateParams as ShortLinkCreateParams,
     type ShortLinkUpdateParams as ShortLinkUpdateParams,
+    type ShortLinkBatchParams as ShortLinkBatchParams,
+    type ShortLinkCampaignResultsParams as ShortLinkCampaignResultsParams,
     type ShortLinkResultsParams as ShortLinkResultsParams,
   };
 }

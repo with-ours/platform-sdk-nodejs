@@ -90,6 +90,19 @@ import {
   AudienceConversionReports,
 } from './resources/audience-conversion-reports';
 import {
+  AudienceCreateParams,
+  AudienceCreateResponse,
+  AudienceDeleteResponse,
+  AudienceDuplicateResponse,
+  AudienceListParams,
+  AudienceListResponse,
+  AudienceListResponsesCursor,
+  AudienceRetrieveResponse,
+  AudienceUpdateParams,
+  AudienceUpdateResponse,
+  Audiences,
+} from './resources/audiences';
+import {
   ConsentAnalytics,
   ConsentAnalyticsListParams,
   ConsentAnalyticsListResponse,
@@ -467,6 +480,10 @@ import {
   SessionReplays,
 } from './resources/session-replays';
 import {
+  ShortLinkBatchParams,
+  ShortLinkBatchResponse,
+  ShortLinkCampaignResultsParams,
+  ShortLinkCampaignResultsResponse,
   ShortLinkCloneResponse,
   ShortLinkCreateParams,
   ShortLinkCreateResponse,
@@ -1531,6 +1548,7 @@ export class OursPrivacyPlatform {
   insights: API.Insights = new API.Insights(this);
   journeyFlows: API.JourneyFlows = new API.JourneyFlows(this);
   surveys: API.Surveys = new API.Surveys(this);
+  audiences: API.Audiences = new API.Audiences(this);
   testEvents: API.TestEvents = new API.TestEvents(this);
   issues: API.Issues = new API.Issues(this);
   dataDeletions: API.DataDeletions = new API.DataDeletions(this);
@@ -1584,6 +1602,7 @@ OursPrivacyPlatform.VisitorProfiles = VisitorProfiles;
 OursPrivacyPlatform.Insights = Insights;
 OursPrivacyPlatform.JourneyFlows = JourneyFlows;
 OursPrivacyPlatform.Surveys = Surveys;
+OursPrivacyPlatform.Audiences = Audiences;
 OursPrivacyPlatform.TestEvents = TestEvents;
 OursPrivacyPlatform.Issues = Issues;
 OursPrivacyPlatform.DataDeletions = DataDeletions;
@@ -1868,12 +1887,16 @@ export declare namespace OursPrivacyPlatform {
     type ShortLinkRetrieveResponse as ShortLinkRetrieveResponse,
     type ShortLinkUpdateResponse as ShortLinkUpdateResponse,
     type ShortLinkDeleteResponse as ShortLinkDeleteResponse,
+    type ShortLinkBatchResponse as ShortLinkBatchResponse,
     type ShortLinkCloneResponse as ShortLinkCloneResponse,
+    type ShortLinkCampaignResultsResponse as ShortLinkCampaignResultsResponse,
     type ShortLinkResultsResponse as ShortLinkResultsResponse,
     type ShortLinkListResponsesCursor as ShortLinkListResponsesCursor,
     type ShortLinkListParams as ShortLinkListParams,
     type ShortLinkCreateParams as ShortLinkCreateParams,
     type ShortLinkUpdateParams as ShortLinkUpdateParams,
+    type ShortLinkBatchParams as ShortLinkBatchParams,
+    type ShortLinkCampaignResultsParams as ShortLinkCampaignResultsParams,
     type ShortLinkResultsParams as ShortLinkResultsParams,
   };
 
@@ -2320,6 +2343,20 @@ export declare namespace OursPrivacyPlatform {
     type SurveyCloseParams as SurveyCloseParams,
     type SurveySummaryParams as SurveySummaryParams,
     type SurveyResultsParams as SurveyResultsParams,
+  };
+
+  export {
+    Audiences as Audiences,
+    type AudienceListResponse as AudienceListResponse,
+    type AudienceCreateResponse as AudienceCreateResponse,
+    type AudienceRetrieveResponse as AudienceRetrieveResponse,
+    type AudienceUpdateResponse as AudienceUpdateResponse,
+    type AudienceDeleteResponse as AudienceDeleteResponse,
+    type AudienceDuplicateResponse as AudienceDuplicateResponse,
+    type AudienceListResponsesCursor as AudienceListResponsesCursor,
+    type AudienceListParams as AudienceListParams,
+    type AudienceCreateParams as AudienceCreateParams,
+    type AudienceUpdateParams as AudienceUpdateParams,
   };
 
   export {

@@ -41,9 +41,10 @@ export class PersonalizationProperties extends APIResource {
 
   /**
    * Create a personalization property on an experiment settings record. The new rule
-   * is published automatically and starts accumulating from the next matching event
-   * — no separate publish call is needed. `propertyKey` must be unique within the
-   * parent record. Requires API-key scope or current OAuth user permission:
+   * is published automatically with its experiment settings, leaving other
+   * unpublished changes in draft, and starts accumulating from the next matching
+   * event — no separate publish call is needed. `propertyKey` must be unique within
+   * the parent record. Requires API-key scope or current OAuth user permission:
    * experimentSettings:update
    *
    * @example

@@ -119,6 +119,55 @@ describe('resource shortLinks', () => {
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
+  test('batch: only required params', async () => {
+    const responsePromise = client.shortLinks.batch({ links: [{}] });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('batch: required and optional params', async () => {
+    const response = await client.shortLinks.batch({
+      links: [
+        {
+          code: 'code',
+          forwardUtmToDestination: true,
+          name: 'Spring Sale QR',
+          qr: {
+            bgColor: 'bgColor',
+            cornerDotStyle: 'square',
+            cornerSquareStyle: 'square',
+            dotStyle: 'square',
+            fgColor: 'fgColor',
+            frameShape: 'square',
+            gradient: {
+              endColor: '#2563EB',
+              startColor: '#10B981',
+              type: 'linear',
+              rotation: 0,
+            },
+            logo: 'logo',
+            logoSizeRatio: 0,
+            theme: 'theme',
+            transparentBackground: true,
+          },
+          redirectUrl: 'https://example.com/spring',
+          utm: {
+            campaign: 'spring_sale',
+            content: 'content',
+            medium: 'medium',
+            source: 'source',
+            term: 'term',
+          },
+        },
+      ],
+    });
+  });
+
   test('clone', async () => {
     const responsePromise = client.shortLinks.clone('id');
     const rawResponse = await responsePromise.asResponse();
@@ -128,6 +177,31 @@ describe('resource shortLinks', () => {
     const dataAndResponse = await responsePromise.withResponse();
     expect(dataAndResponse.data).toBe(response);
     expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('campaignResults: only required params', async () => {
+    const responsePromise = client.shortLinks.campaignResults({
+      campaign: 'spring_sale',
+      from: '2026-06-01',
+      to: '2026-06-30',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('campaignResults: required and optional params', async () => {
+    const response = await client.shortLinks.campaignResults({
+      campaign: 'spring_sale',
+      from: '2026-06-01',
+      to: '2026-06-30',
+      excludeBots: true,
+      granularity: 'DAILY',
+    });
   });
 
   test('results: only required params', async () => {
