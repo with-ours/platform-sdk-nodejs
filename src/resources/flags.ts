@@ -246,6 +246,12 @@ export interface FlagListResponse {
   folderId?: string | null;
 
   /**
+   * True while visitors still get the version before the latest change, because that
+   * change is saved but not published. Null when this could not be checked.
+   */
+  isPendingPublish?: boolean | null;
+
+  /**
    * When set, every eligible visitor receives this variant regardless of the
    * rollout. Set it with `POST /flags/{id}/rollout`; clear it with
    * `POST /flags/{id}/end-rollout`.
@@ -449,6 +455,12 @@ export interface FlagCreateResponse {
   folderId?: string | null;
 
   /**
+   * True while visitors still get the version before the latest change, because that
+   * change is saved but not published. Null when this could not be checked.
+   */
+  isPendingPublish?: boolean | null;
+
+  /**
    * When set, every eligible visitor receives this variant regardless of the
    * rollout. Set it with `POST /flags/{id}/rollout`; clear it with
    * `POST /flags/{id}/end-rollout`.
@@ -650,6 +662,12 @@ export interface FlagRetrieveResponse {
    * list by it with `folder`.
    */
   folderId?: string | null;
+
+  /**
+   * True while visitors still get the version before the latest change, because that
+   * change is saved but not published. Null when this could not be checked.
+   */
+  isPendingPublish?: boolean | null;
 
   /**
    * When set, every eligible visitor receives this variant regardless of the
@@ -878,6 +896,12 @@ export namespace FlagUpdateResponse {
      * list by it with `folder`.
      */
     folderId?: string | null;
+
+    /**
+     * True while visitors still get the version before the latest change, because that
+     * change is saved but not published. Null when this could not be checked.
+     */
+    isPendingPublish?: boolean | null;
 
     /**
      * When set, every eligible visitor receives this variant regardless of the
@@ -1114,6 +1138,12 @@ export namespace FlagStartResponse {
     folderId?: string | null;
 
     /**
+     * True while visitors still get the version before the latest change, because that
+     * change is saved but not published. Null when this could not be checked.
+     */
+    isPendingPublish?: boolean | null;
+
+    /**
      * When set, every eligible visitor receives this variant regardless of the
      * rollout. Set it with `POST /flags/{id}/rollout`; clear it with
      * `POST /flags/{id}/end-rollout`.
@@ -1341,6 +1371,12 @@ export namespace FlagStopResponse {
      * list by it with `folder`.
      */
     folderId?: string | null;
+
+    /**
+     * True while visitors still get the version before the latest change, because that
+     * change is saved but not published. Null when this could not be checked.
+     */
+    isPendingPublish?: boolean | null;
 
     /**
      * When set, every eligible visitor receives this variant regardless of the
@@ -1572,6 +1608,12 @@ export namespace FlagArchiveResponse {
     folderId?: string | null;
 
     /**
+     * True while visitors still get the version before the latest change, because that
+     * change is saved but not published. Null when this could not be checked.
+     */
+    isPendingPublish?: boolean | null;
+
+    /**
      * When set, every eligible visitor receives this variant regardless of the
      * rollout. Set it with `POST /flags/{id}/rollout`; clear it with
      * `POST /flags/{id}/end-rollout`.
@@ -1799,6 +1841,12 @@ export namespace FlagRolloutResponse {
      * list by it with `folder`.
      */
     folderId?: string | null;
+
+    /**
+     * True while visitors still get the version before the latest change, because that
+     * change is saved but not published. Null when this could not be checked.
+     */
+    isPendingPublish?: boolean | null;
 
     /**
      * When set, every eligible visitor receives this variant regardless of the
@@ -2030,6 +2078,12 @@ export namespace FlagEndRolloutResponse {
     folderId?: string | null;
 
     /**
+     * True while visitors still get the version before the latest change, because that
+     * change is saved but not published. Null when this could not be checked.
+     */
+    isPendingPublish?: boolean | null;
+
+    /**
      * When set, every eligible visitor receives this variant regardless of the
      * rollout. Set it with `POST /flags/{id}/rollout`; clear it with
      * `POST /flags/{id}/end-rollout`.
@@ -2182,6 +2236,13 @@ export interface FlagListParams extends CursorParams {
    * Case-insensitive text matched against flag ID, key, name, and description.
    */
   search?: string;
+
+  /**
+   * Order of the whole list. Names ignore case and accents and read digits as
+   * numbers. Empty or omitted sorts by most recently changed. Keep it the same while
+   * paging.
+   */
+  sort?: 'CREATED_ASC' | 'CREATED_DESC' | 'NAME_ASC' | 'NAME_DESC' | 'UPDATED_ASC' | 'UPDATED_DESC' | '';
 
   /**
    * Only flags in this status. Empty values apply no filter.
