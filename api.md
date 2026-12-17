@@ -383,7 +383,9 @@ Types:
 - <code><a href="./src/resources/short-links.ts">ShortLinkRetrieveResponse</a></code>
 - <code><a href="./src/resources/short-links.ts">ShortLinkUpdateResponse</a></code>
 - <code><a href="./src/resources/short-links.ts">ShortLinkDeleteResponse</a></code>
+- <code><a href="./src/resources/short-links.ts">ShortLinkBatchResponse</a></code>
 - <code><a href="./src/resources/short-links.ts">ShortLinkCloneResponse</a></code>
+- <code><a href="./src/resources/short-links.ts">ShortLinkCampaignResultsResponse</a></code>
 - <code><a href="./src/resources/short-links.ts">ShortLinkResultsResponse</a></code>
 
 Methods:
@@ -393,7 +395,9 @@ Methods:
 - <code title="get /rest/v1/short-links/{id}">client.shortLinks.<a href="./src/resources/short-links.ts">retrieve</a>(id) -> ShortLinkRetrieveResponse</code>
 - <code title="patch /rest/v1/short-links/{id}">client.shortLinks.<a href="./src/resources/short-links.ts">update</a>(id, { ...params }) -> ShortLinkUpdateResponse</code>
 - <code title="delete /rest/v1/short-links/{id}">client.shortLinks.<a href="./src/resources/short-links.ts">delete</a>(id) -> ShortLinkDeleteResponse</code>
+- <code title="post /rest/v1/short-links/batch">client.shortLinks.<a href="./src/resources/short-links.ts">batch</a>({ ...params }) -> ShortLinkBatchResponse</code>
 - <code title="post /rest/v1/short-links/{id}/clone">client.shortLinks.<a href="./src/resources/short-links.ts">clone</a>(id) -> ShortLinkCloneResponse</code>
+- <code title="get /rest/v1/short-links/campaign-results">client.shortLinks.<a href="./src/resources/short-links.ts">campaignResults</a>({ ...params }) -> ShortLinkCampaignResultsResponse</code>
 - <code title="get /rest/v1/short-links/{id}/results">client.shortLinks.<a href="./src/resources/short-links.ts">results</a>(id, { ...params }) -> ShortLinkResultsResponse</code>
 
 # Sources
@@ -1009,6 +1013,26 @@ Methods:
 - <code title="post /rest/v1/surveys/{id}/close">client.surveys.<a href="./src/resources/surveys.ts">close</a>(id, { ...params }) -> SurveyCloseResponse</code>
 - <code title="get /rest/v1/surveys/{id}/summary">client.surveys.<a href="./src/resources/surveys.ts">summary</a>(id, { ...params }) -> SurveySummaryResponse</code>
 - <code title="get /rest/v1/surveys/{id}/results">client.surveys.<a href="./src/resources/surveys.ts">results</a>(id, { ...params }) -> SurveyResultsResponse</code>
+
+# Audiences
+
+Types:
+
+- <code><a href="./src/resources/audiences.ts">AudienceListResponse</a></code>
+- <code><a href="./src/resources/audiences.ts">AudienceCreateResponse</a></code>
+- <code><a href="./src/resources/audiences.ts">AudienceRetrieveResponse</a></code>
+- <code><a href="./src/resources/audiences.ts">AudienceUpdateResponse</a></code>
+- <code><a href="./src/resources/audiences.ts">AudienceDeleteResponse</a></code>
+- <code><a href="./src/resources/audiences.ts">AudienceDuplicateResponse</a></code>
+
+Methods:
+
+- <code title="get /rest/v1/audiences">client.audiences.<a href="./src/resources/audiences.ts">list</a>({ ...params }) -> AudienceListResponsesCursor</code>
+- <code title="post /rest/v1/audiences">client.audiences.<a href="./src/resources/audiences.ts">create</a>({ ...params }) -> AudienceCreateResponse</code>
+- <code title="get /rest/v1/audiences/{id}">client.audiences.<a href="./src/resources/audiences.ts">retrieve</a>(id) -> AudienceRetrieveResponse</code>
+- <code title="patch /rest/v1/audiences/{id}">client.audiences.<a href="./src/resources/audiences.ts">update</a>(id, { ...params }) -> AudienceUpdateResponse</code>
+- <code title="delete /rest/v1/audiences/{id}">client.audiences.<a href="./src/resources/audiences.ts">delete</a>(id) -> AudienceDeleteResponse</code>
+- <code title="post /rest/v1/audiences/{id}/duplicate">client.audiences.<a href="./src/resources/audiences.ts">duplicate</a>(id) -> AudienceDuplicateResponse</code>
 
 # TestEvents
 

@@ -1557,15 +1557,15 @@ export namespace AttributionReportVisitorsResponse {
 
     /**
      * The credited first touch of the latest matching conversion; null when it had no
-     * eligible touch. With no session in the lookback window, the conversion's own
-     * UTMs are the touch: at is the conversion time and sessionId is empty.
+     * eligible touch. When the touch is the conversion's own UTMs, at is the
+     * conversion time and sessionId is empty.
      */
     firstTouch: Entity.FirstTouch | null;
 
     /**
      * The credited last touch of the latest matching conversion; null when it had no
-     * eligible touch. With no session in the lookback window, the conversion's own
-     * UTMs are the touch: at is the conversion time and sessionId is empty.
+     * eligible touch. When the touch is the conversion's own UTMs, at is the
+     * conversion time and sessionId is empty.
      */
     lastTouch: Entity.LastTouch | null;
 
@@ -1598,8 +1598,8 @@ export namespace AttributionReportVisitorsResponse {
   export namespace Entity {
     /**
      * The credited first touch of the latest matching conversion; null when it had no
-     * eligible touch. With no session in the lookback window, the conversion's own
-     * UTMs are the touch: at is the conversion time and sessionId is empty.
+     * eligible touch. When the touch is the conversion's own UTMs, at is the
+     * conversion time and sessionId is empty.
      */
     export interface FirstTouch {
       at: string;
@@ -1617,8 +1617,8 @@ export namespace AttributionReportVisitorsResponse {
 
     /**
      * The credited last touch of the latest matching conversion; null when it had no
-     * eligible touch. With no session in the lookback window, the conversion's own
-     * UTMs are the touch: at is the conversion time and sessionId is empty.
+     * eligible touch. When the touch is the conversion's own UTMs, at is the
+     * conversion time and sessionId is empty.
      */
     export interface LastTouch {
       at: string;
