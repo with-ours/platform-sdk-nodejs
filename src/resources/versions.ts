@@ -3766,7 +3766,8 @@ export interface VersionStatusResponse {
     | 'tagManagerVariables'
     | 'dataGovernanceRules'
     | 'dataGovernanceEvents'
-    | 'experimentSettings';
+    | 'experimentSettings'
+    | 'surveys';
 
   /**
    * How the entity differs from the latest published version: `added` exists only in
@@ -4048,7 +4049,8 @@ export interface VersionStatusParams {
     | 'tagManagerVariables'
     | 'dataGovernanceRules'
     | 'dataGovernanceEvents'
-    | 'experimentSettings';
+    | 'experimentSettings'
+    | 'surveys';
 
   /**
    * Id of the entity to check. Most collections use UUIDs; `allowedEvents`,
@@ -4092,6 +4094,7 @@ export namespace VersionRevertParams {
       | 'mappings'
       | 'replaySettings'
       | 'sources'
+      | 'surveys'
       | 'tagManagerTags'
       | 'tagManagerTriggers'
       | 'tagManagerVariables'

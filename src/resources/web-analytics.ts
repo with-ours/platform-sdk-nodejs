@@ -588,7 +588,8 @@ export interface WebAnalyticsCurrentVisitorsParams {
 
 export interface WebAnalyticsPathExplorerParams {
   /**
-   * Inclusive first day of the analysis window as `YYYY-MM-DD`, in UTC.
+   * Inclusive first day of the analysis window as `YYYY-MM-DD`, in the
+   * organization's reporting time zone (UTC unless set).
    */
   from: string;
 
@@ -598,7 +599,8 @@ export interface WebAnalyticsPathExplorerParams {
   path: string;
 
   /**
-   * Inclusive last day of the analysis window as `YYYY-MM-DD`, in UTC.
+   * Inclusive last day of the analysis window as `YYYY-MM-DD`, in the organization's
+   * reporting time zone (UTC unless set).
    */
   to: string;
 

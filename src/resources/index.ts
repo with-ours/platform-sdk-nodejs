@@ -71,6 +71,19 @@ export {
   type AudienceConversionReportResultsParams,
 } from './audience-conversion-reports';
 export {
+  Audiences,
+  type AudienceListResponse,
+  type AudienceCreateResponse,
+  type AudienceRetrieveResponse,
+  type AudienceUpdateResponse,
+  type AudienceDeleteResponse,
+  type AudienceDuplicateResponse,
+  type AudienceListParams,
+  type AudienceCreateParams,
+  type AudienceUpdateParams,
+  type AudienceListResponsesCursor,
+} from './audiences';
+export {
   ConsentAnalytics,
   type ConsentAnalyticsListResponse,
   type ConsentAnalyticsListParams,
@@ -454,11 +467,15 @@ export {
   type ShortLinkRetrieveResponse,
   type ShortLinkUpdateResponse,
   type ShortLinkDeleteResponse,
+  type ShortLinkBatchResponse,
   type ShortLinkCloneResponse,
+  type ShortLinkCampaignResultsResponse,
   type ShortLinkResultsResponse,
   type ShortLinkListParams,
   type ShortLinkCreateParams,
   type ShortLinkUpdateParams,
+  type ShortLinkBatchParams,
+  type ShortLinkCampaignResultsParams,
   type ShortLinkResultsParams,
   type ShortLinkListResponsesCursor,
 } from './short-links';

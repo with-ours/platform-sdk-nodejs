@@ -119,14 +119,15 @@ export class Experiments extends APIResource {
   }
 
   /**
-   * Start an experiment. By default also publishes the experiment and its variants
-   * atomically as a new version, making them live for end users — this is the
-   * canonical publish path for experiment changes. They do NOT flow through
-   * `POST /rest/v1/versions`. Pass `{ "publishAfterStart": false }` only if a
-   * separate publish is desired (e.g. bundling with non-experiment edits via a
-   * manual `POST /rest/v1/versions` afterwards). The request body is optional — send
-   * `{}` to use defaults. Requires API-key scope or current OAuth user permission:
-   * experiment:start
+   * Start an experiment. By default also publishes the experiment, its variants, and
+   * its experiment settings atomically as a new version, making them live for end
+   * users — this is the canonical publish path for experiment changes, which do NOT
+   * flow through `POST /rest/v1/versions`. Other unpublished changes, such as a new
+   * allowed event the goal uses, stay in draft. Pass
+   * `{ "publishAfterStart": false }` only if a separate publish is desired (e.g.
+   * bundling with non-experiment edits via a manual `POST /rest/v1/versions`
+   * afterwards). The request body is optional — send `{}` to use defaults. Requires
+   * API-key scope or current OAuth user permission: experiment:start
    *
    * @example
    * ```ts
@@ -5296,7 +5297,7 @@ export interface ExperimentStartResponse {
    * Number of unpublished version changes detected at the time of the lifecycle
    * action. Null when publishing was not requested or changes could not be
    * inspected. Values greater than 1 mean other unpublished work exists besides this
-   * experiment state change.
+   * experiment state change; that work stays in draft.
    */
   concurrentVersionChanges?: number | null;
 }
@@ -8110,7 +8111,7 @@ export interface ExperimentStopResponse {
    * Number of unpublished version changes detected at the time of the lifecycle
    * action. Null when publishing was not requested or changes could not be
    * inspected. Values greater than 1 mean other unpublished work exists besides this
-   * experiment state change.
+   * experiment state change; that work stays in draft.
    */
   concurrentVersionChanges?: number | null;
 }
@@ -8974,7 +8975,7 @@ export interface ExperimentRolloutResponse {
    * Number of unpublished version changes detected at the time of the lifecycle
    * action. Null when publishing was not requested or changes could not be
    * inspected. Values greater than 1 mean other unpublished work exists besides this
-   * experiment state change.
+   * experiment state change; that work stays in draft.
    */
   concurrentVersionChanges?: number | null;
 }
@@ -9838,7 +9839,7 @@ export interface ExperimentEndRolloutResponse {
    * Number of unpublished version changes detected at the time of the lifecycle
    * action. Null when publishing was not requested or changes could not be
    * inspected. Values greater than 1 mean other unpublished work exists besides this
-   * experiment state change.
+   * experiment state change; that work stays in draft.
    */
   concurrentVersionChanges?: number | null;
 }
@@ -11544,7 +11545,7 @@ export interface ExperimentPauseResponse {
    * Number of unpublished version changes detected at the time of the lifecycle
    * action. Null when publishing was not requested or changes could not be
    * inspected. Values greater than 1 mean other unpublished work exists besides this
-   * experiment state change.
+   * experiment state change; that work stays in draft.
    */
   concurrentVersionChanges?: number | null;
 }
@@ -12408,7 +12409,7 @@ export interface ExperimentResumeResponse {
    * Number of unpublished version changes detected at the time of the lifecycle
    * action. Null when publishing was not requested or changes could not be
    * inspected. Values greater than 1 mean other unpublished work exists besides this
-   * experiment state change.
+   * experiment state change; that work stays in draft.
    */
   concurrentVersionChanges?: number | null;
 }
@@ -14801,13 +14802,13 @@ export namespace ExperimentUpdateParams {
 
 export interface ExperimentStartParams {
   /**
-   * When true (the default), atomically publish the experiment and its variants as a
-   * new version after starting — this is the canonical publish path for experiment
-   * changes. Any other unpublished non-experiment changes (destinations, mappings,
-   * settings, etc.) currently in draft are included in the same publish. Pass
-   * `false` explicitly to stage the change without publishing; the response will
-   * report `pending_publish` and a separate `POST /rest/v1/versions` call is then
-   * required.
+   * When true (the default), atomically publish the experiment, its variants, and
+   * its experiment settings as a new version after starting — this is the canonical
+   * publish path for experiment changes. Other unpublished changes stay in draft,
+   * unless the account has never published a version; its first version includes
+   * everything. Pass `false` explicitly to stage the change without publishing; the
+   * response will report `pending_publish` and a separate `POST /rest/v1/versions`
+   * call is then required.
    */
   publishAfterStart?: boolean;
 }
@@ -14848,20 +14849,22 @@ export interface ExperimentWinnerParams {
 
 export interface ExperimentPauseParams {
   /**
-   * When true (default on the REST surface), publish the current draft version
-   * immediately after pausing the experiment. Any other unpublished changes in the
-   * same account version are included in that publish. Pass `false` explicitly to
-   * stage the change without publishing; the response will report `pending_publish`.
+   * When true (default on the REST surface), publish this experiment as a new
+   * version immediately after pausing it. Other unpublished changes stay in draft,
+   * unless the account has never published a version; its first version includes
+   * everything. Pass `false` explicitly to stage the change without publishing; the
+   * response will report `pending_publish`.
    */
   publishAfterPause?: boolean;
 }
 
 export interface ExperimentResumeParams {
   /**
-   * When true (default on the REST surface), publish the current draft version
-   * immediately after resuming the experiment. Any other unpublished changes in the
-   * same account version are included in that publish. Pass `false` explicitly to
-   * stage the change without publishing; the response will report `pending_publish`.
+   * When true (default on the REST surface), publish this experiment and its
+   * experiment settings as a new version immediately after resuming it. Other
+   * unpublished changes stay in draft, unless the account has never published a
+   * version; its first version includes everything. Pass `false` explicitly to stage
+   * the change without publishing; the response will report `pending_publish`.
    */
   publishAfterResume?: boolean;
 }
