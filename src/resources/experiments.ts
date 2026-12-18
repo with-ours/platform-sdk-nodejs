@@ -11,10 +11,11 @@ export class Experiments extends APIResource {
    * List experiments for this account. Each experiment includes its full `variants`
    * array and complete primary and secondary metric definitions with any filtered
    * event matchers, so a single paginated call returns a complete client-side
-   * experiment config. Supports cursor pagination and filtering by `status`, `type`,
-   * and free-text `search` matched against experiment id, name, and description.
-   * Combine filters with AND semantics. Requires API-key scope or current OAuth user
-   * permission: experiment:list
+   * experiment config. Most recently updated first unless `sort` says otherwise.
+   * Supports cursor pagination and filtering by `status`, `type`, and free-text
+   * `search` matched against experiment id, name, and description. Combine filters
+   * with AND semantics. Requires API-key scope or current OAuth user permission:
+   * experiment:list
    *
    * @example
    * ```ts
@@ -13625,6 +13626,22 @@ export interface ExperimentListParams extends CursorParams {
    * description.
    */
   search?: string;
+
+  /**
+   * Order of the whole list. Names ignore case and accents and read digits as
+   * numbers. Sorting by start puts experiments that never started last. Empty or
+   * omitted sorts by most recently updated. Keep it the same while paging.
+   */
+  sort?:
+    | 'CREATED_ASC'
+    | 'CREATED_DESC'
+    | 'NAME_ASC'
+    | 'NAME_DESC'
+    | 'STARTED_ASC'
+    | 'STARTED_DESC'
+    | 'UPDATED_ASC'
+    | 'UPDATED_DESC'
+    | '';
 
   /**
    * Optional lifecycle-state filter. Empty values apply no filter.
