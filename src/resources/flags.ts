@@ -166,6 +166,27 @@ export class Flags extends APIResource {
   }
 
   /**
+   * Count the distinct visitors who got each variant of a flag, in total and per
+   * day. Send `goalEvent` to also count how many of them did that event after they
+   * first got the variant in the window. These are counts, not a significance test;
+   * use an experiment to compare variants. Missing IDs and IDs this credential
+   * cannot access return the same 404. Requires API-key scope or current OAuth user
+   * permission: experiment:find
+   *
+   * @example
+   * ```ts
+   * const response = await client.flags.results('id');
+   * ```
+   */
+  results(
+    id: string,
+    query: FlagResultsParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<FlagResultsResponse> {
+    return this._client.get(path`/rest/v1/flags/${id}/results`, { query, ...options });
+  }
+
+  /**
    * Stop serving the released variant so visitors return to their own variants under
    * the rollout percentage. Ending when nothing is released changes nothing. Missing
    * IDs and IDs this credential cannot access return the same 404. Requires API-key
@@ -1990,6 +2011,97 @@ export namespace FlagRolloutResponse {
   }
 }
 
+export interface FlagResultsResponse {
+  /**
+   * Visitors per day and variant, oldest first. Days with no visitors are omitted.
+   */
+  daily: Array<FlagResultsResponse.Daily>;
+
+  /**
+   * ISO 8601 start of the window.
+   */
+  from: string;
+
+  /**
+   * Time zone the days are counted in.
+   */
+  timeZone: string;
+
+  /**
+   * ISO 8601 end of the window.
+   */
+  to: string;
+
+  /**
+   * Each of the flag's current variants, including those nobody got.
+   */
+  variants: Array<FlagResultsResponse.Variant>;
+
+  /**
+   * Distinct visitors who got the flag. A visitor who got several variants counts
+   * once here, so this can be less than the sum of `variants`.
+   */
+  visitors: number;
+
+  /**
+   * Distinct visitors who did `goalEvent` after they first got the variant in the
+   * window. Null without a `goalEvent`.
+   */
+  conversions?: number | null;
+
+  /**
+   * The goal event the conversions count, if you sent one.
+   */
+  goalEvent?: string | null;
+
+  /**
+   * ISO 8601 time a visitor last got the flag in the window. Null when no one did.
+   */
+  lastServedAt?: string | null;
+}
+
+export namespace FlagResultsResponse {
+  export interface Daily {
+    /**
+     * Calendar day in `timeZone`.
+     */
+    date: string;
+
+    /**
+     * Variant ID.
+     */
+    variantId: string;
+
+    /**
+     * Distinct visitors who got this variant that day.
+     */
+    visitors: number;
+  }
+
+  export interface Variant {
+    /**
+     * Variant ID.
+     */
+    variantId: string;
+
+    /**
+     * Code-facing variant key.
+     */
+    variantKey: string;
+
+    /**
+     * Distinct visitors who got this variant.
+     */
+    visitors: number;
+
+    /**
+     * Visitors who did `goalEvent` after they first got the variant in the window.
+     * Null without a `goalEvent`.
+     */
+    conversions?: number | null;
+  }
+}
+
 export interface FlagEndRolloutResponse {
   /**
    * The flag after the change.
@@ -2530,6 +2642,20 @@ export interface FlagRolloutParams {
   variantId: string;
 }
 
+export interface FlagResultsParams {
+  /**
+   * Calendar days to count, ending today, in the organization's reporting time zone.
+   * Defaults to 30.
+   */
+  days?: number;
+
+  /**
+   * Event name that counts as a conversion, for example a booking. Without it, every
+   * `conversions` is null.
+   */
+  goalEvent?: string;
+}
+
 export declare namespace Flags {
   export {
     type FlagListResponse as FlagListResponse,
@@ -2541,11 +2667,13 @@ export declare namespace Flags {
     type FlagStopResponse as FlagStopResponse,
     type FlagArchiveResponse as FlagArchiveResponse,
     type FlagRolloutResponse as FlagRolloutResponse,
+    type FlagResultsResponse as FlagResultsResponse,
     type FlagEndRolloutResponse as FlagEndRolloutResponse,
     type FlagListResponsesCursor as FlagListResponsesCursor,
     type FlagListParams as FlagListParams,
     type FlagCreateParams as FlagCreateParams,
     type FlagUpdateParams as FlagUpdateParams,
     type FlagRolloutParams as FlagRolloutParams,
+    type FlagResultsParams as FlagResultsParams,
   };
 }

@@ -11,8 +11,11 @@ export class Locations extends APIResource {
    * map-count limit (single digits in practice) so the response always fits in a
    * single page. Requires API-key scope or current OAuth user permission: maps:list
    */
-  list(options?: RequestOptions): APIPromise<LocationListResponse> {
-    return this._client.get('/rest/v1/locations', options);
+  list(
+    query: LocationListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<LocationListResponse> {
+    return this._client.get('/rest/v1/locations', { query, ...options });
   }
 
   /**
@@ -111,6 +114,12 @@ export namespace LocationListResponse {
      * Custom domain used by the map embed.
      */
     customDomain?: string | null;
+
+    /**
+     * Organization folder this location is filed in, or `null` when unassigned. Filter
+     * the list by it with `folder`.
+     */
+    folderId?: string | null;
 
     /**
      * Latitude coordinate.
@@ -292,6 +301,12 @@ export interface LocationCreateResponse {
   customDomain?: string | null;
 
   /**
+   * Organization folder this location is filed in, or `null` when unassigned. Filter
+   * the list by it with `folder`.
+   */
+  folderId?: string | null;
+
+  /**
    * Latitude coordinate.
    */
   latitude?: number | null;
@@ -468,6 +483,12 @@ export interface LocationRetrieveResponse {
    * Custom domain used by the map embed.
    */
   customDomain?: string | null;
+
+  /**
+   * Organization folder this location is filed in, or `null` when unassigned. Filter
+   * the list by it with `folder`.
+   */
+  folderId?: string | null;
 
   /**
    * Latitude coordinate.
@@ -648,6 +669,12 @@ export interface LocationUpdateResponse {
   customDomain?: string | null;
 
   /**
+   * Organization folder this location is filed in, or `null` when unassigned. Filter
+   * the list by it with `folder`.
+   */
+  folderId?: string | null;
+
+  /**
    * Latitude coordinate.
    */
   latitude?: number | null;
@@ -792,6 +819,14 @@ export interface LocationEmbedCodeResponse {
    * Paste-ready HTML snippet containing the map iframe and optional JSON-LD.
    */
   embedCode: string;
+}
+
+export interface LocationListParams {
+  /**
+   * Optional folder filter: a folder ID lists only the locations in that folder, and
+   * `__unassigned` lists the locations in no folder. Empty values apply no filter.
+   */
+  folder?: '__unassigned' | '' | (string & {});
 }
 
 export interface LocationCreateParams {
@@ -1165,6 +1200,7 @@ export declare namespace Locations {
     type LocationRetrieveResponse as LocationRetrieveResponse,
     type LocationUpdateResponse as LocationUpdateResponse,
     type LocationEmbedCodeResponse as LocationEmbedCodeResponse,
+    type LocationListParams as LocationListParams,
     type LocationCreateParams as LocationCreateParams,
     type LocationUpdateParams as LocationUpdateParams,
     type LocationEmbedCodeParams as LocationEmbedCodeParams,

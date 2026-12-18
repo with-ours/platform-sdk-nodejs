@@ -164,6 +164,28 @@ describe('resource flags', () => {
     const response = await client.flags.rollout('id', { variantId: 'x' });
   });
 
+  test('results', async () => {
+    const responsePromise = client.flags.results('id');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('results: request options and params are passed correctly', async () => {
+    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
+    await expect(
+      client.flags.results(
+        'id',
+        { days: 30, goalEvent: 'appointment_booked' },
+        { path: '/_stainless_unknown_path' },
+      ),
+    ).rejects.toThrow(OursPrivacyPlatform.NotFoundError);
+  });
+
   test('endRollout', async () => {
     const responsePromise = client.flags.endRollout('id');
     const rawResponse = await responsePromise.asResponse();

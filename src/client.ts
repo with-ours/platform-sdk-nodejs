@@ -283,6 +283,8 @@ import {
   FlagListParams,
   FlagListResponse,
   FlagListResponsesCursor,
+  FlagResultsParams,
+  FlagResultsResponse,
   FlagRetrieveResponse,
   FlagRolloutParams,
   FlagRolloutResponse,
@@ -292,6 +294,20 @@ import {
   FlagUpdateResponse,
   Flags,
 } from './resources/flags';
+import {
+  FolderCreateParams,
+  FolderCreateResponse,
+  FolderDeleteResponse,
+  FolderListParams,
+  FolderListResponse,
+  FolderListResponsesCursor,
+  FolderMoveParams,
+  FolderMoveResponse,
+  FolderRetrieveResponse,
+  FolderUpdateParams,
+  FolderUpdateResponse,
+  Folders,
+} from './resources/folders';
 import {
   FunnelCreateParams,
   FunnelCreateResponse,
@@ -376,6 +392,7 @@ import {
   LocationCreateResponse,
   LocationEmbedCodeParams,
   LocationEmbedCodeResponse,
+  LocationListParams,
   LocationListResponse,
   LocationRetrieveResponse,
   LocationUpdateParams,
@@ -1538,6 +1555,7 @@ export class OursPrivacyPlatform {
   personalizationProperties: API.PersonalizationProperties = new API.PersonalizationProperties(this);
   flags: API.Flags = new API.Flags(this);
   customDomains: API.CustomDomains = new API.CustomDomains(this);
+  folders: API.Folders = new API.Folders(this);
   analytics: API.Analytics = new API.Analytics(this);
   dashboards: API.Dashboards = new API.Dashboards(this);
   reportBranding: API.ReportBranding = new API.ReportBranding(this);
@@ -1592,6 +1610,7 @@ OursPrivacyPlatform.Me = Me;
 OursPrivacyPlatform.PersonalizationProperties = PersonalizationProperties;
 OursPrivacyPlatform.Flags = Flags;
 OursPrivacyPlatform.CustomDomains = CustomDomains;
+OursPrivacyPlatform.Folders = Folders;
 OursPrivacyPlatform.Analytics = Analytics;
 OursPrivacyPlatform.Dashboards = Dashboards;
 OursPrivacyPlatform.ReportBranding = ReportBranding;
@@ -1831,6 +1850,7 @@ export declare namespace OursPrivacyPlatform {
     type LocationRetrieveResponse as LocationRetrieveResponse,
     type LocationUpdateResponse as LocationUpdateResponse,
     type LocationEmbedCodeResponse as LocationEmbedCodeResponse,
+    type LocationListParams as LocationListParams,
     type LocationCreateParams as LocationCreateParams,
     type LocationUpdateParams as LocationUpdateParams,
     type LocationEmbedCodeParams as LocationEmbedCodeParams,
@@ -2159,12 +2179,14 @@ export declare namespace OursPrivacyPlatform {
     type FlagStopResponse as FlagStopResponse,
     type FlagArchiveResponse as FlagArchiveResponse,
     type FlagRolloutResponse as FlagRolloutResponse,
+    type FlagResultsResponse as FlagResultsResponse,
     type FlagEndRolloutResponse as FlagEndRolloutResponse,
     type FlagListResponsesCursor as FlagListResponsesCursor,
     type FlagListParams as FlagListParams,
     type FlagCreateParams as FlagCreateParams,
     type FlagUpdateParams as FlagUpdateParams,
     type FlagRolloutParams as FlagRolloutParams,
+    type FlagResultsParams as FlagResultsParams,
   };
 
   export {
@@ -2174,6 +2196,21 @@ export declare namespace OursPrivacyPlatform {
     type CustomDomainReplaceResponse as CustomDomainReplaceResponse,
     type CustomDomainReconcileCertificateResponse as CustomDomainReconcileCertificateResponse,
     type CustomDomainReplaceParams as CustomDomainReplaceParams,
+  };
+
+  export {
+    Folders as Folders,
+    type FolderListResponse as FolderListResponse,
+    type FolderCreateResponse as FolderCreateResponse,
+    type FolderRetrieveResponse as FolderRetrieveResponse,
+    type FolderUpdateResponse as FolderUpdateResponse,
+    type FolderDeleteResponse as FolderDeleteResponse,
+    type FolderMoveResponse as FolderMoveResponse,
+    type FolderListResponsesCursor as FolderListResponsesCursor,
+    type FolderListParams as FolderListParams,
+    type FolderCreateParams as FolderCreateParams,
+    type FolderUpdateParams as FolderUpdateParams,
+    type FolderMoveParams as FolderMoveParams,
   };
 
   export {

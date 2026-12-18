@@ -167,6 +167,11 @@ export interface SourceListResponse {
 
   redirectUrl?: string | null;
 
+  /**
+   * Derived, read-only credential state.
+   */
+  resolvedValues?: SourceListResponse.ResolvedValues | null;
+
   selectedAccountId?: string | null;
 
   /**
@@ -193,6 +198,40 @@ export namespace SourceListResponse {
     matchWindowMinutes: number;
 
     maxMatchesPerIp: number;
+  }
+
+  /**
+   * Derived, read-only credential state.
+   */
+  export interface ResolvedValues {
+    /**
+     * Keys of the secrets that hold a stored value. A nested source secret uses its
+     * full path, such as `settings.clientSecret`. Secret values are masked in
+     * responses. On PATCH, send the mask back unchanged to keep a secret, a new value
+     * to replace it, or `null` to clear it.
+     */
+    configuredSecretKeys: Array<string>;
+
+    /**
+     * Last-four previews for configured secrets with at least 12 printable ASCII
+     * characters. An encrypted secret saved before hints were recorded has none, nor
+     * does a value with whitespace; use `configuredSecretKeys` for state.
+     */
+    secretHints: Array<ResolvedValues.SecretHint>;
+  }
+
+  export namespace ResolvedValues {
+    export interface SecretHint {
+      /**
+       * The last four characters of the stored value, after a mask.
+       */
+      hint: string;
+
+      /**
+       * Secret key, as in `configuredSecretKeys`.
+       */
+      key: string;
+    }
   }
 }
 
@@ -284,6 +323,11 @@ export interface SourceCreateResponse {
 
   redirectUrl?: string | null;
 
+  /**
+   * Derived, read-only credential state.
+   */
+  resolvedValues?: SourceCreateResponse.ResolvedValues | null;
+
   selectedAccountId?: string | null;
 
   /**
@@ -310,6 +354,40 @@ export namespace SourceCreateResponse {
     matchWindowMinutes: number;
 
     maxMatchesPerIp: number;
+  }
+
+  /**
+   * Derived, read-only credential state.
+   */
+  export interface ResolvedValues {
+    /**
+     * Keys of the secrets that hold a stored value. A nested source secret uses its
+     * full path, such as `settings.clientSecret`. Secret values are masked in
+     * responses. On PATCH, send the mask back unchanged to keep a secret, a new value
+     * to replace it, or `null` to clear it.
+     */
+    configuredSecretKeys: Array<string>;
+
+    /**
+     * Last-four previews for configured secrets with at least 12 printable ASCII
+     * characters. An encrypted secret saved before hints were recorded has none, nor
+     * does a value with whitespace; use `configuredSecretKeys` for state.
+     */
+    secretHints: Array<ResolvedValues.SecretHint>;
+  }
+
+  export namespace ResolvedValues {
+    export interface SecretHint {
+      /**
+       * The last four characters of the stored value, after a mask.
+       */
+      hint: string;
+
+      /**
+       * Secret key, as in `configuredSecretKeys`.
+       */
+      key: string;
+    }
   }
 }
 
@@ -401,6 +479,11 @@ export interface SourceRetrieveResponse {
 
   redirectUrl?: string | null;
 
+  /**
+   * Derived, read-only credential state.
+   */
+  resolvedValues?: SourceRetrieveResponse.ResolvedValues | null;
+
   selectedAccountId?: string | null;
 
   /**
@@ -427,6 +510,40 @@ export namespace SourceRetrieveResponse {
     matchWindowMinutes: number;
 
     maxMatchesPerIp: number;
+  }
+
+  /**
+   * Derived, read-only credential state.
+   */
+  export interface ResolvedValues {
+    /**
+     * Keys of the secrets that hold a stored value. A nested source secret uses its
+     * full path, such as `settings.clientSecret`. Secret values are masked in
+     * responses. On PATCH, send the mask back unchanged to keep a secret, a new value
+     * to replace it, or `null` to clear it.
+     */
+    configuredSecretKeys: Array<string>;
+
+    /**
+     * Last-four previews for configured secrets with at least 12 printable ASCII
+     * characters. An encrypted secret saved before hints were recorded has none, nor
+     * does a value with whitespace; use `configuredSecretKeys` for state.
+     */
+    secretHints: Array<ResolvedValues.SecretHint>;
+  }
+
+  export namespace ResolvedValues {
+    export interface SecretHint {
+      /**
+       * The last four characters of the stored value, after a mask.
+       */
+      hint: string;
+
+      /**
+       * Secret key, as in `configuredSecretKeys`.
+       */
+      key: string;
+    }
   }
 }
 
@@ -518,6 +635,11 @@ export interface SourceUpdateResponse {
 
   redirectUrl?: string | null;
 
+  /**
+   * Derived, read-only credential state.
+   */
+  resolvedValues?: SourceUpdateResponse.ResolvedValues | null;
+
   selectedAccountId?: string | null;
 
   /**
@@ -544,6 +666,40 @@ export namespace SourceUpdateResponse {
     matchWindowMinutes: number;
 
     maxMatchesPerIp: number;
+  }
+
+  /**
+   * Derived, read-only credential state.
+   */
+  export interface ResolvedValues {
+    /**
+     * Keys of the secrets that hold a stored value. A nested source secret uses its
+     * full path, such as `settings.clientSecret`. Secret values are masked in
+     * responses. On PATCH, send the mask back unchanged to keep a secret, a new value
+     * to replace it, or `null` to clear it.
+     */
+    configuredSecretKeys: Array<string>;
+
+    /**
+     * Last-four previews for configured secrets with at least 12 printable ASCII
+     * characters. An encrypted secret saved before hints were recorded has none, nor
+     * does a value with whitespace; use `configuredSecretKeys` for state.
+     */
+    secretHints: Array<ResolvedValues.SecretHint>;
+  }
+
+  export namespace ResolvedValues {
+    export interface SecretHint {
+      /**
+       * The last four characters of the stored value, after a mask.
+       */
+      hint: string;
+
+      /**
+       * Secret key, as in `configuredSecretKeys`.
+       */
+      key: string;
+    }
   }
 }
 

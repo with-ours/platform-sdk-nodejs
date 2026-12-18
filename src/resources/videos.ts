@@ -247,6 +247,11 @@ export interface VideoListResponse {
 
   duration?: number | null;
 
+  /**
+   * Organization folder this video is filed in, or `null` when unassigned.
+   */
+  folderId?: string | null;
+
   hasVideoUpload?: boolean | null;
 
   height?: number | null;
@@ -298,6 +303,11 @@ export interface VideoCreateResponse {
   description?: string | null;
 
   duration?: number | null;
+
+  /**
+   * Organization folder this video is filed in, or `null` when unassigned.
+   */
+  folderId?: string | null;
 
   hasVideoUpload?: boolean | null;
 
@@ -355,6 +365,11 @@ export interface VideoRetrieveResponse {
 
   duration?: number | null;
 
+  /**
+   * Organization folder this video is filed in, or `null` when unassigned.
+   */
+  folderId?: string | null;
+
   hasVideoUpload?: boolean | null;
 
   height?: number | null;
@@ -406,6 +421,11 @@ export interface VideoUpdateResponse {
   description?: string | null;
 
   duration?: number | null;
+
+  /**
+   * Organization folder this video is filed in, or `null` when unassigned.
+   */
+  folderId?: string | null;
 
   hasVideoUpload?: boolean | null;
 
@@ -473,6 +493,11 @@ export interface VideoUpdateTranscriptResponse {
 
   duration?: number | null;
 
+  /**
+   * Organization folder this video is filed in, or `null` when unassigned.
+   */
+  folderId?: string | null;
+
   hasVideoUpload?: boolean | null;
 
   height?: number | null;
@@ -523,6 +548,11 @@ export interface VideoRequestCaptionTranslationResponse {
 
   duration?: number | null;
 
+  /**
+   * Organization folder this video is filed in, or `null` when unassigned.
+   */
+  folderId?: string | null;
+
   hasVideoUpload?: boolean | null;
 
   height?: number | null;
@@ -572,6 +602,11 @@ export interface VideoCancelCaptionTranslationResponse {
   description?: string | null;
 
   duration?: number | null;
+
+  /**
+   * Organization folder this video is filed in, or `null` when unassigned.
+   */
+  folderId?: string | null;
 
   hasVideoUpload?: boolean | null;
 
