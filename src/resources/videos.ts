@@ -29,9 +29,9 @@ export class Videos extends APIResource {
 
   /**
    * Create a video record and return a temporary upload target for the original MP4
-   * or WebM file. Upload the file directly using the returned URL and matching
-   * content type, then poll the video to observe processing progress. Requires
-   * API-key scope or current OAuth user permission: media:create
+   * or WebM file. PUT the file to the returned URL with the exact `Content-Type`
+   * header in `upload.contentType`, then poll the video to observe processing
+   * progress. Requires API-key scope or current OAuth user permission: media:create
    *
    * @example
    * ```ts
@@ -87,9 +87,9 @@ export class Videos extends APIResource {
 
   /**
    * Return a temporary upload target for replacing this video’s original MP4 or WebM
-   * source. Upload the file directly using the returned URL and matching content
-   * type, then poll the video to observe processing progress. Requires API-key scope
-   * or current OAuth user permission: media:update
+   * source. PUT the file to the returned URL with the exact `Content-Type` header in
+   * `contentType`, then poll the video to observe processing progress. Requires
+   * API-key scope or current OAuth user permission: media:update
    *
    * @example
    * ```ts
@@ -340,6 +340,11 @@ export namespace VideoCreateResponse {
   }
 
   export interface Upload {
+    /**
+     * Required Content-Type header for the signed PUT.
+     */
+    contentType: 'video/mp4' | 'video/webm';
+
     mimeType: 'MP4' | 'WEBM';
 
     url: string;
@@ -465,6 +470,11 @@ export interface VideoDeleteResponse {
 }
 
 export interface VideoUploadResponse {
+  /**
+   * Required Content-Type header for the signed PUT.
+   */
+  contentType: 'video/mp4' | 'video/webm';
+
   mimeType: 'MP4' | 'WEBM';
 
   url: string;
@@ -694,7 +704,7 @@ export interface VideoListParams extends CursorParams {
 
 export interface VideoCreateParams {
   /**
-   * Content type for the original video upload: `MP4` or `WEBM`.
+   * Format of the original video upload: `MP4` or `WEBM`.
    */
   mimeType: 'MP4' | 'WEBM';
 
@@ -724,7 +734,7 @@ export interface VideoUpdateParams {
 
 export interface VideoUploadParams {
   /**
-   * Content type for the replacement original video: `MP4` or `WEBM`.
+   * Format of the replacement original video: `MP4` or `WEBM`.
    */
   mimeType: 'MP4' | 'WEBM';
 
