@@ -28,6 +28,7 @@ describe('resource shortLinks', () => {
           limit: 25,
           nameContains: 'nameContains',
           search: 'search',
+          sort: 'NAME_ASC',
           status: 'Disabled',
         },
         { path: '/_stainless_unknown_path' },

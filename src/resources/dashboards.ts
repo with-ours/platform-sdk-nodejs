@@ -192,13 +192,17 @@ export interface DashboardListResponse {
    * names tracked in the last 7 days that are not on the allowed events list, from
    * the Unapproved Events report. Params: source (js-pixel, server-sdks,
    * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
-   * names shown, default 5). Requires report:unapproved-events.). Widget tile
-   * results are not readable through this API yet; they show on the dashboard, which
-   * requires web-analytics:view plus each surface's permissions. Replaces the
-   * collection on PATCH; removing a tile does not delete its report. Referenced
-   * reports require web-analytics:view; Insights also require variables:find-custom
-   * and Journeys with selected sources require source:view. Replay tile results
-   * require web-analytics:view, like the Session Replay list.
+   * names shown, default 5). Requires report:unapproved-events.); web-traffic
+   * (Visitors, visits and page views for the dashboard dates, each with the previous
+   * period and a small trend, from Web Analytics with bots excluded. Takes no params
+   * and does not support a dashboard filter. Days follow the organization's
+   * reporting time zone.). Widget tile results are not readable through this API
+   * yet; they show on the dashboard, which requires web-analytics:view plus each
+   * surface's permissions. Replaces the collection on PATCH; removing a tile does
+   * not delete its report. Referenced reports require web-analytics:view; Insights
+   * also require variables:find-custom and Journeys with selected sources require
+   * source:view. Replay tile results require web-analytics:view, like the Session
+   * Replay list.
    */
   tiles: Array<
     | DashboardListResponse.UnionMember0
@@ -221,6 +225,12 @@ export interface DashboardListResponse {
    * Journey entry filters. Null clears it; report-specific filters remain in effect.
    */
   filter?: DashboardListResponse.Filter | null;
+
+  /**
+   * Organization folder this Dashboard is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 }
 
 export namespace DashboardListResponse {
@@ -582,13 +592,17 @@ export interface DashboardCreateResponse {
    * names tracked in the last 7 days that are not on the allowed events list, from
    * the Unapproved Events report. Params: source (js-pixel, server-sdks,
    * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
-   * names shown, default 5). Requires report:unapproved-events.). Widget tile
-   * results are not readable through this API yet; they show on the dashboard, which
-   * requires web-analytics:view plus each surface's permissions. Replaces the
-   * collection on PATCH; removing a tile does not delete its report. Referenced
-   * reports require web-analytics:view; Insights also require variables:find-custom
-   * and Journeys with selected sources require source:view. Replay tile results
-   * require web-analytics:view, like the Session Replay list.
+   * names shown, default 5). Requires report:unapproved-events.); web-traffic
+   * (Visitors, visits and page views for the dashboard dates, each with the previous
+   * period and a small trend, from Web Analytics with bots excluded. Takes no params
+   * and does not support a dashboard filter. Days follow the organization's
+   * reporting time zone.). Widget tile results are not readable through this API
+   * yet; they show on the dashboard, which requires web-analytics:view plus each
+   * surface's permissions. Replaces the collection on PATCH; removing a tile does
+   * not delete its report. Referenced reports require web-analytics:view; Insights
+   * also require variables:find-custom and Journeys with selected sources require
+   * source:view. Replay tile results require web-analytics:view, like the Session
+   * Replay list.
    */
   tiles: Array<
     | DashboardCreateResponse.UnionMember0
@@ -611,6 +625,12 @@ export interface DashboardCreateResponse {
    * Journey entry filters. Null clears it; report-specific filters remain in effect.
    */
   filter?: DashboardCreateResponse.Filter | null;
+
+  /**
+   * Organization folder this Dashboard is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 }
 
 export namespace DashboardCreateResponse {
@@ -972,13 +992,17 @@ export interface DashboardRetrieveResponse {
    * names tracked in the last 7 days that are not on the allowed events list, from
    * the Unapproved Events report. Params: source (js-pixel, server-sdks,
    * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
-   * names shown, default 5). Requires report:unapproved-events.). Widget tile
-   * results are not readable through this API yet; they show on the dashboard, which
-   * requires web-analytics:view plus each surface's permissions. Replaces the
-   * collection on PATCH; removing a tile does not delete its report. Referenced
-   * reports require web-analytics:view; Insights also require variables:find-custom
-   * and Journeys with selected sources require source:view. Replay tile results
-   * require web-analytics:view, like the Session Replay list.
+   * names shown, default 5). Requires report:unapproved-events.); web-traffic
+   * (Visitors, visits and page views for the dashboard dates, each with the previous
+   * period and a small trend, from Web Analytics with bots excluded. Takes no params
+   * and does not support a dashboard filter. Days follow the organization's
+   * reporting time zone.). Widget tile results are not readable through this API
+   * yet; they show on the dashboard, which requires web-analytics:view plus each
+   * surface's permissions. Replaces the collection on PATCH; removing a tile does
+   * not delete its report. Referenced reports require web-analytics:view; Insights
+   * also require variables:find-custom and Journeys with selected sources require
+   * source:view. Replay tile results require web-analytics:view, like the Session
+   * Replay list.
    */
   tiles: Array<
     | DashboardRetrieveResponse.UnionMember0
@@ -1001,6 +1025,12 @@ export interface DashboardRetrieveResponse {
    * Journey entry filters. Null clears it; report-specific filters remain in effect.
    */
   filter?: DashboardRetrieveResponse.Filter | null;
+
+  /**
+   * Organization folder this Dashboard is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 }
 
 export namespace DashboardRetrieveResponse {
@@ -1362,13 +1392,17 @@ export interface DashboardUpdateResponse {
    * names tracked in the last 7 days that are not on the allowed events list, from
    * the Unapproved Events report. Params: source (js-pixel, server-sdks,
    * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
-   * names shown, default 5). Requires report:unapproved-events.). Widget tile
-   * results are not readable through this API yet; they show on the dashboard, which
-   * requires web-analytics:view plus each surface's permissions. Replaces the
-   * collection on PATCH; removing a tile does not delete its report. Referenced
-   * reports require web-analytics:view; Insights also require variables:find-custom
-   * and Journeys with selected sources require source:view. Replay tile results
-   * require web-analytics:view, like the Session Replay list.
+   * names shown, default 5). Requires report:unapproved-events.); web-traffic
+   * (Visitors, visits and page views for the dashboard dates, each with the previous
+   * period and a small trend, from Web Analytics with bots excluded. Takes no params
+   * and does not support a dashboard filter. Days follow the organization's
+   * reporting time zone.). Widget tile results are not readable through this API
+   * yet; they show on the dashboard, which requires web-analytics:view plus each
+   * surface's permissions. Replaces the collection on PATCH; removing a tile does
+   * not delete its report. Referenced reports require web-analytics:view; Insights
+   * also require variables:find-custom and Journeys with selected sources require
+   * source:view. Replay tile results require web-analytics:view, like the Session
+   * Replay list.
    */
   tiles: Array<
     | DashboardUpdateResponse.UnionMember0
@@ -1391,6 +1425,12 @@ export interface DashboardUpdateResponse {
    * Journey entry filters. Null clears it; report-specific filters remain in effect.
    */
   filter?: DashboardUpdateResponse.Filter | null;
+
+  /**
+   * Organization folder this Dashboard is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 }
 
 export namespace DashboardUpdateResponse {
@@ -1760,13 +1800,17 @@ export interface DashboardDuplicateResponse {
    * names tracked in the last 7 days that are not on the allowed events list, from
    * the Unapproved Events report. Params: source (js-pixel, server-sdks,
    * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
-   * names shown, default 5). Requires report:unapproved-events.). Widget tile
-   * results are not readable through this API yet; they show on the dashboard, which
-   * requires web-analytics:view plus each surface's permissions. Replaces the
-   * collection on PATCH; removing a tile does not delete its report. Referenced
-   * reports require web-analytics:view; Insights also require variables:find-custom
-   * and Journeys with selected sources require source:view. Replay tile results
-   * require web-analytics:view, like the Session Replay list.
+   * names shown, default 5). Requires report:unapproved-events.); web-traffic
+   * (Visitors, visits and page views for the dashboard dates, each with the previous
+   * period and a small trend, from Web Analytics with bots excluded. Takes no params
+   * and does not support a dashboard filter. Days follow the organization's
+   * reporting time zone.). Widget tile results are not readable through this API
+   * yet; they show on the dashboard, which requires web-analytics:view plus each
+   * surface's permissions. Replaces the collection on PATCH; removing a tile does
+   * not delete its report. Referenced reports require web-analytics:view; Insights
+   * also require variables:find-custom and Journeys with selected sources require
+   * source:view. Replay tile results require web-analytics:view, like the Session
+   * Replay list.
    */
   tiles: Array<
     | DashboardDuplicateResponse.UnionMember0
@@ -1789,6 +1833,12 @@ export interface DashboardDuplicateResponse {
    * Journey entry filters. Null clears it; report-specific filters remain in effect.
    */
   filter?: DashboardDuplicateResponse.Filter | null;
+
+  /**
+   * Organization folder this Dashboard is filed in, or `null` when unassigned.
+   * Filter the list by it with `folder`.
+   */
+  folderId?: string | null;
 }
 
 export namespace DashboardDuplicateResponse {
@@ -9113,6 +9163,13 @@ export namespace DashboardReplayPreviewResponse {
 
 export interface DashboardListParams extends CursorParams {
   /**
+   * Optional folder filter: a folder ID lists only the Dashboards in that folder,
+   * and `__unassigned` lists the Dashboards in no folder. Empty values apply no
+   * filter.
+   */
+  folder?: '__unassigned' | '' | (string & {});
+
+  /**
    * Case-insensitive substring search on Dashboard names.
    */
   search?: string;
@@ -9141,13 +9198,17 @@ export interface DashboardCreateParams {
    * names tracked in the last 7 days that are not on the allowed events list, from
    * the Unapproved Events report. Params: source (js-pixel, server-sdks,
    * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
-   * names shown, default 5). Requires report:unapproved-events.). Widget tile
-   * results are not readable through this API yet; they show on the dashboard, which
-   * requires web-analytics:view plus each surface's permissions. Replaces the
-   * collection on PATCH; removing a tile does not delete its report. Referenced
-   * reports require web-analytics:view; Insights also require variables:find-custom
-   * and Journeys with selected sources require source:view. Replay tile results
-   * require web-analytics:view, like the Session Replay list.
+   * names shown, default 5). Requires report:unapproved-events.); web-traffic
+   * (Visitors, visits and page views for the dashboard dates, each with the previous
+   * period and a small trend, from Web Analytics with bots excluded. Takes no params
+   * and does not support a dashboard filter. Days follow the organization's
+   * reporting time zone.). Widget tile results are not readable through this API
+   * yet; they show on the dashboard, which requires web-analytics:view plus each
+   * surface's permissions. Replaces the collection on PATCH; removing a tile does
+   * not delete its report. Referenced reports require web-analytics:view; Insights
+   * also require variables:find-custom and Journeys with selected sources require
+   * source:view. Replay tile results require web-analytics:view, like the Session
+   * Replay list.
    */
   tiles: Array<
     | DashboardCreateParams.UnionMember0
@@ -9536,13 +9597,17 @@ export interface DashboardUpdateParams {
    * names tracked in the last 7 days that are not on the allowed events list, from
    * the Unapproved Events report. Params: source (js-pixel, server-sdks,
    * mobile-sdks, hubspot or integrations; omit for all sources) and limit (3 to 10
-   * names shown, default 5). Requires report:unapproved-events.). Widget tile
-   * results are not readable through this API yet; they show on the dashboard, which
-   * requires web-analytics:view plus each surface's permissions. Replaces the
-   * collection on PATCH; removing a tile does not delete its report. Referenced
-   * reports require web-analytics:view; Insights also require variables:find-custom
-   * and Journeys with selected sources require source:view. Replay tile results
-   * require web-analytics:view, like the Session Replay list.
+   * names shown, default 5). Requires report:unapproved-events.); web-traffic
+   * (Visitors, visits and page views for the dashboard dates, each with the previous
+   * period and a small trend, from Web Analytics with bots excluded. Takes no params
+   * and does not support a dashboard filter. Days follow the organization's
+   * reporting time zone.). Widget tile results are not readable through this API
+   * yet; they show on the dashboard, which requires web-analytics:view plus each
+   * surface's permissions. Replaces the collection on PATCH; removing a tile does
+   * not delete its report. Referenced reports require web-analytics:view; Insights
+   * also require variables:find-custom and Journeys with selected sources require
+   * source:view. Replay tile results require web-analytics:view, like the Session
+   * Replay list.
    */
   tiles?: Array<
     | DashboardUpdateParams.UnionMember0
