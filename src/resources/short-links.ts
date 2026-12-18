@@ -8,12 +8,13 @@ import { path } from '../internal/utils/path';
 
 export class ShortLinks extends APIResource {
   /**
-   * List links managed through Short Links for this account, newest first. Ordinary
-   * Redirect Tracking sources and legacy links without a saved short-link design are
-   * excluded. Supports cursor pagination and optional `status`, `nameContains`, and
-   * `search` filters. Search matches names, destinations, and codes. Each entity
-   * bundles the destination URL, code, path format, and QR/campaign design. Requires
-   * API-key scope or current OAuth user permission: source:list
+   * List links managed through Short Links for this account, newest first unless
+   * `sort` says otherwise. Ordinary Redirect Tracking sources and legacy links
+   * without a saved short-link design are excluded. Supports cursor pagination and
+   * optional `status`, `nameContains`, and `search` filters. Search matches names,
+   * destinations, and codes. Each entity bundles the destination URL, code, path
+   * format, and QR/campaign design. Requires API-key scope or current OAuth user
+   * permission: source:list
    *
    * @example
    * ```ts
@@ -1356,6 +1357,12 @@ export interface ShortLinkListParams extends CursorParams {
    * find the link behind a code or URL.
    */
   search?: string;
+
+  /**
+   * Order of the whole list. Names ignore case and accents and read digits as
+   * numbers. Omitted sorts newest first. Keep it the same while paging.
+   */
+  sort?: 'NAME_ASC' | 'NAME_DESC' | 'CREATED_ASC' | 'CREATED_DESC' | 'UPDATED_ASC' | 'UPDATED_DESC';
 
   /**
    * Filter by short link status.

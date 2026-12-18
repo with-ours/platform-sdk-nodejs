@@ -19,6 +19,16 @@ describe('resource locations', () => {
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
+  test('list: request options and params are passed correctly', async () => {
+    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
+    await expect(
+      client.locations.list(
+        { folder: '11111111-1111-4111-8111-111111111111' },
+        { path: '/_stainless_unknown_path' },
+      ),
+    ).rejects.toThrow(OursPrivacyPlatform.NotFoundError);
+  });
+
   test('create', async () => {
     const responsePromise = client.locations.create({});
     const rawResponse = await responsePromise.asResponse();

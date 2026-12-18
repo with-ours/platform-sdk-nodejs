@@ -271,6 +271,11 @@ export namespace VideoChannelMediaResponse {
 
     duration?: number | null;
 
+    /**
+     * Organization folder this video is filed in, or `null` when unassigned.
+     */
+    folderId?: string | null;
+
     hasVideoUpload?: boolean | null;
 
     height?: number | null;

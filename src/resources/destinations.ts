@@ -234,7 +234,7 @@ export interface DestinationListResponse {
   name?: string | null;
 
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   resolvedValues?: DestinationListResponse.ResolvedValues | null;
 
@@ -247,13 +247,14 @@ export interface DestinationListResponse {
 
 export namespace DestinationListResponse {
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   export interface ResolvedValues {
     /**
-     * Secret setting keys that hold a stored value. Their values in `settings` are
-     * masked; send the mask back unchanged to keep a secret, a new value to replace
-     * it, or `null` to clear it.
+     * Keys of the secrets that hold a stored value. A nested source secret uses its
+     * full path, such as `settings.clientSecret`. Secret values are masked in
+     * responses. On PATCH, send the mask back unchanged to keep a secret, a new value
+     * to replace it, or `null` to clear it.
      */
     configuredSecretKeys: Array<string>;
 
@@ -273,7 +274,7 @@ export namespace DestinationListResponse {
       hint: string;
 
       /**
-       * Secret setting key, as in `settings`.
+       * Secret key, as in `configuredSecretKeys`.
        */
       key: string;
     }
@@ -412,7 +413,7 @@ export interface DestinationCreateResponse {
   name?: string | null;
 
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   resolvedValues?: DestinationCreateResponse.ResolvedValues | null;
 
@@ -425,13 +426,14 @@ export interface DestinationCreateResponse {
 
 export namespace DestinationCreateResponse {
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   export interface ResolvedValues {
     /**
-     * Secret setting keys that hold a stored value. Their values in `settings` are
-     * masked; send the mask back unchanged to keep a secret, a new value to replace
-     * it, or `null` to clear it.
+     * Keys of the secrets that hold a stored value. A nested source secret uses its
+     * full path, such as `settings.clientSecret`. Secret values are masked in
+     * responses. On PATCH, send the mask back unchanged to keep a secret, a new value
+     * to replace it, or `null` to clear it.
      */
     configuredSecretKeys: Array<string>;
 
@@ -451,7 +453,7 @@ export namespace DestinationCreateResponse {
       hint: string;
 
       /**
-       * Secret setting key, as in `settings`.
+       * Secret key, as in `configuredSecretKeys`.
        */
       key: string;
     }
@@ -590,7 +592,7 @@ export interface DestinationRetrieveResponse {
   name?: string | null;
 
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   resolvedValues?: DestinationRetrieveResponse.ResolvedValues | null;
 
@@ -603,13 +605,14 @@ export interface DestinationRetrieveResponse {
 
 export namespace DestinationRetrieveResponse {
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   export interface ResolvedValues {
     /**
-     * Secret setting keys that hold a stored value. Their values in `settings` are
-     * masked; send the mask back unchanged to keep a secret, a new value to replace
-     * it, or `null` to clear it.
+     * Keys of the secrets that hold a stored value. A nested source secret uses its
+     * full path, such as `settings.clientSecret`. Secret values are masked in
+     * responses. On PATCH, send the mask back unchanged to keep a secret, a new value
+     * to replace it, or `null` to clear it.
      */
     configuredSecretKeys: Array<string>;
 
@@ -629,7 +632,7 @@ export namespace DestinationRetrieveResponse {
       hint: string;
 
       /**
-       * Secret setting key, as in `settings`.
+       * Secret key, as in `configuredSecretKeys`.
        */
       key: string;
     }
@@ -768,7 +771,7 @@ export interface DestinationUpdateResponse {
   name?: string | null;
 
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   resolvedValues?: DestinationUpdateResponse.ResolvedValues | null;
 
@@ -781,13 +784,14 @@ export interface DestinationUpdateResponse {
 
 export namespace DestinationUpdateResponse {
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   export interface ResolvedValues {
     /**
-     * Secret setting keys that hold a stored value. Their values in `settings` are
-     * masked; send the mask back unchanged to keep a secret, a new value to replace
-     * it, or `null` to clear it.
+     * Keys of the secrets that hold a stored value. A nested source secret uses its
+     * full path, such as `settings.clientSecret`. Secret values are masked in
+     * responses. On PATCH, send the mask back unchanged to keep a secret, a new value
+     * to replace it, or `null` to clear it.
      */
     configuredSecretKeys: Array<string>;
 
@@ -807,7 +811,7 @@ export namespace DestinationUpdateResponse {
       hint: string;
 
       /**
-       * Secret setting key, as in `settings`.
+       * Secret key, as in `configuredSecretKeys`.
        */
       key: string;
     }
@@ -948,7 +952,7 @@ export interface DestinationCloneResponse {
   name?: string | null;
 
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   resolvedValues?: DestinationCloneResponse.ResolvedValues | null;
 
@@ -961,13 +965,14 @@ export interface DestinationCloneResponse {
 
 export namespace DestinationCloneResponse {
   /**
-   * Derived, read-only credential state. PATCH ignores it.
+   * Derived, read-only credential state.
    */
   export interface ResolvedValues {
     /**
-     * Secret setting keys that hold a stored value. Their values in `settings` are
-     * masked; send the mask back unchanged to keep a secret, a new value to replace
-     * it, or `null` to clear it.
+     * Keys of the secrets that hold a stored value. A nested source secret uses its
+     * full path, such as `settings.clientSecret`. Secret values are masked in
+     * responses. On PATCH, send the mask back unchanged to keep a secret, a new value
+     * to replace it, or `null` to clear it.
      */
     configuredSecretKeys: Array<string>;
 
@@ -987,7 +992,7 @@ export namespace DestinationCloneResponse {
       hint: string;
 
       /**
-       * Secret setting key, as in `settings`.
+       * Secret key, as in `configuredSecretKeys`.
        */
       key: string;
     }

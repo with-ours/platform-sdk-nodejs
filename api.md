@@ -306,7 +306,7 @@ Types:
 
 Methods:
 
-- <code title="get /rest/v1/locations">client.locations.<a href="./src/resources/locations.ts">list</a>() -> LocationListResponse</code>
+- <code title="get /rest/v1/locations">client.locations.<a href="./src/resources/locations.ts">list</a>({ ...params }) -> LocationListResponse</code>
 - <code title="post /rest/v1/locations">client.locations.<a href="./src/resources/locations.ts">create</a>({ ...params }) -> LocationCreateResponse</code>
 - <code title="get /rest/v1/locations/{id}">client.locations.<a href="./src/resources/locations.ts">retrieve</a>(id) -> LocationRetrieveResponse</code>
 - <code title="patch /rest/v1/locations/{id}">client.locations.<a href="./src/resources/locations.ts">update</a>(id, { ...params }) -> LocationUpdateResponse</code>
@@ -755,6 +755,7 @@ Types:
 - <code><a href="./src/resources/flags.ts">FlagStopResponse</a></code>
 - <code><a href="./src/resources/flags.ts">FlagArchiveResponse</a></code>
 - <code><a href="./src/resources/flags.ts">FlagRolloutResponse</a></code>
+- <code><a href="./src/resources/flags.ts">FlagResultsResponse</a></code>
 - <code><a href="./src/resources/flags.ts">FlagEndRolloutResponse</a></code>
 
 Methods:
@@ -768,6 +769,7 @@ Methods:
 - <code title="post /rest/v1/flags/{id}/stop">client.flags.<a href="./src/resources/flags.ts">stop</a>(id) -> FlagStopResponse</code>
 - <code title="post /rest/v1/flags/{id}/archive">client.flags.<a href="./src/resources/flags.ts">archive</a>(id) -> FlagArchiveResponse</code>
 - <code title="post /rest/v1/flags/{id}/rollout">client.flags.<a href="./src/resources/flags.ts">rollout</a>(id, { ...params }) -> FlagRolloutResponse</code>
+- <code title="get /rest/v1/flags/{id}/results">client.flags.<a href="./src/resources/flags.ts">results</a>(id, { ...params }) -> FlagResultsResponse</code>
 - <code title="post /rest/v1/flags/{id}/end-rollout">client.flags.<a href="./src/resources/flags.ts">endRollout</a>(id) -> FlagEndRolloutResponse</code>
 
 # CustomDomains
@@ -785,6 +787,26 @@ Methods:
 - <code title="post /rest/v1/custom-domains">client.customDomains.<a href="./src/resources/custom-domains.ts">create</a>() -> CustomDomainCreateResponse</code>
 - <code title="put /rest/v1/custom-domains/{id}">client.customDomains.<a href="./src/resources/custom-domains.ts">replace</a>(id, { ...params }) -> CustomDomainReplaceResponse</code>
 - <code title="post /rest/v1/custom-domains/{id}/certificate-validation">client.customDomains.<a href="./src/resources/custom-domains.ts">reconcileCertificate</a>(id) -> CustomDomainReconcileCertificateResponse</code>
+
+# Folders
+
+Types:
+
+- <code><a href="./src/resources/folders.ts">FolderListResponse</a></code>
+- <code><a href="./src/resources/folders.ts">FolderCreateResponse</a></code>
+- <code><a href="./src/resources/folders.ts">FolderRetrieveResponse</a></code>
+- <code><a href="./src/resources/folders.ts">FolderUpdateResponse</a></code>
+- <code><a href="./src/resources/folders.ts">FolderDeleteResponse</a></code>
+- <code><a href="./src/resources/folders.ts">FolderMoveResponse</a></code>
+
+Methods:
+
+- <code title="get /rest/v1/folders">client.folders.<a href="./src/resources/folders.ts">list</a>({ ...params }) -> FolderListResponsesCursor</code>
+- <code title="post /rest/v1/folders">client.folders.<a href="./src/resources/folders.ts">create</a>({ ...params }) -> FolderCreateResponse</code>
+- <code title="get /rest/v1/folders/{id}">client.folders.<a href="./src/resources/folders.ts">retrieve</a>(id) -> FolderRetrieveResponse</code>
+- <code title="patch /rest/v1/folders/{id}">client.folders.<a href="./src/resources/folders.ts">update</a>(id, { ...params }) -> FolderUpdateResponse</code>
+- <code title="delete /rest/v1/folders/{id}">client.folders.<a href="./src/resources/folders.ts">delete</a>(id) -> FolderDeleteResponse</code>
+- <code title="post /rest/v1/folders/move">client.folders.<a href="./src/resources/folders.ts">move</a>({ ...params }) -> FolderMoveResponse</code>
 
 # Analytics
 
