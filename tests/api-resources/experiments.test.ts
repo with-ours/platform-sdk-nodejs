@@ -29,6 +29,7 @@ describe('resource experiments', () => {
           folder: '11111111-1111-4111-8111-111111111111',
           limit: 25,
           search: 'pricing hero',
+          sort: 'STARTED_DESC',
           status: 'completed',
           type: 'ab',
         },
