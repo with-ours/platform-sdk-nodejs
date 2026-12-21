@@ -189,7 +189,7 @@ describe('resource webScanners', () => {
   test('runs: request options and params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
-      client.webScanners.runs('id', { cursor: 'cursor', limit: 0 }, { path: '/_stainless_unknown_path' }),
+      client.webScanners.runs('id', { cursor: 'cursor', limit: 1 }, { path: '/_stainless_unknown_path' }),
     ).rejects.toThrow(OursPrivacyPlatform.NotFoundError);
   });
 

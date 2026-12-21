@@ -27,7 +27,7 @@ describe('resource sessionReplays', () => {
       eventName: 'x',
       filter:
         '{"version":1,"filter":{"kind":"predicate","property":"event.source_id","operator":"eq","value":"source-1"}}',
-      limit: 0,
+      limit: 1,
       pathname: 'x',
       sessionIds: 'sessionIds',
       utmCampaign: 'x',

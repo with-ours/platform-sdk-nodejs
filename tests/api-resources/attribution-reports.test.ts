@@ -25,7 +25,7 @@ describe('resource attributionReports', () => {
       client.attributionReports.list(
         {
           cursor: 'cursor',
-          limit: 0,
+          limit: 1,
           search: 'search',
         },
         { path: '/_stainless_unknown_path' },
