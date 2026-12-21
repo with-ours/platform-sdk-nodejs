@@ -11361,9 +11361,10 @@ export interface ConsentSettingPageAnalysisParams {
   granularity?: 'DAILY' | 'HOURLY' | 'MONTHLY' | 'WEEKLY';
 
   /**
-   * Maximum number of pages to return. Defaults to 50; clamped to 1–200.
+   * Maximum number of pages to return. Defaults to 50. Must be at least 1; values
+   * above 200 are clamped to 200.
    */
-  limit?: number | null;
+  limit?: number;
 
   /**
    * Case-sensitive substring match against the page path.
