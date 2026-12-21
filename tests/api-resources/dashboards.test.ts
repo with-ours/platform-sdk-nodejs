@@ -26,7 +26,7 @@ describe('resource dashboards', () => {
         {
           cursor: 'cursor',
           folder: '11111111-1111-4111-8111-111111111111',
-          limit: 0,
+          limit: 1,
           search: 'search',
         },
         { path: '/_stainless_unknown_path' },

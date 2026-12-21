@@ -479,7 +479,7 @@ describe('resource consentSettings', () => {
       filter:
         '{"version":1,"filter":{"kind":"predicate","property":"event.source_id","operator":"eq","value":"source-1"}}',
       granularity: 'DAILY',
-      limit: 0,
+      limit: 1,
       search: '/checkout',
     });
   });

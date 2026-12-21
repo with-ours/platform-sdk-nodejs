@@ -28,7 +28,7 @@ describe('resource queryEvents', () => {
         '{"version":1,"from":"2026-11-01","to":"2026-11-01","timeWindow":{"start":"2026-11-01T14:00:00.000Z","end":"2026-11-01T15:00:00.000Z"},"include":[{"eventNames":["Purchase"]}]}',
       cursor: 'x',
       includeCount: true,
-      limit: 0,
+      limit: 1,
     });
   });
 
@@ -130,7 +130,7 @@ describe('resource queryEvents', () => {
       input:
         '{"version":1,"from":"2026-11-01","to":"2026-11-01","timeWindow":{"start":"2026-11-01T14:00:00.000Z","end":"2026-11-01T15:00:00.000Z"},"include":[{"eventNames":["Purchase"]}]}',
       cursor: 'x',
-      limit: 0,
+      limit: 1,
     });
   });
 });

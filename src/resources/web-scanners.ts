@@ -1718,10 +1718,10 @@ export interface WebScannerRunsParams {
   cursor?: string;
 
   /**
-   * Maximum number of items to return. Defaults to 25; values below 1 are clamped to
-   * 1 and values above 100 are clamped to 100.
+   * Maximum number of items to return. Defaults to 25. Must be at least 1; values
+   * above 100 are clamped to 100.
    */
-  limit?: number | null;
+  limit?: number;
 }
 
 export interface WebScannerFindingsParams {
@@ -1796,10 +1796,10 @@ export interface WebScannerDecisionQueueParams {
   date?: string;
 
   /**
-   * Maximum number of items to return. Defaults to 25; values below 1 are clamped to
-   * 1 and values above 100 are clamped to 100.
+   * Maximum number of items to return. Defaults to 25. Must be at least 1; values
+   * above 100 are clamped to 100.
    */
-  limit?: number | null;
+  limit?: number;
 
   runRevision?: string;
 }

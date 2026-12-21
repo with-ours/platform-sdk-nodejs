@@ -365,8 +365,8 @@ export interface DataDeletionCreateParams {
   externalIds?: Array<string>;
 
   /**
-   * Ours visitor IDs to delete. Up to 2,000 across visitorIds, emails, and
-   * externalIds together.
+   * Exact Ours visitor IDs to delete. Leading and trailing spaces are significant.
+   * Up to 2,000 across visitorIds, emails, and externalIds together.
    */
   visitorIds?: Array<string>;
 }
